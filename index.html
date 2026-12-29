@@ -1,0 +1,2285 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>一只风筝的四道关 · 横版</title>
+<style>
+:root{
+  --paper:#F3E9D2; --red:#C8322B; --blue:#2C6E7C; --yellow:#E4AF35; --ink:#1B1A18;
+  --serif:'Songti SC','STSong','SimSun',serif;
+  --sans:'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#070605;}
+body{font-family:var(--sans);color:var(--paper);}
+#stage{position:fixed;left:50%;top:50%;width:1280px;height:720px;transform-origin:center center;
+  background:radial-gradient(130% 90% at 50% 0%,#241e18 0%,#15110c 52%,#080706 100%);
+  overflow:hidden;display:flex;flex-direction:column;box-shadow:0 0 120px rgba(0,0,0,.9);}
+
+/* ===== 顶栏 ===== */
+.topbar{flex:0 0 56px;height:56px;display:flex;align-items:center;justify-content:space-between;
+  padding:0 28px;border-bottom:1px solid rgba(243,233,210,.08);position:relative;z-index:10;}
+.brand{display:flex;align-items:baseline;gap:10px;}
+.brand b{font-family:var(--serif);font-size:15.5px;font-weight:700;letter-spacing:.14em;}
+.brand span{font-size:9.5px;color:#6d6252;letter-spacing:.14em;}
+nav{display:flex;gap:3px;}
+nav button{font-family:var(--sans);font-size:11.5px;letter-spacing:.06em;color:#8d7d63;background:transparent;
+  border:1px solid transparent;border-radius:2px;padding:6px 10px;cursor:pointer;transition:.2s;position:relative;}
+nav button:hover{color:#cfc0a4;}
+nav button.on{color:#F3E9D2;border-color:rgba(200,50,43,.65);background:rgba(200,50,43,.16);}
+nav button.done::after{content:'';position:absolute;right:3px;top:3px;width:4px;height:4px;border-radius:50%;background:#4e7d4a;}
+
+main{flex:1;position:relative;overflow:hidden;}
+
+/* ===== 章节容器 ===== */
+.chapter{position:absolute;inset:0;display:grid;grid-template-columns:372px 1fr;gap:24px;
+  padding:22px 28px 20px;opacity:0;pointer-events:none;transform:translateX(18px);transition:opacity .34s ease,transform .34s ease;}
+.chapter.on{opacity:1;pointer-events:auto;transform:none;}
+.chapter.wide{grid-template-columns:330px 1fr;}
+
+.left{display:flex;flex-direction:column;min-width:0;position:relative;}
+.kicker{font-size:10px;letter-spacing:.2em;color:#8d7d63;margin:0 0 9px;}
+h2{font-family:var(--serif);font-size:26px;line-height:1.34;font-weight:700;margin:0 0 9px;padding-right:30px;}
+.lead{font-size:12px;line-height:1.8;color:#9d8f78;margin:0 0 12px;}
+.lead b{color:#cfc0a4;font-weight:500;}
+.qline{font-family:var(--serif);font-size:12.5px;line-height:1.9;color:var(--yellow);margin:0 0 12px;
+  border-left:2px solid rgba(228,175,53,.5);padding-left:10px;}
+.spacer{margin-top:auto;}
+
+.iBtn{position:absolute;right:0;top:-2px;width:24px;height:24px;border-radius:50%;background:transparent;
+  border:1px solid rgba(243,233,210,.2);color:#9d8f78;font-family:var(--serif);font-size:12px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;}
+
+.btn{font-family:var(--sans);font-size:12.5px;font-weight:500;letter-spacing:.06em;color:var(--paper);
+  background:var(--red);border:none;border-radius:2px;height:40px;padding:0 18px;cursor:pointer;
+  transition:transform .12s,background .2s;width:100%;}
+.btn:active{transform:scale(.99);}
+.btn[disabled]{background:rgba(243,233,210,.07);color:#615747;cursor:default;}
+.btn.ghost{background:transparent;border:1px solid rgba(243,233,210,.26);color:var(--paper);}
+.btn.sm{height:32px;font-size:11.5px;padding:0 14px;width:auto;}
+.row{display:flex;gap:9px;}
+
+/* ===== 右侧舞台 ===== */
+.right{position:relative;border:1px solid rgba(243,233,210,.09);border-radius:3px;
+  background:linear-gradient(180deg,rgba(243,233,210,.035),rgba(243,233,210,.012));
+  overflow:hidden;display:flex;align-items:center;justify-content:center;}
+
+/* ===== 序 ===== */
+#ch0{grid-template-columns:1fr;}
+#ch0 .left{justify-content:center;padding-right:40px;}
+.wind{position:absolute;inset:0;overflow:hidden;pointer-events:none;}
+.wind i{position:absolute;height:1px;border-radius:1px;
+  background:linear-gradient(90deg,transparent,rgba(244,232,206,.4),transparent);animation:drift linear infinite;}
+@keyframes drift{from{transform:translateX(-200px) translateY(0);}to{transform:translateX(1400px) translateY(-30px);}}
+.bigTitle{font-family:var(--serif);font-size:56px;line-height:1.16;font-weight:700;margin:0 0 16px;letter-spacing:.03em;}
+.bigTitle em{font-style:normal;color:var(--red);}
+.statrow{display:flex;gap:26px;margin:6px 0 26px;}
+.stat{border-left:2px solid rgba(200,50,43,.75);padding-left:11px;}
+.stat b{display:block;font-family:var(--serif);font-size:22px;font-weight:700;line-height:1.25;}
+.stat span{font-size:10px;color:#7d7059;letter-spacing:.06em;}
+.enterBtn{width:214px;height:46px;font-size:13.5px;}
+.silhouette{position:absolute;right:70px;top:50%;transform:translateY(-50%);width:430px;height:430px;opacity:.9;}
+
+/* ===== 扎：拖拽骨条 ===== */
+.frameWrap{position:relative;width:100%;height:100%;}
+.stageBox{position:absolute;left:50%;top:46%;width:560px;height:360px;margin-left:-280px;margin-top:-180px;}
+.stageBox .ghost{position:absolute;border:1px dashed rgba(243,233,210,.26);border-radius:3px;transition:.25s;}
+.stageBox .ghost.hit{border-color:#4e7d4a;background:rgba(78,125,74,.14);}
+.piece{position:absolute;border-radius:3px;background:linear-gradient(180deg,#8a733f,#5e4c28);
+  box-shadow:0 6px 18px rgba(0,0,0,.45);cursor:grab;touch-action:none;transition:opacity .3s;}
+.piece.snapped{cursor:default;background:linear-gradient(180deg,#e0c98e,#bfa465);}
+.tray{position:absolute;left:0;right:0;bottom:0;height:74px;display:flex;align-items:center;justify-content:center;gap:12px;
+  border-top:1px solid rgba(243,233,210,.08);background:rgba(11,10,8,.5);}
+.chip{display:flex;align-items:center;gap:8px;padding:8px 14px;border:1px solid rgba(243,233,210,.16);
+  border-radius:3px;background:rgba(243,233,210,.04);cursor:grab;font-size:11.5px;color:#cfc0a4;touch-action:none;}
+.chip .bar{display:block;background:#8a733f;border-radius:2px;}
+.chip.v .bar{width:5px;height:26px;}
+.chip.h .bar{width:26px;height:5px;}
+.chip.t .bar{width:5px;height:14px;}
+.chip.used{opacity:.28;pointer-events:none;}
+.counter{position:absolute;right:14px;top:10px;font-size:11px;color:#8d7d63;letter-spacing:.08em;}
+.tip{position:absolute;left:14px;top:10px;font-size:11px;color:#8d7d63;letter-spacing:.04em;}
+
+/* ===== 糊 ===== */
+.matRow{display:flex;gap:7px;margin:2px 0 10px;}
+.mat{flex:1;border:1px solid rgba(243,233,210,.16);background:rgba(243,233,210,.04);border-radius:2px;
+  padding:8px 3px;text-align:center;cursor:pointer;transition:.2s;}
+.mat b{display:block;font-family:var(--serif);font-size:15px;color:#cfc0a4;}
+.mat span{display:block;font-size:9.5px;color:#7d7059;margin-top:2px;}
+.mat.on{border-color:var(--red);background:rgba(200,50,43,.13);}
+.mat.on b{color:var(--paper);}
+.matNote{font-size:11px;line-height:1.75;color:#8d7d63;margin:0 0 6px;min-height:38px;}
+.pasteBox{position:relative;width:100%;height:100%;}
+.frameShape{position:absolute;left:50%;top:50%;width:250px;height:320px;margin-left:-125px;margin-top:-168px;}
+.clothEl{opacity:0;transition:opacity .5s;}
+.pasted .clothEl{opacity:1;}
+.dragHint{position:absolute;left:calc(50% + 96px);top:calc(54% + 140px);font-size:11px;color:#8d7d63;
+  letter-spacing:.08em;transition:opacity .3s;}
+.dragCloth{position:absolute;width:200px;height:258px;left:calc(50% + 215px);top:54%;margin-left:-100px;margin-top:-129px;
+  clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);cursor:grab;z-index:5;touch-action:none;
+  background:rgba(246,238,215,.66);transition:opacity .3s;box-shadow:0 10px 30px rgba(0,0,0,.35);}
+.dragCloth.b{background:rgba(230,210,166,.72);}
+.dragCloth.c{background:rgba(250,247,238,.76);}
+.smooth{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);width:300px;display:none;}
+.smooth.show{display:block;}
+.smoothTxt{font-size:10.5px;color:#8d7d63;text-align:center;margin-bottom:5px;letter-spacing:.06em;}
+.smoothBar{height:3px;background:rgba(243,233,210,.14);border-radius:2px;overflow:hidden;}
+.smoothBar i{display:block;height:100%;width:0;background:var(--red);transition:width .1s linear;}
+
+/* ===== 绘 ===== */
+.kiteArea{position:relative;width:100%;height:100%;display:flex;align-items:center;justify-content:center;}
+#kiteSvg{width:300px;height:390px;overflow:visible;}
+#kiteSvg .region{cursor:pointer;transition:fill .16s;}
+#kiteSvg .stamp{cursor:grab;}
+#kiteSvg .stamp .spEdge{filter:brightness(0) saturate(0);opacity:.85;}
+#kiteSvg .stamp .spUse{filter:drop-shadow(0 0 1.5px rgba(243,233,210,.5));}
+#kiteSvg .stamp.sel .spUse{filter:drop-shadow(0 0 3px #E4AF35) drop-shadow(0 0 9px rgba(228,175,53,.75));}
+#kiteSvg .stamp.sel .spEdge{opacity:1;}
+.selBox{fill:none;stroke:#E4AF35;stroke-width:1.6;stroke-dasharray:4 3;pointer-events:none;}
+.palette{position:absolute;left:14px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:9px;}
+.sw{width:26px;height:26px;border-radius:50%;border:2px solid transparent;cursor:pointer;transition:.16s;}
+.sw.on{border-color:var(--paper);transform:scale(1.1);}
+.stampBar{position:absolute;left:0;right:0;bottom:0;height:64px;display:flex;align-items:center;gap:8px;padding:0 14px;
+  border-top:1px solid rgba(243,233,210,.08);background:rgba(11,10,8,.5);}
+.stampBtn{width:44px;height:44px;border:1px solid rgba(243,233,210,.16);border-radius:3px;background:rgba(243,233,210,.05);
+  cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.18s;}
+.stampBtn.on{border-color:var(--red);background:rgba(200,50,43,.18);}
+.stampBtn svg{width:28px;height:28px;}
+.stampTools{display:flex;gap:5px;margin-left:auto;}
+.stampTools button{height:30px;padding:0 9px;font-size:10.5px;border:1px solid rgba(243,233,210,.16);
+  background:rgba(243,233,210,.05);color:#cfc0a4;border-radius:2px;cursor:pointer;}
+.stampTools button:disabled{opacity:.35;cursor:default;}
+
+/* ===== 放 ===== */
+.playBox{position:relative;width:100%;height:100%;overflow:hidden;touch-action:none;}
+.sky{position:absolute;inset:0;background:linear-gradient(180deg,#16232b 0%,#22404c 44%,#35605f 74%,#4a5c3f 100%);}
+.cloudLine{position:absolute;height:2px;border-radius:2px;background:rgba(243,233,210,.16);animation:cloudmove linear infinite;}
+@keyframes cloudmove{from{transform:translateX(-200px);}to{transform:translateX(900px);}}
+.track{position:absolute;left:50%;top:7%;bottom:9%;width:52px;margin-left:-26px;border:1px dashed rgba(243,233,210,.16);
+  border-radius:26px;background:rgba(8,7,5,.32);}
+.band{position:absolute;left:-1px;right:-1px;height:24%;border-radius:8px;border:1px solid rgba(228,175,53,.6);
+  background:linear-gradient(180deg,rgba(228,175,53,.05),rgba(228,175,53,.24),rgba(228,175,53,.05));transition:top .06s linear;}
+.stringSvg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;}
+.marker{position:absolute;left:50%;width:52px;height:52px;margin-left:-26px;margin-top:-26px;z-index:3;
+  filter:drop-shadow(0 5px 12px rgba(0,0,0,.55));}
+.gauge{position:absolute;left:12px;right:12px;bottom:10px;display:flex;align-items:center;gap:10px;
+  font-size:10.5px;color:rgba(243,233,210,.75);letter-spacing:.06em;}
+.lives{display:flex;gap:4px;}
+.lives i{width:11px;height:2px;background:var(--red);border-radius:1px;}
+.lives i.off{background:rgba(243,233,210,.2);}
+.flybar{flex:1;height:3px;background:rgba(243,233,210,.16);border-radius:2px;overflow:hidden;}
+.flybar i{display:block;height:100%;width:0;background:var(--yellow);}
+.flyMsg{position:absolute;left:0;right:0;top:14%;text-align:center;font-family:var(--serif);font-size:22px;
+  color:var(--paper);opacity:0;transition:.3s;text-shadow:0 2px 14px rgba(0,0,0,.8);z-index:5;line-height:1.7;}
+.flyMsg.show{opacity:1;}
+.windTag{position:absolute;right:12px;top:10px;font-size:11px;color:rgba(243,233,210,.7);letter-spacing:.08em;}
+
+/* ===== 识：拓展 ===== */
+.tabs{display:flex;gap:6px;margin:0 0 10px;}
+.tabs button{flex:1;height:30px;font-size:11px;border:1px solid rgba(243,233,210,.16);background:rgba(243,233,210,.04);
+  color:#a6977e;border-radius:2px;cursor:pointer;}
+.tabs button.on{border-color:var(--red);color:var(--paper);background:rgba(200,50,43,.14);}
+.tabPane{position:absolute;inset:0;padding:16px 18px;display:none;overflow:auto;}
+.tabPane.on{display:block;}
+.matchGrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.colTitle{font-size:10.5px;letter-spacing:.14em;color:#8d7d63;margin-bottom:8px;}
+.item{border:1px solid rgba(243,233,210,.16);background:rgba(243,233,210,.04);border-radius:3px;
+  padding:10px 12px;font-size:12px;color:#cfc0a4;cursor:pointer;margin-bottom:8px;transition:.2s;display:flex;gap:9px;align-items:center;}
+.item:hover{border-color:rgba(243,233,210,.34);}
+.item.sel{border-color:var(--yellow);background:rgba(228,175,53,.14);}
+.item.ok{border-color:#4e7d4a;background:rgba(78,125,74,.18);color:#a9c7a5;pointer-events:none;}
+.item.bad{animation:shake .3s;border-color:var(--red);}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.qWrap{max-width:620px;margin:0 auto;}
+.qNum{font-size:10.5px;letter-spacing:.14em;color:#8d7d63;margin-bottom:8px;}
+.qText{font-family:var(--serif);font-size:17px;line-height:1.5;margin-bottom:14px;}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:9px;}
+.opt{border:1px solid rgba(243,233,210,.16);background:rgba(243,233,210,.04);border-radius:3px;padding:11px 14px;
+  font-size:12px;color:#cfc0a4;cursor:pointer;transition:.18s;}
+.opt:hover{border-color:rgba(243,233,210,.36);}
+.opt.right{border-color:#4e7d4a;background:rgba(78,125,74,.2);color:#b6d1b2;}
+.opt.wrong{border-color:var(--red);background:rgba(200,50,43,.18);}
+.quizEnd{text-align:center;padding-top:6px;}
+.quizEnd b{font-family:var(--serif);font-size:26px;display:block;margin-bottom:8px;}
+.soundRow{display:flex;gap:12px;padding-top:6px;}
+.soundCard{flex:1;border:1px solid rgba(243,233,210,.16);background:rgba(243,233,210,.04);border-radius:3px;
+  padding:14px;text-align:center;cursor:pointer;transition:.2s;}
+.soundCard:hover{border-color:rgba(228,175,53,.5);}
+.soundCard b{display:block;font-family:var(--serif);font-size:14px;margin-bottom:5px;}
+.matchFoot{margin-top:14px;border-top:1px solid rgba(243,233,210,.1);padding-top:12px;}
+.matchFoot .prog{font-size:10.5px;letter-spacing:.14em;color:#8d7d63;margin-bottom:9px;}
+.logGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.logCell{border-left:2px solid rgba(228,175,53,.45);padding:6px 10px;font-size:11.5px;color:#c8bda3;
+  background:rgba(243,233,210,.035);line-height:1.55;opacity:0;transform:translateY(6px);transition:.45s;}
+.logCell.in{opacity:1;transform:none;}
+.logCell b{color:#E4AF35;font-weight:400;margin-right:5px;}
+.quizFoot{margin-top:16px;max-width:620px;margin-left:auto;margin-right:auto;}
+.qProgBar{height:3px;background:rgba(243,233,210,.12);border-radius:2px;overflow:hidden;}
+.qProgBar i{display:block;height:100%;width:0;background:var(--yellow);transition:.4s;}
+.qExplain{margin-top:10px;font-size:11.5px;color:#a2957c;line-height:1.65;min-height:38px;}
+.qExplain b{color:#E4AF35;font-weight:400;}
+.mottoRow{display:grid;grid-template-columns:1fr 1fr;gap:7px 14px;margin-top:14px;border-top:1px solid rgba(243,233,210,.1);padding-top:12px;}
+.mottoRow div{font-size:11px;color:#a2957c;line-height:1.55;}
+.mottoRow b{display:inline-block;width:20px;color:#E4AF35;font-family:var(--serif);font-size:12.5px;font-weight:400;}
+.wave{display:flex;align-items:flex-end;gap:3px;height:52px;margin-top:12px;}
+.wave i{flex:1;height:3px;background:linear-gradient(180deg,rgba(228,175,53,.85),rgba(200,50,43,.5));
+  border-radius:1px;transition:height .12s;}
+.sndNote{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:14px;}
+.sndCell{border:1px solid rgba(243,233,210,.1);background:rgba(243,233,210,.03);border-radius:3px;padding:10px 12px;}
+.sndCell b{display:block;font-family:var(--serif);font-size:12.5px;color:#E4AF35;margin-bottom:5px;}
+.sndCell p{font-size:11px;line-height:1.6;color:#a2957c;}
+.soundCard span{font-size:10.5px;color:#7d7059;}
+.soundCard.playing{border-color:var(--yellow);background:rgba(228,175,53,.12);}
+
+/* ===== 记 ===== */
+.statGrid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:14px;}
+.miniCard{border:1px solid rgba(243,233,210,.12);background:rgba(243,233,210,.045);border-radius:3px;padding:11px 12px;}
+.miniCard b{font-family:var(--serif);font-size:21px;color:var(--red);line-height:1;display:block;}
+.miniCard i{font-style:normal;font-size:9.5px;color:#7d7059;letter-spacing:.05em;display:block;margin:3px 0 6px;}
+.miniCard p{font-size:10px;line-height:1.65;color:#9d8f78;margin:0;}
+.tl{display:flex;overflow-x:auto;padding:12px 0 4px;scrollbar-width:thin;}
+.tlNode{flex:0 0 132px;position:relative;padding-top:18px;}
+.tlNode::before{content:'';position:absolute;top:5px;left:0;right:0;height:1px;background:rgba(243,233,210,.14);}
+.tlNode::after{content:'';position:absolute;top:2px;left:0;width:6px;height:6px;border-radius:50%;background:var(--red);}
+.tlNode b{display:block;font-size:11px;color:var(--red);margin-bottom:4px;font-weight:500;letter-spacing:.04em;}
+.tlNode p{font-size:10px;line-height:1.65;color:#7d7059;margin:0;padding-right:10px;}
+.tlVert{margin-top:8px;border-left:1px solid rgba(243,233,210,.14);padding-left:13px;}
+.tvNode{position:relative;padding-bottom:8px;font-size:10.5px;line-height:1.55;color:#9d8f78;}
+.tvNode::before{content:'';position:absolute;left:-17px;top:4px;width:6px;height:6px;border-radius:50%;background:var(--red);}
+.tvNode b{color:var(--red);font-weight:500;margin-right:8px;font-size:11px;letter-spacing:.04em;}
+.cardActions{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:12px;border-top:1px solid rgba(243,233,210,.1);}
+.cardActions p{font-size:10.5px;line-height:1.6;color:#8d7d63;max-width:430px;margin:0;}
+.gateRow{position:absolute;right:74px;bottom:54px;display:flex;gap:22px;}
+.gateItem{font-size:10.5px;color:#8d7d63;letter-spacing:.06em;}
+.gateItem b{display:block;font-family:var(--serif);font-size:15px;color:#cfc0a4;margin-bottom:3px;font-weight:400;letter-spacing:.1em;}
+#rotateHint{position:fixed;inset:0;z-index:999;background:#14120F;display:none;flex-direction:column;
+  align-items:center;justify-content:center;gap:16px;padding:32px;text-align:center;}
+#rotateHint b{font-family:var(--serif);font-size:22px;color:#F3E9D2;letter-spacing:.1em;}
+#rotateHint p{font-size:12.5px;color:#8d7d63;line-height:1.8;max-width:280px;}
+#rotateHint .ph{width:46px;height:76px;border:1.5px solid rgba(228,175,53,.7);border-radius:6px;
+  animation:rot 1.8s ease-in-out infinite;}
+@keyframes rot{0%,35%{transform:rotate(0)}65%,100%{transform:rotate(-90deg)}}
+@media (orientation:portrait) and (max-width:900px){ #rotateHint{display:flex;} }
+.cardWrap{display:flex;align-items:center;justify-content:center;width:100%;height:100%;}
+#cardCanvas{width:600px;height:400px;border-radius:2px;box-shadow:0 18px 50px rgba(0,0,0,.6);}
+
+/* ===== 知识抽屉 ===== */
+.sheet{position:absolute;inset:0;z-index:40;background:rgba(6,5,4,.66);opacity:0;pointer-events:none;transition:.28s;}
+.sheet.on{opacity:1;pointer-events:auto;}
+.sheetIn{position:absolute;right:0;top:0;bottom:0;width:460px;background:#161210;border-left:1px solid rgba(243,233,210,.14);
+  padding:30px 28px;overflow-y:auto;transform:translateX(26px);transition:.28s;}
+.sheet.on .sheetIn{transform:none;}
+.sheetIn h3{font-family:var(--serif);font-size:19px;margin:0 0 14px;font-weight:700;}
+.sheetIn p{font-size:12.5px;line-height:1.95;color:#a6977e;margin:0 0 11px;}
+.sheetIn p b{color:#cfc0a4;font-weight:500;}
+.sheetIn .q{color:var(--yellow);font-family:var(--serif);font-size:13px;}
+.sheetIn .src{font-size:10px;color:#5f5645;line-height:1.7;margin-top:16px;}
+.sheetIn .btn{margin-top:14px;}
+
+.toast{position:absolute;left:50%;bottom:74px;transform:translateX(-50%);background:rgba(20,16,12,.94);
+  border:1px solid rgba(200,50,43,.5);color:var(--paper);font-size:11.5px;padding:9px 16px;border-radius:2px;
+  opacity:0;transition:.25s;pointer-events:none;z-index:50;letter-spacing:.04em;white-space:nowrap;}
+.toast.on{opacity:1;bottom:84px;}
+
+/* ===== 升级：顶栏工具 ===== */
+.navWrap{display:flex;align-items:center;gap:10px;}
+.toolBtn{font-family:var(--sans);font-size:11px;letter-spacing:.04em;color:#8d7d63;background:transparent;
+  border:1px solid rgba(243,233,210,.16);border-radius:2px;padding:5px 9px;cursor:pointer;transition:.2s;}
+.toolBtn:hover{color:#cfc0a4;border-color:rgba(243,233,210,.34);}
+.toolBtn.on{color:#E4AF35;border-color:rgba(228,175,53,.45);}
+
+/* ===== 序：测风小件 ===== */
+.windTest{width:308px;margin:0 0 16px;padding:11px 13px 10px;border:1px solid rgba(243,233,210,.12);
+  border-radius:3px;background:rgba(243,233,210,.04);}
+.windTest .wtHead{display:flex;justify-content:space-between;align-items:baseline;font-size:10px;letter-spacing:.14em;color:#8d7d63;margin-bottom:6px;}
+.windTest .wtHead b{font-family:var(--serif);font-size:16px;color:#E4AF35;letter-spacing:.04em;}
+.windTest input[type=range]{width:100%;accent-color:#C8322B;cursor:pointer;height:20px;margin:0;}
+.windTest p{font-size:11px;line-height:1.65;color:#a2957c;margin:5px 0 0;min-height:34px;}
+.windTest .wtScale{display:flex;justify-content:space-between;font-size:9px;color:#5f5645;letter-spacing:.06em;margin-top:-2px;}
+.gateItem{cursor:pointer;padding:6px 10px;border:1px solid transparent;border-radius:3px;transition:.2s;}
+.gateItem:hover{border-color:rgba(243,233,210,.22);background:rgba(243,233,210,.05);}
+.wind.gust i{animation-duration:1.1s !important;opacity:.85 !important;}
+
+/* ===== 扎：烤弯 ===== */
+.bendStep{position:absolute;inset:0;background:rgba(10,9,7,.93);display:none;align-items:center;justify-content:center;
+  z-index:30;flex-direction:column;cursor:default;}
+.bendStep.show{display:flex;}
+.bendStep svg{width:640px;height:300px;touch-action:none;}
+.bendStep .bh{position:absolute;left:0;right:0;bottom:14px;text-align:center;font-size:11.5px;color:#a2957c;letter-spacing:.05em;}
+.bendStep .bh b{color:#E4AF35;font-weight:500;font-family:var(--serif);font-size:14px;}
+.bendStep .bk{position:absolute;left:0;right:0;top:16px;text-align:center;font-family:var(--serif);font-size:19px;color:#F3E9D2;letter-spacing:.1em;}
+.bendStep.ok #bendHandle{stroke:#E4AF35;}
+
+/* ===== 糊：刷浆 ===== */
+.glueSvg{position:absolute;left:50%;top:50%;width:250px;height:320px;margin-left:-125px;margin-top:-168px;z-index:4;overflow:visible;pointer-events:none;}
+.glueSvg .gedge{stroke:rgba(243,233,210,.16);stroke-width:9;fill:none;stroke-linecap:round;transition:stroke .25s;}
+.glueSvg .gedge.glued{stroke:rgba(228,175,53,.85);}
+.glueSvg .gdot{fill:rgba(243,233,210,.42);transition:fill .25s;}
+.glueSvg .gdot.glued{fill:#E4AF35;}
+.glueWrap{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);width:300px;text-align:center;transition:opacity .3s;}
+.glueWrap.hide{opacity:0;pointer-events:none;}
+.dragCloth.d{background:rgba(214,226,232,.84);}
+
+/* ===== 绘：对称 / 新纹样 ===== */
+.miniRow{display:flex;gap:8px;margin:0 0 8px;}
+.miniBtn{flex:1;height:30px;font-size:11px;border:1px solid rgba(243,233,210,.18);background:rgba(243,233,210,.04);
+  color:#a6977e;border-radius:2px;cursor:pointer;transition:.2s;letter-spacing:.04em;}
+.miniBtn.on{border-color:var(--yellow);color:#F3E9D2;background:rgba(228,175,53,.14);}
+
+/* ===== 放：风级 / 阵风 ===== */
+.windOpts{display:flex;gap:7px;margin:2px 0 10px;}
+.windOpt{flex:1;border:1px solid rgba(243,233,210,.16);background:rgba(243,233,210,.04);border-radius:2px;
+  padding:8px 4px;text-align:center;cursor:pointer;transition:.2s;}
+.windOpt b{display:block;font-family:var(--serif);font-size:14px;color:#cfc0a4;}
+.windOpt span{font-size:9.5px;color:#7d7059;}
+.windOpt.on{border-color:var(--yellow);background:rgba(228,175,53,.13);}
+.windOpt.on b{color:#F3E9D2;}
+.gustWarn{position:absolute;left:50%;top:12px;transform:translateX(-50%);padding:4px 12px;border:1px solid rgba(200,50,43,.7);
+  background:rgba(200,50,43,.3);color:#F3E9D2;font-size:11px;letter-spacing:.14em;border-radius:2px;opacity:0;transition:.2s;z-index:6;}
+.gustWarn.on{opacity:1;}
+.altTag{position:absolute;left:12px;top:10px;font-size:11px;color:rgba(243,233,210,.7);letter-spacing:.08em;}
+
+/* ===== 拓展：拼图 / 图鉴 ===== */
+.puzzleWrap{display:flex;gap:26px;align-items:center;justify-content:center;height:100%;padding:6px 10px;}
+.puzzleBoard{width:304px;height:304px;display:grid;grid-template-columns:repeat(3,100px);grid-template-rows:repeat(3,100px);
+  gap:2px;flex:0 0 auto;}
+.puzzleBoard .tile{background-size:300px 300px;border-radius:2px;cursor:pointer;transition:transform .1s;box-shadow:0 0 0 1px rgba(0,0,0,.4);}
+.puzzleBoard .tile:hover{transform:scale(.97);}
+.puzzleBoard .tile.blank{background:none !important;box-shadow:none;cursor:default;transform:none;}
+.puzzleSide{width:262px;}
+.puzzleSide p{font-size:11.5px;line-height:1.75;color:#a2957c;margin:0 0 10px;}
+.atlasGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+.atlasCard{border:1px solid rgba(243,233,210,.14);background:rgba(243,233,210,.04);border-radius:3px;padding:10px 6px;cursor:pointer;transition:.2s;text-align:center;}
+.atlasCard:hover{border-color:rgba(228,175,53,.5);}
+.atlasCard.on{border-color:var(--yellow);background:rgba(228,175,53,.1);}
+.atlasCard svg{width:44px;height:44px;display:block;margin:0 auto 4px;}
+.atlasCard b{display:block;font-family:var(--serif);font-size:13px;color:#cfc0a4;}
+.atlasCard span{font-size:10px;color:#7d7059;}
+.atlasDetail{margin-top:12px;border-left:2px solid rgba(228,175,53,.5);padding:8px 12px;background:rgba(243,233,210,.03);min-height:104px;}
+.atlasDetail b{font-family:var(--serif);font-size:14px;color:#E4AF35;display:block;margin-bottom:4px;}
+.atlasDetail p{font-size:11.5px;line-height:1.8;color:#a2957c;margin:0 0 3px;}
+.atlasDetail p em{font-style:normal;color:#cfc0a4;}
+
+/* ===== 后记：文创 ===== */
+.merchRow{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;}
+.merchChip{font-size:10.5px;color:#a6977e;border:1px solid rgba(243,233,210,.14);border-radius:2px;
+  padding:4px 8px;cursor:pointer;background:rgba(243,233,210,.03);transition:.2s;letter-spacing:.04em;}
+.merchChip:hover{border-color:rgba(228,175,53,.5);color:#E4AF35;}
+.statGrid.six{grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:8px;}
+.statGrid.six .miniCard{padding:8px 9px;}
+.statGrid.six .miniCard b{font-size:18px;}
+.statGrid.six .miniCard p{font-size:9px;line-height:1.55;}
+.ibtn{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;
+  border:1px solid rgba(228,175,53,.55);color:#E4AF35;font-family:Georgia,serif;font-style:italic;font-size:13px;
+  cursor:pointer;margin-left:8px;vertical-align:middle;transition:.2s;background:transparent;line-height:1;}
+.ibtn:hover{background:rgba(228,175,53,.18);}
+.tabPane#pane-puzzle,.tabPane#pane-atlas{height:calc(100% - 4px);padding-top:2px;}
+.band.gust{background:rgba(200,50,43,.24) !important;box-shadow:0 0 0 1px rgba(200,50,43,.55), 0 0 18px rgba(200,50,43,.35);}
+.merchChip.on{border-color:var(--yellow);color:#E4AF35;background:rgba(228,175,53,.12);}
+</style>
+</head>
+<body>
+<div id="stage">
+  <!-- ===== 顶栏 ===== -->
+  <header class="topbar">
+    <div class="brand"><b>一只风筝的四道关</b><span>潍坊风筝 · 国家级非遗 · 扎 糊 绘 放</span></div>
+    <div class="navWrap">
+      <nav id="nav">
+        <button data-ch="0" class="on">序</button>
+        <button data-ch="1">一 · 扎</button>
+        <button data-ch="2">二 · 糊</button>
+        <button data-ch="3">三 · 绘</button>
+        <button data-ch="4">四 · 放</button>
+        <button data-ch="5">拓展</button>
+        <button data-ch="6">后记</button>
+      </nav>
+      <button id="sfxBtn" class="toolBtn on" title="音效开关">♪ 音效 开</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== 序 ===== -->
+    <section class="chapter on" id="ch0">
+      <div class="wind" id="windLayer"></div>
+      <div class="left">
+        <p class="kicker">国家级非物质文化遗产 · 潍坊风筝制作技艺</p>
+        <h1 class="bigTitle">一只风筝<br>的四<em>道关</em></h1>
+        <p class="lead">两千四百年前，第一只风筝从潍坊起飞。它的骨架、纸面、颜色、线，<br>各自守着一道关。今天你手上这根竹，就是它的起点。</p>
+        <div class="statrow">
+          <div class="stat"><b>2006</b><span>首批国家级非遗</span></div>
+          <div class="stat"><b>36 道</b><span>工序做一只</span></div>
+          <div class="stat"><b>70%</b><span>全球风筝产自潍坊</span></div>
+          <div class="stat"><b>600 年</b><span>杨家埠画店传承</span></div>
+        </div>
+        <div class="windTest">
+          <div class="wtHead"><span>先试试今天的风</span><b id="wtVal">3 级 · 微风</b></div>
+          <input type="range" id="wtRange" min="1" max="6" step="1" value="3">
+          <div class="wtScale"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></div>
+          <p id="wtVerdict">3 级风最好放：轻轻一送，风筝就起来了。</p>
+        </div>
+        <button class="btn enterBtn" onclick="go(1)">上手做一只</button>
+        <p class="lead" style="margin-top:14px;font-size:11px;color:#6d6252;">横屏观看 · 手指就是工具：选竹、削竹、裱糊、上色、放线</p>
+      </div>
+      <svg class="silhouette" viewBox="0 0 400 400">
+        <g opacity=".5">
+          <path d="M200 20 L60 200 L200 380 L340 200 Z" fill="none" stroke="#8a733f" stroke-width="1.6"/>
+          <path d="M200 20 L200 380 M60 200 L340 200" stroke="#8a733f" stroke-width="1.2"/>
+          <path d="M200 380 C215 392 185 398 200 410" stroke="#8a733f" stroke-width="1.2" fill="none"/>
+        </g>
+        <circle cx="200" cy="200" r="150" fill="none" stroke="rgba(243,233,210,.08)" stroke-dasharray="2 6"/>
+      </svg>
+      <div class="gateRow">
+        <div class="gateItem" data-go="1" title="直接去第一关"><b>一 · 扎</b>骨架，定对称</div>
+        <div class="gateItem" data-go="2" title="直接去第二关"><b>二 · 糊</b>纸面，定脾气</div>
+        <div class="gateItem" data-go="3" title="直接去第三关"><b>三 · 绘</b>块色，定眉眼</div>
+        <div class="gateItem" data-go="4" title="直接去第四关"><b>四 · 放</b>一线，定高低</div>
+      </div>
+    </section>
+
+    <!-- ===== 一 · 扎 ===== -->
+    <section class="chapter" id="ch1">
+      <div class="left">
+        <p class="kicker">第一关 · 扎</p>
+        <button class="iBtn" onclick="openSheet(1)">i</button>
+        <h2 id="h1title">选竹：三年生的毛竹才服手</h2>
+        <p class="lead" id="h1lead">三根竹条摆在案上，挑一根弯不断的。竹太嫩，一弯就裂；太老，纤维糠了吃不住力。</p>
+        <div id="pickBox">
+          <div class="item" data-k="new"><b style="font-family:var(--serif);font-size:13px;">当年新竹</b><span style="margin-left:auto;font-size:10px;color:#7d7059;">皮色青亮</span></div>
+          <div class="item" data-k="old"><b style="font-family:var(--serif);font-size:13px;">虫蛀老竹</b><span style="margin-left:auto;font-size:10px;color:#7d7059;">颜色发暗</span></div>
+          <div class="item" data-k="right"><b style="font-family:var(--serif);font-size:13px;">三年生毛竹</b><span style="margin-left:auto;font-size:10px;color:#7d7059;">竹节均匀</span></div>
+        </div>
+        <p class="lead" id="pickFb" style="margin-top:10px;min-height:52px;"></p>
+        <div class="spacer"></div>
+        <button class="btn" id="n1" disabled onclick="go(2)">先选对竹材</button>
+      </div>
+      <div class="right">
+        <div class="frameWrap">
+          <p class="tip" id="tip1">按住骨条，拖到虚线位置</p>
+          <p class="counter" id="cnt1">0 / 3 根</p>
+          <div class="stageBox" id="stageBox">
+            <svg style="position:absolute;left:-40px;top:-40px;width:640px;height:440px;pointer-events:none;" viewBox="-40 -40 640 440">
+              <path id="outline" d="M280 18 L92 160 L280 302 L468 160 Z" fill="none"
+                    stroke="rgba(200,171,109,.42)" stroke-width="1.4" stroke-dasharray="7 6"/>
+            </svg>
+            <div class="ghost" id="ghV" style="left:275px;top:18px;width:10px;height:284px;"></div>
+            <div class="ghost" id="ghH" style="left:92px;top:155px;width:376px;height:10px;"></div>
+            <div class="ghost" id="ghT" style="left:277px;top:304px;width:6px;height:44px;"></div>
+          </div>
+          <div class="tray">
+            <div class="chip v" data-p="v"><i class="bar"></i><span>竖骨 · 中轴</span></div>
+            <div class="chip h" data-p="h"><i class="bar"></i><span>横骨 · 翼展</span></div>
+            <div class="chip t" data-p="t"><i class="bar"></i><span>尾骨 · 平衡</span></div>
+          </div>
+          <div class="bendStep" id="bendStep">
+            <p class="bk">火烤定型：把竹条烤成弧形</p>
+            <svg id="bendSvg" viewBox="0 0 640 300">
+              <path id="bendTarget" d="" fill="none" stroke="rgba(228,175,53,.55)" stroke-width="2" stroke-dasharray="6 6"/>
+              <path id="bendPath" d="" fill="none" stroke="#d8c08a" stroke-width="10" stroke-linecap="round"/>
+              <circle id="bendHandle" cx="320" cy="166" r="15" fill="rgba(200,50,43,.92)" stroke="#F3E9D2" stroke-width="2" style="cursor:ns-resize"/>
+            </svg>
+            <p class="bh">按住红点上下拖，把竹条烤出<b>和虚线一样的弧度</b>　·　<span id="bendDeg">0°</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 二 · 糊 ===== -->
+    <section class="chapter" id="ch2">
+      <div class="left">
+        <p class="kicker">第二关 · 糊</p>
+        <button class="iBtn" onclick="openSheet(2)">i</button>
+        <h2>糊：绢、纸、绸，选一样</h2>
+        <p class="lead">糊蜻蜓用绢，糊龙青鱼尾巴用绸。面料决定它飞起来的脾气。</p>
+        <div class="matRow">
+          <div class="mat on" data-mat="juan"><b>绢</b><span>轻薄透光</span></div>
+          <div class="mat" data-mat="zhi"><b>宣纸</b><span>脆，易破</span></div>
+          <div class="mat" data-mat="chou"><b>绸</b><span>抗风，耐抖</span></div>
+          <div class="mat" data-mat="fang"><b>防雨绸</b><span>今天常用</span></div>
+        </div>
+        <p class="matNote" id="matNote">绢比纸透，翅膀才活；糊蜻蜓用绢，是潍坊的老做法。</p>
+        <p class="qline">"干巴巴，密乎乎，四外不沾是好的。"</p>
+        <div class="spacer"></div>
+        <button class="btn" id="n2" disabled onclick="go(3)">先刷浆，再把面料拖到骨架上</button>
+      </div>
+      <div class="right">
+        <div class="pasteBox" id="pasteBox">
+          <svg class="frameShape" viewBox="0 0 250 320" id="frameShape">
+            <path class="clothEl" id="clothEl" d="M125 6 L244 160 L125 314 L6 160 Z" fill="rgba(246,238,215,.8)"/>
+            <g fill="none" stroke="#c8ab6d" stroke-width="1.8" opacity=".95">
+              <path d="M125 6 L244 160 L125 314 L6 160 Z"/>
+              <path d="M125 6 L125 314 M6 160 L244 160"/>
+            </g>
+          </svg>
+          <svg class="glueSvg" id="glueSvg" viewBox="0 0 250 320">
+            <path class="gedge" data-e="0" d="M125 6 L244 160"/>
+            <path class="gedge" data-e="1" d="M244 160 L125 314"/>
+            <path class="gedge" data-e="2" d="M125 314 L6 160"/>
+            <path class="gedge" data-e="3" d="M6 160 L125 6"/>
+            <circle class="gdot" cx="125" cy="6" r="5"/><circle class="gdot" cx="244" cy="160" r="5"/>
+            <circle class="gdot" cx="125" cy="314" r="5"/><circle class="gdot" cx="6" cy="160" r="5"/>
+          </svg>
+          <div class="dragHint" id="dragHint" style="opacity:0;">拖到骨架上 ←</div>
+          <div class="dragCloth" id="dragCloth" style="pointer-events:none;opacity:.55;"></div>
+          <div class="glueWrap" id="glueWrap">
+            <p class="smoothTxt" id="glueTxt">按住，沿四条边刷一遍浆糊（0 / 4）</p>
+            <div class="smoothBar"><i id="glueFill" style="width:0%;transition:width .2s linear;"></i></div>
+          </div>
+          <div class="smooth" id="smooth">
+            <p class="smoothTxt" id="smoothTxt">左右滑动，把纸面抹平到 100%</p>
+            <div class="smoothBar"><i id="smoothFill"></i></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 三 · 绘 ===== -->
+    <section class="chapter" id="ch3">
+      <div class="left">
+        <p class="kicker">第三关 · 绘</p>
+        <button class="iBtn" onclick="openSheet(3)">i</button>
+        <h2>绘：杨家埠的块色</h2>
+        <p class="lead">块色重抹，是潍坊的老规矩。选颜色点区块上色，再从纹样库里取一枚吉祥纹，拖到风筝上。</p>
+        <div class="matRow" style="margin-bottom:8px;">
+          <button class="opt" style="padding:8px 6px;text-align:center;font-size:11.5px;" data-mean="松鹤延年">松鹤延年</button>
+          <button class="opt" style="padding:8px 6px;text-align:center;font-size:11.5px;" data-mean="双蝶共舞">双蝶共舞</button>
+          <button class="opt" style="padding:8px 6px;text-align:center;font-size:11.5px;" data-mean="连年有余">连年有余</button>
+        </div>
+        <p class="matNote" id="meanDesc">松与鹤都是长寿的意象，老画上最常见的祝寿词。</p>
+        <p class="lead" id="stampNote" style="min-height:36px;">点下方纹样，再点风筝，就能把纹样贴上去；贴好后可拖动、缩放、旋转。</p>
+        <div class="miniRow">
+          <button class="miniBtn on" id="symBtn">对称上色 · 开</button>
+          <button class="miniBtn" id="resetPaint">洗掉重画</button>
+        </div>
+        <div class="spacer"></div>
+        <button class="btn" id="n3" disabled onclick="go(4)">至少涂三块、贴一枚纹样</button>
+      </div>
+      <div class="right">
+        <div class="kiteArea">
+          <div class="palette">
+            <div class="sw on" style="background:#C8322B" data-c="#C8322B"></div>
+            <div class="sw" style="background:#2C6E7C" data-c="#2C6E7C"></div>
+            <div class="sw" style="background:#E4AF35" data-c="#E4AF35"></div>
+            <div class="sw" style="background:#1B1A18" data-c="#1B1A18"></div>
+            <div class="sw" style="background:#F3E9D2;border-color:rgba(243,233,210,.3)" data-c="#F3E9D2"></div>
+            <div class="sw" style="background:#4E7D4A" data-c="#4E7D4A"></div>
+            <div class="sw" style="background:#5E3A6E" data-c="#5E3A6E"></div>
+          </div>
+          <svg id="kiteSvg" viewBox="0 0 300 390">
+            <g id="kiteG">
+              <path class="region" data-k="0" d="M150 8 L20 148 L150 148 Z" fill="#F3E9D2" stroke="#1B1A18" stroke-width="3" stroke-linejoin="round"/>
+              <path class="region" data-k="1" d="M150 8 L280 148 L150 148 Z" fill="#F3E9D2" stroke="#1B1A18" stroke-width="3" stroke-linejoin="round"/>
+              <path class="region" data-k="2" d="M20 148 L150 300 L150 148 Z" fill="#F3E9D2" stroke="#1B1A18" stroke-width="3" stroke-linejoin="round"/>
+              <path class="region" data-k="3" d="M280 148 L150 300 L150 148 Z" fill="#F3E9D2" stroke="#1B1A18" stroke-width="3" stroke-linejoin="round"/>
+              <g stroke="#1B1A18" stroke-width="2" opacity=".5" fill="none">
+                <path d="M150 8 L150 300 M20 148 L280 148"/>
+              </g>
+            </g>
+            <g id="stampLayer"></g>
+            <g id="tailG">
+              <path class="region" data-k="4" d="M150 300 L138 330 L162 330 Z" fill="#F3E9D2" stroke="#1B1A18" stroke-width="2.6"/>
+              <path class="region" data-k="4" d="M150 344 L136 376 L164 376 Z" fill="#F3E9D2" stroke="#1B1A18" stroke-width="2.6"/>
+            </g>
+          </svg>
+          <div class="stampBar">
+            <div class="stampBtn" data-sp="bat" title="蝙蝠"><svg viewBox="0 0 100 100"><use href="#sp-bat"/></svg></div>
+            <div class="stampBtn" data-sp="peony" title="牡丹"><svg viewBox="0 0 100 100"><use href="#sp-peony"/></svg></div>
+            <div class="stampBtn" data-sp="cloud" title="云纹"><svg viewBox="0 0 100 100"><use href="#sp-cloud"/></svg></div>
+            <div class="stampBtn" data-sp="peach" title="寿桃"><svg viewBox="0 0 100 100"><use href="#sp-peach"/></svg></div>
+            <div class="stampBtn" data-sp="butterfly" title="蝴蝶"><svg viewBox="0 0 100 100"><use href="#sp-butterfly"/></svg></div>
+            <div class="stampBtn" data-sp="fish" title="金鱼"><svg viewBox="0 0 100 100"><use href="#sp-fish"/></svg></div>
+            <div class="stampBtn" data-sp="lotus" title="莲花"><svg viewBox="0 0 100 100"><use href="#sp-lotus"/></svg></div>
+            <div class="stampBtn" data-sp="coin" title="铜钱"><svg viewBox="0 0 100 100"><use href="#sp-coin"/></svg></div>
+            <div class="stampBtn" data-sp="eyes" title="点睛"><svg viewBox="0 0 100 100"><use href="#sp-eyes"/></svg></div>
+            <div class="stampTools">
+              <button id="spBig">放大</button>
+              <button id="spSmall">缩小</button>
+              <button id="spRot">旋转</button>
+              <button id="spFlip">镜像</button>
+              <button id="spDel">删除</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 四 · 放 ===== -->
+    <section class="chapter" id="ch4">
+      <div class="left">
+        <p class="kicker">第四关 · 放</p>
+        <button class="iBtn" onclick="openSheet(4)">i</button>
+        <h2>放：风大收线，风小放线</h2>
+        <p class="lead">上下拖动屏幕控制高度，把风筝稳在金色风带里，撑住 15 秒。离开风带超过 1 秒会脱线，三次机会。</p>
+        <p class="qline">线太松，吃不住风会栽；线太紧，风一顶就翻。</p>
+        <p class="kicker" style="margin:12px 0 4px;">选一个风级，再放</p>
+        <div class="windOpts" id="windOpts">
+          <div class="windOpt" data-w="0"><b>2 级</b><span>微风 · 慢</span></div>
+          <div class="windOpt on" data-w="1"><b>4 级</b><span>和风 · 稳</span></div>
+          <div class="windOpt" data-w="2"><b>6 级</b><span>强风 · 急</span></div>
+        </div>
+        <p class="matNote" id="windDesc">4 级和风：风筝吃得饱，手要勤着收线、放线。</p>
+        <div class="spacer"></div>
+        <button class="btn" id="n4" disabled onclick="go(5)">放上去，才看得见它的第二人生</button>
+      </div>
+      <div class="right">
+        <div class="playBox" id="playBox">
+          <div class="sky" id="sky"></div>
+          <p class="altTag" id="altTag">高度 0 米</p>
+          <svg class="stringSvg" viewBox="0 0 100 100" preserveAspectRatio="none">
+            <path id="stringPath" d="M50 100 Q50 50 50 50" fill="none" stroke="rgba(243,233,210,.55)" stroke-width="0.35" stroke-dasharray="1.2 1.1"/>
+          </svg>
+          <div class="track">
+            <div class="band" id="band"></div>
+            <div class="marker" id="marker">
+              <svg viewBox="0 0 100 140" width="76" height="106">
+                <path id="mkA" d="M50 6 L6 54 L50 54 Z" fill="#C8322B" stroke="#1B1A18" stroke-width="2.2" stroke-linejoin="round"/>
+                <path id="mkB" d="M50 6 L94 54 L50 54 Z" fill="#E4AF35" stroke="#1B1A18" stroke-width="2.2" stroke-linejoin="round"/>
+                <path id="mkC" d="M6 54 L50 102 L50 54 Z" fill="#2C6E7C" stroke="#1B1A18" stroke-width="2.2" stroke-linejoin="round"/>
+                <path id="mkD" d="M94 54 L50 102 L50 54 Z" fill="#F3E9D2" stroke="#1B1A18" stroke-width="2.2" stroke-linejoin="round"/>
+                <path d="M50 6 L50 102 M6 54 L94 54" stroke="#1B1A18" stroke-width="1.5" opacity=".45"/>
+                <path d="M50 104 L40 122 L60 122 Z" fill="#C8322B" stroke="#1B1A18" stroke-width="1.8"/>
+                <path d="M50 124 L40 138 L60 138 Z" fill="#E4AF35" stroke="#1B1A18" stroke-width="1.8"/>
+                <circle id="mkStamp" cx="50" cy="54" r="0" fill="#E4AF35" opacity=".9"/>
+              </svg>
+            </div>
+          </div>
+          <p class="windTag" id="windTag">风 3 级</p>
+          <div class="gauge">
+            <span class="lives" id="lives"><i></i><i></i><i></i></span>
+            <div class="flybar"><i id="flyProg"></i></div>
+            <span id="flyTip">拖住风筝</span>
+          </div>
+          <div class="gustWarn" id="gustWarn">阵风来了！收线</div>
+          <div class="flyMsg" id="flyMsg"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 拓展 ===== -->
+    <section class="chapter wide" id="ch5">
+      <div class="left">
+        <p class="kicker">拓展 · 认纹样，答旧事<button class="ibtn" id="i5" title="小知识">i</button></p>
+        <h2>风筝上的话，你听得懂吗</h2>
+        <p class="lead">纹样匹配、拼图、风筝图鉴、非遗小问答、声音库，五件小事，把前面四关的常识用起来。</p>
+        <div class="tabs" id="tabs" style="flex-direction:column;display:flex;gap:5px;margin-top:4px;">
+          <button class="on" data-tab="match" style="height:30px;">一 · 纹样配寓意</button>
+          <button data-tab="puzzle" style="height:30px;">二 · 拼一只风筝</button>
+          <button data-tab="atlas" style="height:30px;">三 · 风筝图鉴</button>
+          <button data-tab="quiz" style="height:30px;">四 · 非遗小问答</button>
+          <button data-tab="sound" style="height:30px;">五 · 风筝声音库</button>
+        </div>
+        <p class="matNote" id="tabNote" style="margin-top:12px;">左边点纹样，右边点寓意，配对了会变绿。</p>
+        <div class="spacer"></div>
+        <button class="btn" id="n5" onclick="go(6)">去收下我的纸鸢</button>
+      </div>
+      <div class="right">
+        <!-- 匹配 -->
+        <div class="tabPane on" id="pane-match">
+          <div class="matchGrid">
+            <div><p class="colTitle">纹样</p><div id="leftItems"></div></div>
+            <div><p class="colTitle">寓意</p><div id="rightItems"></div></div>
+          </div>
+          <div class="matchFoot">
+            <p class="prog" id="matchProg">已配 0 / 6</p>
+            <div class="logGrid" id="matchLog"></div>
+          </div>
+        </div>
+        <!-- 拼图 -->
+        <div class="tabPane" id="pane-puzzle">
+          <div class="puzzleWrap">
+            <div class="puzzleBoard" id="puzzleBoard"></div>
+            <div class="puzzleSide">
+              <p><b style="color:#E4AF35;font-family:var(--serif);font-size:15px;">九宫格拼图</b><br>这是一只你亲手做的蜻蜓风筝。点空格旁边的方块，把它滑进空格，把画面拼回原样。</p>
+              <p style="font-size:10.5px;color:#7d7059;">步数：<b id="pzMoves" style="color:#cfc0a4;font-weight:400;">0</b>　已归位：<b id="pzRight" style="color:#cfc0a4;font-weight:400;">0 / 8</b></p>
+              <button class="btn" id="pzShuffle" style="width:auto;padding:0 18px;height:34px;font-size:12px;margin-top:6px;">重新打乱</button>
+              <p id="pzMsg" style="margin-top:10px;color:#E4AF35;min-height:20px;">　</p>
+            </div>
+          </div>
+        </div>
+        <!-- 图鉴 -->
+        <div class="tabPane" id="pane-atlas">
+          <div class="atlasGrid" id="atlasGrid"></div>
+          <div class="atlasDetail" id="atlasDetail">
+            <b>点一张卡片，看它是什么风筝</b>
+            <p>潍坊风筝按结构分：硬翅、软翅、串式、板式、立体、微型。每一类飞起来的样子都不一样。</p>
+          </div>
+        </div>
+        <!-- 问答 -->
+        <div class="tabPane" id="pane-quiz">
+          <div class="qWrap" id="quizWrap"></div>
+          <div class="quizFoot">
+            <div class="qProgBar"><i id="qProgFill"></i></div>
+            <p class="qExplain" id="qExplain">答完一题，这里给出出处和依据。</p>
+            <div class="mottoRow">
+              <div><b>扎</b>竖骨定中轴，横骨定翼展，尾骨定平衡</div>
+              <div><b>糊</b>干巴巴，密平平，四外不沾是好的</div>
+              <div><b>绘</b>块色重抹，远看要抢眼</div>
+              <div><b>放</b>风大收线，风小放线</div>
+            </div>
+          </div>
+        </div>
+        <!-- 声音 -->
+        <div class="tabPane" id="pane-sound">
+          <div class="soundRow">
+            <div class="soundCard" data-snd="wind"><b>风过纸面</b><span>旷野里风筝线的嗡声</span></div>
+            <div class="soundCard" data-snd="whistle"><b>哨口风筝</b><span>潍坊"响弓"的哨音</span></div>
+            <div class="soundCard" data-snd="song"><b>春放小调</b><span>四音合成的短句</span></div>
+          </div>
+          <p class="matNote" style="margin-top:12px;">点一下播放，再点一下停止。声音由浏览器实时合成，不加载音频文件。</p>
+          <div class="wave" id="wave"></div>
+          <div class="sndNote">
+            <div class="sndCell"><b>风过纸面</b><p>风筝线绷紧后，风穿过线、纸、竹三样东西，才有那层忽高忽低的嗡声。风越大，频率越高。</p></div>
+            <div class="sndCell"><b>哨口 · 响弓</b><p>潍坊老手艺在风筝上绑竹哨、葫芦哨，放飞时风灌进哨口发声，一只"哨口风筝"能带几十个哨，天上响成一片。</p></div>
+            <div class="sndCell"><b>春放小调</b><p>清明前后放风筝，田间常哼的短调，四五个音来回，配着风走。这里用三角波合成，去掉节拍，只留旋律骨架。</p></div>
+          </div>
+          <p class="matNote" style="margin-top:10px;">冷知识：潍坊国际风筝会从 1984 年办到现在，每年 4 月，滨海放飞场上同时升空的风筝数以千计。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 后记 ===== -->
+    <section class="chapter wide" id="ch6">
+      <div class="left">
+        <p class="kicker">后记 · 两创<button class="ibtn" id="i6" title="小知识">i</button></p>
+        <h2>一只风筝，现在能怎么活</h2>
+        <div class="statGrid six" style="margin-top:8px;">
+          <div class="miniCard"><b>60<span style="font-size:13px;">+</span></b><i>个 IP 联名</i><p>纹样印上茶饮杯、炸鸡包装、国潮礼盒，相关话题曝光 2.3 亿次。</p></div>
+          <div class="miniCard"><b>2<span style="font-size:13px;">cm</span></b><i>最小的那只</i><p>百米龙头蜈蚣缩到掌心，做成冰箱贴、风铃、可佩戴饰品。</p></div>
+          <div class="miniCard"><b>3<span style="font-size:13px;">亿</span></b><i>元 · 一个村年销</i><p>王家庄子 200 多家厂，全村一半人在做风筝，带动就业 6000 余人。</p></div>
+          <div class="miniCard"><b>70<span style="font-size:13px;">%</span></b><i>全球风筝产自潍坊</i><p>碳纤维替竹骨、数码印花替手绘，被守住的是对称、平整、传神、高远。</p></div>
+          <div class="miniCard"><b>1984</b><i>年 · 首届风筝会</i><p>第一届潍坊国际风筝会办起来，放风筝从此成了这座城的节日。</p></div>
+          <div class="miniCard"><b>5<span style="font-size:13px;">亿</span></b><i>元 · 创新产品年产值</i><p>风筝+文创、风筝+研学、风筝+电竞，两创给它接上新的活计。</p></div>
+        </div>
+        <p class="kicker" style="margin:8px 0 0;">给它找个新去处 · 点一点</p>
+        <div class="merchRow" id="merchRow">
+          <button class="merchChip" data-m="0">透光风筝书签</button>
+          <button class="merchChip" data-m="1">沙燕金属徽章</button>
+          <button class="merchChip" data-m="2">竹骨木质香薰</button>
+          <button class="merchChip" data-m="3">AR 纸鸢明信片</button>
+        </div>
+        <p class="kicker" style="margin:10px 0 0;">一条线，串了六百多年</p>
+        <div class="tlVert">
+          <div class="tvNode"><b>1369</b>明洪武二年，杨氏自四川迁入潍县，画艺落地</div>
+          <div class="tvNode"><b>清中晚期</b>画店百家，年画千种，画版上万</div>
+          <div class="tvNode"><b>2006</b>风筝与年画同批进入首批国家级非遗</div>
+          <div class="tvNode"><b>2019</b>和兴永第十三代杨乃东成省级传承人</div>
+          <div class="tvNode"><b>现在</b>80 后接棒刻版，风筝卖到 60 多个国家</div>
+        </div>
+      </div>
+      <div class="right" style="display:flex;flex-direction:column;">
+        <div class="cardWrap" style="flex:1;"><canvas id="cardCanvas" width="1500" height="1000"></canvas></div>
+        <div class="cardActions">
+          <p>卡片按你这一路的操作生成：竹材、面料、配色、纹样、风级、寓意、问答得分都在上面。</p>
+          <div class="row" style="flex:0 0 auto;">
+            <button class="btn ghost" style="width:auto;padding:0 16px;height:36px;" onclick="location.reload()">重做一只</button>
+            <button class="btn" id="dlBtn" style="width:auto;padding:0 18px;height:36px;">保存纸鸢卡</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 知识抽屉 ===== -->
+    <div class="sheet" id="sheet" onclick="if(event.target===this)closeSheet()">
+      <div class="sheetIn">
+        <h3 id="sheetTitle"></h3>
+        <div id="sheetBody"></div>
+        <button class="btn" onclick="closeSheet()">知道了</button>
+      </div>
+    </div>
+    <div class="toast" id="toast"></div>
+  </main>
+</div>
+
+<!-- ===== 纹样符号库 ===== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="sp-bat" viewBox="0 0 100 100">
+      <path d="M50 34 C41 24 24 22 8 30 C17 37 19 48 15 58 C27 51 40 54 50 64 C60 54 73 51 85 58 C81 48 83 37 92 30 C76 22 59 24 50 34 Z" fill="#C8322B"/>
+      <circle cx="50" cy="36" r="7" fill="#C8322B"/>
+      <circle cx="47" cy="34" r="1.6" fill="#F3E9D2"/><circle cx="53" cy="34" r="1.6" fill="#F3E9D2"/>
+    </symbol>
+    <symbol id="sp-peony" viewBox="0 0 100 100">
+      <g fill="#C8322B">
+        <ellipse cx="50" cy="22" rx="13" ry="17"/><ellipse cx="50" cy="78" rx="13" ry="17"/>
+        <ellipse cx="22" cy="50" rx="17" ry="13"/><ellipse cx="78" cy="50" rx="17" ry="13"/>
+        <ellipse cx="30" cy="30" rx="12" ry="12"/><ellipse cx="70" cy="30" rx="12" ry="12"/>
+        <ellipse cx="30" cy="70" rx="12" ry="12"/><ellipse cx="70" cy="70" rx="12" ry="12"/>
+      </g>
+      <circle cx="50" cy="50" r="13" fill="#E4AF35"/>
+    </symbol>
+    <symbol id="sp-cloud" viewBox="0 0 100 100">
+      <path d="M14 62 C14 46 30 40 40 46 C43 30 66 27 73 42 C89 40 94 57 85 66 C70 80 36 80 22 70 Z" fill="#2C6E7C"/>
+      <path d="M48 62 C48 54 58 52 62 57 C64 50 74 51 75 58" fill="none" stroke="#F3E9D2" stroke-width="2.6"/>
+    </symbol>
+    <symbol id="sp-peach" viewBox="0 0 100 100">
+      <path d="M50 22 C62 8 86 18 82 42 C78 64 60 80 50 90 C40 80 22 64 18 42 C14 18 38 8 50 22 Z" fill="#C8322B"/>
+      <path d="M50 24 C47 16 50 10 56 6" fill="none" stroke="#4e7d4a" stroke-width="3"/>
+      <ellipse cx="66" cy="16" rx="10" ry="5" fill="#4e7d4a" transform="rotate(-20 66 16)"/>
+    </symbol>
+    <symbol id="sp-butterfly" viewBox="0 0 100 100">
+      <ellipse cx="30" cy="36" rx="22" ry="17" fill="#C8322B" transform="rotate(-22 30 36)"/>
+      <ellipse cx="70" cy="36" rx="22" ry="17" fill="#C8322B" transform="rotate(22 70 36)"/>
+      <ellipse cx="36" cy="66" rx="15" ry="12" fill="#E4AF35" transform="rotate(20 36 66)"/>
+      <ellipse cx="64" cy="66" rx="15" ry="12" fill="#E4AF35" transform="rotate(-20 64 66)"/>
+      <ellipse cx="50" cy="52" rx="4.5" ry="22" fill="#1B1A18"/>
+      <path d="M50 32 C45 20 38 14 32 12 M50 32 C55 20 62 14 68 12" fill="none" stroke="#1B1A18" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="26" cy="32" r="4" fill="#F3E9D2"/><circle cx="74" cy="32" r="4" fill="#F3E9D2"/>
+    </symbol>
+    <symbol id="sp-fish" viewBox="0 0 100 100">
+      <path d="M20 50 C30 26 62 24 74 50 C62 76 30 74 20 50 Z" fill="#2C6E7C"/>
+      <path d="M74 50 L94 30 L90 50 L94 70 Z" fill="#2C6E7C"/>
+      <circle cx="36" cy="46" r="5" fill="#F3E9D2"/><circle cx="36" cy="46" r="2.4" fill="#1B1A18"/>
+      <path d="M46 38 C50 30 58 28 64 30" fill="none" stroke="#F3E9D2" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M44 62 C52 68 60 66 66 60" fill="none" stroke="#E4AF35" stroke-width="2.4" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="sp-lotus" viewBox="0 0 100 100">
+      <g fill="#E78A8A">
+        <ellipse cx="50" cy="40" rx="12" ry="30"/>
+        <ellipse cx="28" cy="50" rx="12" ry="26" transform="rotate(-32 28 50)"/>
+        <ellipse cx="72" cy="50" rx="12" ry="26" transform="rotate(32 72 50)"/>
+        <ellipse cx="14" cy="66" rx="10" ry="20" transform="rotate(-62 14 66)"/>
+        <ellipse cx="86" cy="66" rx="10" ry="20" transform="rotate(62 86 66)"/>
+      </g>
+      <ellipse cx="50" cy="66" rx="22" ry="8" fill="#4E7D4A"/>
+    </symbol>
+    <symbol id="sp-coin" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="40" fill="#E4AF35" stroke="#B8872A" stroke-width="4"/>
+      <rect x="36" y="36" width="28" height="28" fill="#F3E9D2" stroke="#B8872A" stroke-width="3"/>
+      <circle cx="50" cy="50" r="33" fill="none" stroke="#F3E9D2" stroke-width="2" opacity=".6"/>
+    </symbol>
+    <symbol id="sp-eyes" viewBox="0 0 100 100">
+      <ellipse cx="28" cy="50" rx="18" ry="12" fill="#F3E9D2" stroke="#1B1A18" stroke-width="3"/>
+      <ellipse cx="72" cy="50" rx="18" ry="12" fill="#F3E9D2" stroke="#1B1A18" stroke-width="3"/>
+      <circle cx="28" cy="50" r="6" fill="#1B1A18"/><circle cx="72" cy="50" r="6" fill="#1B1A18"/>
+    </symbol>
+  </defs>
+</svg>
+
+<script>
+/* =========================================================
+   状态
+   ========================================================= */
+const S = {
+  bamboo:'', frameCount:0, mat:'juan', pasted:false,
+  colors:{0:'#F3E9D2',1:'#F3E9D2',2:'#F3E9D2',3:'#F3E9D2',4:'#F3E9D2'},
+  painted:new Set(), cur:'#C8322B', meaning:'松鹤延年',
+  stamps:[], selStamp:null, stampSeq:0,
+  flyDone:false, quizScore:0, quizDone:false, matchDone:false,
+  sym:true, glueDone:false, windTest:3, windIdx:1, windLabel:'4 级和风',
+  puzzleDone:false, atlasSeen:new Set(),
+  code:'AMA-' + Math.floor(1000 + Math.random()*8999)
+};
+const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+const stage = $('#stage');
+
+/* ---------- 自适应缩放 ---------- */
+function fit(){
+  const s = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
+  stage.style.transform = 'translate(-50%,-50%) scale(' + s + ')';
+}
+window.addEventListener('resize', fit);
+fit();
+
+/* ---------- 轻提示 ---------- */
+let toastT = null;
+function toast(msg){
+  const t = $('#toast');
+  t.textContent = msg;
+  t.classList.add('on');
+  clearTimeout(toastT);
+  toastT = setTimeout(() => t.classList.remove('on'), 1800);
+}
+function buzz(ms){ if (navigator.vibrate){ try{ navigator.vibrate(ms||8); }catch(e){} } }
+
+/* ---------- 全局音效（纯合成，不加载文件） ---------- */
+let sfxOn = true, sfxCtx = null;
+function sfx(freq, dur, type){
+  if (!sfxOn) return;
+  try{
+    if (!sfxCtx) sfxCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (sfxCtx.state === 'suspended') sfxCtx.resume();
+    const c = sfxCtx, t0 = c.currentTime, d = dur || 0.09;
+    const o = c.createOscillator(), g = c.createGain();
+    o.type = type || 'sine';
+    o.frequency.setValueAtTime(freq || 560, t0);
+    o.frequency.exponentialRampToValueAtTime((freq || 560) * 1.28, t0 + d);
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.linearRampToValueAtTime(0.05, t0 + 0.01);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + d);
+    o.connect(g).connect(c.destination);
+    o.start(t0); o.stop(t0 + d + 0.02);
+  }catch(e){}
+}
+(function(){
+  const btn = document.getElementById('sfxBtn');
+  if (btn) btn.addEventListener('click', () => {
+    sfxOn = !sfxOn;
+    btn.classList.toggle('on', sfxOn);
+    btn.textContent = sfxOn ? '♪ 音效 开' : '♪ 音效 关';
+    if (sfxOn) sfx(660, 0.1);
+  });
+  document.addEventListener('pointerdown', e => {
+    if (e.target.closest('button,.item,.mat,.sw,.stampBtn,.windOpt,.merchChip,.gateItem,.atlasCard,.soundCard,.chip,.tile')) sfx(520, 0.06, 'triangle');
+  });
+  window.addEventListener('keydown', e => {
+    const tag = (document.activeElement && document.activeElement.tagName) || '';
+    if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+    if (e.key === 'ArrowRight'){ if (curCh < 6) go(curCh + 1); }
+    else if (e.key === 'ArrowLeft'){ if (curCh > 0) go(curCh - 1); }
+    else if (e.key === 'Escape'){ closeSheet(); }
+  });
+})();
+
+/* =========================================================
+   章节切换
+   ========================================================= */
+let curCh = 0;
+function go(n){
+  if (n === curCh) return;
+  $$('.chapter').forEach(el => el.classList.remove('on'));
+  const el = document.getElementById('ch' + n);
+  if (el) el.classList.add('on');
+  $$('#nav button').forEach(b => b.classList.toggle('on', Number(b.dataset.ch) === n));
+  curCh = n;
+  if (n === 4){ updateMarkerColors(); startFly(); } else stopFly();
+  if (n === 6) drawCard();
+}
+window.go = go;
+$$('#nav button').forEach(b => b.addEventListener('click', () => go(Number(b.dataset.ch))));
+function markDone(ch){ const b = document.querySelector('#nav button[data-ch="' + ch + '"]'); if (b) b.classList.add('done'); }
+
+/* =========================================================
+   开屏风线
+   ========================================================= */
+(function(){
+  const w = $('#windLayer');
+  for (let i=0;i<12;i++){
+    const s = document.createElement('i');
+    s.style.top = (6 + Math.random()*88) + '%';
+    s.style.opacity = (0.2 + Math.random()*0.5).toFixed(2);
+    s.style.animationDuration = (6 + Math.random()*7).toFixed(1) + 's';
+    s.style.animationDelay = (-Math.random()*9).toFixed(1) + 's';
+    s.style.width = (80 + Math.random()*160) + 'px';
+    w.appendChild(s);
+  }
+})();
+
+/* ---------- 序章：测风 / 四关入口 / 剪影彩蛋 ---------- */
+(function(){
+  const r = $('#wtRange'), v = $('#wtVal'), o = $('#wtVerdict');
+  const TXT = {
+    1:['1 级 · 软风','1 级风太小，风筝自己起不来，得靠人拽着跑两步。'],
+    2:['2 级 · 轻风','2 级风勉强能放：小风筝还行，大一点的拖不动。'],
+    3:['3 级 · 微风','3 级风最好放：轻轻一送，风筝就起来了。'],
+    4:['4 级 · 和风','4 级和风正好：风筝吃得饱，手里的线要勤着收放。'],
+    5:['5 级 · 清风','5 级风偏大：放硬翅风筝行，软翅的容易翻跟头。'],
+    6:['6 级 · 强风','6 级风太大，新手别放：线绷得紧，风筝一顶就翻。']
+  };
+  function upd(){
+    const n = Number(r.value);
+    v.textContent = TXT[n][0];
+    o.textContent = TXT[n][1];
+    S.windTest = n;
+  }
+  r.addEventListener('input', upd);
+  upd();
+
+  $$('.gateItem[data-go]').forEach(g => g.addEventListener('click', () => go(Number(g.dataset.go))));
+
+  const sil = document.querySelector('.silhouette');
+  if (sil){
+    sil.style.cursor = 'pointer';
+    sil.addEventListener('click', () => {
+      const w = document.querySelector('#ch0 .wind');
+      if (w){ w.classList.add('gust'); setTimeout(() => w.classList.remove('gust'), 1300); }
+      toast('风起了——风筝在等一根线');
+      sfx(300, 0.3, 'sine');
+    });
+  }
+})();
+
+/* =========================================================
+   一 · 扎
+   ========================================================= */
+(function(){
+  const FEED = {
+    new:'新竹水分大、纤维还没长足，弯到一半就"啪"地裂开。老手不碰当年竹。',
+    old:'虫蛀的老竹看着干，一削里面全是空的，骨架一受力就断。',
+    right:'三年生毛竹纤维密、油性足，削成细条还能弯成弧——这是骨架的底子。'
+  };
+  $('#pickBox').addEventListener('click', e => {
+    const it = e.target.closest('.item'); if (!it) return;
+    const k = it.dataset.k;
+    if (k === 'right'){
+      it.classList.add('ok');
+      $('#pickFb').textContent = FEED.right;
+      S.bamboo = '三年生毛竹';
+      $$('#pickBox .item').forEach(x => x.style.pointerEvents = 'none');
+      $('#n1').textContent = '先把三根骨条搭上，再烤弯';
+      $('#tip1').textContent = '按住骨条，拖到虚线位置';
+      buzz(20);
+    } else {
+      it.classList.add('bad');
+      $('#pickFb').textContent = FEED[k];
+      buzz(35);
+      setTimeout(() => it.classList.remove('bad'), 420);
+    }
+  });
+
+  // 骨架：槽位定义
+  const SLOTS = {
+    v:{x:275, y:18, w:10, h:284},
+    h:{x:92, y:155, w:376, h:10},
+    t:{x:277, y:304, w:6, h:44}
+  };
+  const box = $('#stageBox');
+  let drag = null;
+
+  $$('.chip').forEach(chip => {
+    chip.addEventListener('pointerdown', e => {
+      if (chip.classList.contains('used')) return;
+      const p = chip.dataset.p, s = SLOTS[p];
+      e.preventDefault();
+      const r = box.getBoundingClientRect();
+      const piece = document.createElement('div');
+      piece.className = 'piece';
+      piece.style.width = s.w + 'px';
+      piece.style.height = s.h + 'px';
+      piece.style.left = '0';
+      piece.style.top = '0';
+      piece.style.zIndex = 20;
+      box.appendChild(piece);
+      drag = {piece:piece, def:s, x:0, y:0, chip:chip};
+      moveTo(e.clientX, e.clientY);
+      chip.setPointerCapture ? null : null;
+      window.addEventListener('pointermove', onMove);
+      window.addEventListener('pointerup', onUp);
+    });
+  });
+
+  function moveTo(cx, cy){
+    if (!drag) return;
+    const r = box.getBoundingClientRect();
+    const x = cx - r.left - drag.def.w/2;
+    const y = cy - r.top - drag.def.h/2;
+    drag.x = x; drag.y = y;
+    drag.piece.style.transform = 'translate(' + x + 'px,' + y + 'px)';
+  }
+  function onMove(e){ moveTo(e.clientX, e.clientY); }
+  function onUp(e){
+    window.removeEventListener('pointermove', onMove);
+    window.removeEventListener('pointerup', onUp);
+    if (!drag) return;
+    const d = drag, s = d.def;
+    const dist = Math.hypot(d.x - s.x, d.y - s.y);
+    if (dist < 90){
+      d.piece.style.transform = 'translate(' + s.x + 'px,' + s.y + 'px)';
+      d.piece.classList.add('snapped');
+      d.piece.style.cursor = 'default';
+      d.chip.classList.add('used');
+      const gh = document.getElementById('gh' + d.chip.dataset.p.toUpperCase());
+      if (gh) gh.style.opacity = '0';
+      S.frameCount++;
+      $('#cnt1').textContent = S.frameCount + ' / 3 根';
+      buzz(18);
+      if (S.frameCount === 3) frameDone();
+    } else {
+      d.piece.remove();
+      drag = null;
+      toast('位置差得有点远，对准虚线再松手');
+      return;
+    }
+    drag = null;
+  }
+  function frameDone(){
+    $('#tip1').textContent = '骨架成了，还差最后一步：火烤定型';
+    $('#cnt1').textContent = '对称 · 合格';
+    $('#h1title').textContent = '烤弯：把竹条烤出弧度';
+    $('#h1lead').textContent = '竹子硬，不烤弯，翼面就是一块平板。火苗慢慢走，烤出和虚线重合的弧，才吃得住风。';
+    openBend();
+    buzz(40);
+  }
+
+  /* ---- 火烤弯弧 ---- */
+  const bendStep = $('#bendStep'), bendPath = $('#bendPath'), bendTarget = $('#bendTarget'),
+        bendHandle = $('#bendHandle'), bendDeg = $('#bendDeg'), bendSvg = $('#bendSvg');
+  const BTARGET = 44, BBASE = 250;
+  const bendD = b => 'M110 ' + BBASE + ' Q320 ' + (BBASE - 2*b) + ' 530 ' + BBASE;
+  bendTarget.setAttribute('d', bendD(BTARGET));
+  bendPath.setAttribute('d', bendD(0));
+  let bend = 0, bending = false, bendStartY = 0, bendStartB = 0, bendHit = false;
+
+  function setBend(b){
+    bend = Math.max(0, Math.min(72, b));
+    bendPath.setAttribute('d', bendD(bend));
+    bendHandle.setAttribute('cy', BBASE - bend);
+    bendDeg.textContent = Math.round(bend / BTARGET * 14) + '°';
+    if (!bendHit && Math.abs(bend - BTARGET) <= 6){
+      bendHit = true;
+      bendStep.classList.add('ok');
+      bendDeg.textContent = Math.round(bend / BTARGET * 14) + '° · 到位';
+      toast('弧度对了，骨架定型');
+      sfx(700, 0.18);
+      buzz(25);
+      setTimeout(() => {
+        bendStep.classList.remove('show');
+        finishBend();
+      }, 850);
+    }
+  }
+  function bendPt(e){
+    const r = bendSvg.getBoundingClientRect();
+    return { x:(e.clientX - r.left) / r.width * 640, y:(e.clientY - r.top) / r.height * 300 };
+  }
+  bendStep.addEventListener('pointerdown', e => {
+    if (bendHit || !bendStep.classList.contains('show')) return;
+    const pt = bendPt(e);
+    if (Math.abs(pt.y - (BBASE - bend)) > 80 || Math.abs(pt.x - 320) > 140) return;
+    e.preventDefault();
+    bending = true; bendStartY = pt.y; bendStartB = bend;
+    try{ bendStep.setPointerCapture(e.pointerId); }catch(err){}
+  });
+  bendStep.addEventListener('pointermove', e => {
+    if (!bending || bendHit) return;
+    setBend(bendStartB + (bendStartY - bendPt(e).y));
+  });
+  const bendUp = () => { bending = false; };
+  bendStep.addEventListener('pointerup', bendUp);
+  bendStep.addEventListener('pointercancel', bendUp);
+
+  function openBend(){
+    bendHit = false; bending = false;
+    bendStep.classList.remove('ok');
+    setBend(0);
+    bendDeg.textContent = '0°';
+    bendStep.classList.add('show');
+  }
+  function finishBend(){
+    $('#tip1').textContent = '骨架成了，四角等分';
+    $('#h1title').textContent = '扎：三根竹，一副骨架';
+    $('#h1lead').textContent = '竖骨定中轴，横骨定翼展，尾骨定平衡；再烤出弧度，骨架才真正吃风。';
+    $('#n1').disabled = false;
+    $('#n1').textContent = '骨架成了，下一步：糊';
+    $('#cnt1').textContent = '烤弯 · 到位';
+    markDone(1);
+    buzz(30);
+  }
+})();
+
+/* =========================================================
+   二 · 糊
+   ========================================================= */
+(function(){
+  const notes = {
+    juan:'绢比纸透，翅膀才活；糊蜻蜓用绢，是潍坊的老做法。',
+    zhi:'宣纸吃色好、上手快，但脆，风一大就要破面。',
+    chou:'绸韧、抗抖，龙青鱼的尾巴用它，放上去才抖得起来。',
+    fang:'防雨绸是今天最常用的面料：不怕潮、不怕晒，淋点雨也不塌，适合放得久、放得高。'
+  };
+  const fills = {
+    juan:'rgba(246,238,215,.8)', zhi:'rgba(230,210,166,.82)', chou:'rgba(250,247,238,.85)', fang:'rgba(214,226,232,.92)'
+  };
+  const cloth = $('#dragCloth'), boxEl = $('#pasteBox'), frame = $('#frameShape');
+
+  $$('.mat').forEach(m => m.addEventListener('click', () => {
+    if (S.pasted) return;
+    $$('.mat').forEach(x => x.classList.remove('on'));
+    m.classList.add('on');
+    S.mat = m.dataset.mat;
+    cloth.className = 'dragCloth' + (S.mat === 'zhi' ? ' b' : S.mat === 'chou' ? ' c' : S.mat === 'fang' ? ' d' : '');
+    $('#clothEl').setAttribute('fill', fills[S.mat]);
+    $('#matNote').textContent = notes[S.mat];
+    buzz(6);
+  }));
+
+  /* ---- 先刷浆糊：沿四条边刷一遍 ---- */
+  const GLUE_EDGES = [[125,6,244,160],[244,160,125,314],[125,314,6,160],[6,160,125,6]];
+  const DOT_OF = [[0,1],[1,2],[2,3],[3,0]];
+  const gEdges = $$('#glueSvg .gedge'), gDots = $$('#glueSvg .gdot');
+  let gluing = false;
+  const glued = new Set();
+  function distSeg(px, py, x1, y1, x2, y2){
+    const ex = x2-x1, ey = y2-y1;
+    const t = Math.max(0, Math.min(1, ((px-x1)*ex + (py-y1)*ey) / (ex*ex + ey*ey)));
+    return Math.hypot(px - (x1 + ex*t), py - (y1 + ey*t));
+  }
+  function tryGlue(e){
+    if (S.pasted || glued.size >= 4) return;
+    const fr = frame.getBoundingClientRect();
+    const x = (e.clientX - fr.left) / fr.width * 250;
+    const y = (e.clientY - fr.top) / fr.height * 320;
+    GLUE_EDGES.forEach((ed, i) => {
+      if (glued.has(i) || S.pasted) return;
+      if (distSeg(x, y, ed[0], ed[1], ed[2], ed[3]) < 32){
+        glued.add(i);
+        gEdges[i].classList.add('glued');
+        DOT_OF[i].forEach(d => gDots[d].classList.add('glued'));
+        sfx(430 + i*70, 0.07);
+        buzz(8);
+        $('#glueFill').style.width = (glued.size / 4 * 100) + '%';
+        $('#glueTxt').textContent = glued.size >= 4 ? '浆糊刷匀了，四边都吃住了' : '按住，沿四条边刷一遍浆糊（' + glued.size + ' / 4）';
+        if (glued.size >= 4){
+          S.glueDone = true;
+          setTimeout(() => {
+            $('#glueWrap').classList.add('hide');
+            const dh = document.getElementById('dragHint'); if (dh) dh.style.opacity = '1';
+            cloth.style.pointerEvents = 'auto';
+            cloth.style.opacity = '1';
+            toast('浆糊刷好了，把面料按到骨架上');
+          }, 450);
+        }
+      }
+    });
+  }
+  boxEl.addEventListener('pointerdown', e => { if (!S.pasted){ gluing = true; tryGlue(e); } });
+  boxEl.addEventListener('pointermove', e => { if (gluing && !S.pasted) tryGlue(e); });
+  const glueUp = () => { gluing = false; };
+  boxEl.addEventListener('pointerup', glueUp);
+  boxEl.addEventListener('pointercancel', glueUp);
+
+  let dg = false, sx = 0, sy = 0, dx = 0, dy = 0;
+  cloth.addEventListener('pointerdown', e => {
+    if (S.pasted) return;
+    dg = true; sx = e.clientX; sy = e.clientY;
+    cloth.setPointerCapture(e.pointerId);
+    cloth.style.cursor = 'grabbing';
+  });
+  cloth.addEventListener('pointermove', e => {
+    if (!dg || S.pasted) return;
+    dx = e.clientX - sx; dy = e.clientY - sy;
+    cloth.style.transform = 'translate(' + dx + 'px,' + dy + 'px)';
+  });
+  function drop(){
+    if (!dg) return;
+    dg = false; cloth.style.cursor = 'grab';
+    const cr = cloth.getBoundingClientRect(), fr = frame.getBoundingClientRect();
+    const dist = Math.hypot(cr.left + cr.width/2 - (fr.left + fr.width/2), cr.top + cr.height/2 - (fr.top + fr.height/2));
+    if (dist < 120){
+      cloth.style.transition = 'opacity .3s';
+      cloth.style.opacity = '0';
+      frame.classList.add('pasted');
+      S.pasted = true;
+      const dh = document.getElementById('dragHint'); if (dh) dh.style.opacity = '0';
+      $('#smooth').classList.add('show');
+      $('#smoothTxt').textContent = '左右滑动，把纸面抹平到 100%';
+      buzz(20);
+    } else {
+      cloth.style.transition = 'transform .3s ease';
+      cloth.style.transform = 'translate(0,0)';
+      dx = 0; dy = 0;
+      setTimeout(() => cloth.style.transition = '', 320);
+      toast('把面料按到骨架上再松手');
+    }
+  }
+  cloth.addEventListener('pointerup', drop);
+  cloth.addEventListener('pointercancel', drop);
+
+  // 抹平：横向滑动
+  let flat = 0, lastX = null, swiping = false;
+  boxEl.addEventListener('pointerdown', e => {
+    if (!S.pasted || flat >= 100) return;
+    swiping = true; lastX = e.clientX;
+  });
+  boxEl.addEventListener('pointermove', e => {
+    if (!swiping || !S.pasted || flat >= 100) return;
+    const d = Math.abs(e.clientX - lastX); lastX = e.clientX;
+    if (d < 0.4) return;
+    flat = Math.min(100, flat + d * 0.32);
+    $('#smoothFill').style.width = flat + '%';
+    if (flat >= 100) finishFlat();
+  });
+  const stopSwipe = () => { swiping = false; lastX = null; };
+  boxEl.addEventListener('pointerup', stopSwipe);
+  boxEl.addEventListener('pointercancel', stopSwipe);
+
+  function finishFlat(){
+    $('#smoothTxt').textContent = '纸面平整，四外不沾';
+    $('#n2').disabled = false;
+    $('#n2').textContent = '糊平了，下一步：绘';
+    $('#matNote').textContent = '"糊要平整，四外不沾"——纸面不鼓，风才吃得进去。';
+    markDone(2);
+    buzz(35);
+  }
+})();
+
+/* =========================================================
+   三 · 绘
+   ========================================================= */
+(function(){
+  const MEAN = {
+    '松鹤延年':'松与鹤都是长寿的意象，老画上最常见的祝寿词。',
+    '双蝶共舞':'蝶谐音"耋"，同样指高寿；双蝶也常被读作姻缘圆满。',
+    '连年有余':'"莲"谐音连，"鱼"谐音余，年年有剩，是丰收的说法。'
+  };
+  const SPNOTE = {
+    bat:'蝙蝠：蝠谐音"福"，五只蝙蝠就是"五福临门"。',
+    peony:'牡丹：花开富贵，是最常见的吉庆纹。',
+    cloud:'云纹：祥云绵延，取"如意"与"高升"。',
+    peach:'寿桃：桃象征长寿，常与松鹤同用。',
+    butterfly:'蝴蝶：蝶谐音"耋"，画两只就是"双蝶共舞"，取高寿与圆满。',
+    fish:'金鱼：鱼谐音"余"，金鱼寓意"金玉满堂"。',
+    lotus:'莲花：莲谐音"连"，莲与鱼同画就是"连年有余"。',
+    coin:'铜钱：外圆内方，取"招财纳福"，常贴在风筝四角。',
+    eyes:'点睛：风筝画到最后才点眼睛，一点睛，纸鸟就活了。'
+  };
+  const MIR = {0:1, 1:0, 2:3, 3:2, 4:4};
+  const layer = $('#stampLayer'), svg = $('#kiteSvg');
+  let armed = null;
+
+  // 颜色
+  $$('.sw').forEach(sw => sw.addEventListener('click', () => {
+    $$('.sw').forEach(x => x.classList.remove('on'));
+    sw.classList.add('on');
+    S.cur = sw.dataset.c;
+    buzz(5);
+  }));
+
+  // 上色（支持左右对称同刷）
+  function paintRegion(k, c){
+    $$('#kiteSvg .region').forEach(r => { if (r.dataset.k === String(k)) r.setAttribute('fill', c); });
+    S.colors[k] = c;
+    if (c !== '#F3E9D2') S.painted.add(String(k)); else S.painted.delete(String(k));
+  }
+  $$('#kiteSvg .region').forEach(r => r.addEventListener('click', () => {
+    const k = r.dataset.k;
+    paintRegion(k, S.cur);
+    if (S.sym){ const m = MIR[k]; if (m !== Number(k)) paintRegion(m, S.cur); }
+    buzz(5);
+    check();
+  }));
+
+  // 对称开关 / 洗掉重画
+  $('#symBtn').addEventListener('click', () => {
+    S.sym = !S.sym;
+    $('#symBtn').classList.toggle('on', S.sym);
+    $('#symBtn').textContent = '对称上色 · ' + (S.sym ? '开' : '关');
+    toast(S.sym ? '左右两翅一起上色' : '关掉对称，一块一块地涂');
+  });
+  $('#resetPaint').addEventListener('click', () => {
+    ['0','1','2','3','4'].forEach(k => paintRegion(k, '#F3E9D2'));
+    if (window.updateMarkerColors) window.updateMarkerColors();
+    check();
+    toast('纸面洗回素白，重新落笔');
+  });
+
+  // 寓意
+  $$('[data-mean]').forEach(b => b.addEventListener('click', () => {
+    $$('[data-mean]').forEach(x => x.classList.remove('right'));
+    b.classList.add('right');
+    S.meaning = b.dataset.mean;
+    $('#meanDesc').textContent = MEAN[S.meaning];
+    if (S.meaning !== '松鹤延年' && S.selStamp && S.selStamp.sid === 'peony'){ /* 保留选择 */ }
+  }));
+
+  // 纹样库
+  $$('.stampBtn').forEach(b => b.addEventListener('click', () => {
+    $$('.stampBtn').forEach(x => x.classList.remove('on'));
+    b.classList.add('on');
+    armed = b.dataset.sp;
+    $('#stampNote').textContent = SPNOTE[armed] + '　点风筝任意位置放下。';
+  }));
+
+  // 放纹样
+  svg.addEventListener('click', e => {
+    if (!armed) return;
+    if (e.target.closest('.stamp')) return;
+    const pt = svg.createSVGPoint();
+    pt.x = e.clientX; pt.y = e.clientY;
+    const loc = pt.matrixTransform(svg.getScreenCTM().inverse());
+    addStamp(armed, loc.x, loc.y);
+  });
+
+  function addStamp(sid, x, y){
+    const id = 'st' + (++S.stampSeq);
+    const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+    g.setAttribute('class', 'stamp');
+    g.setAttribute('data-id', id);
+    g.setAttribute('transform', 'translate(' + x + ',' + y + ') rotate(0) scale(1)');
+    const NS = 'http://www.w3.org/2000/svg';
+    const edge = document.createElementNS(NS, 'use');
+    edge.setAttribute('href', '#sp-' + sid);
+    edge.setAttribute('x', -53); edge.setAttribute('y', -53);
+    edge.setAttribute('width', 106); edge.setAttribute('height', 106);
+    edge.setAttribute('class', 'spEdge');
+    g.appendChild(edge);
+    const use = document.createElementNS(NS, 'use');
+    use.setAttribute('href', '#sp-' + sid);
+    use.setAttribute('x', -46); use.setAttribute('y', -46);
+    use.setAttribute('width', 92); use.setAttribute('height', 92);
+    use.setAttribute('class', 'spUse');
+    g.appendChild(use);
+    layer.appendChild(g);
+    const rec = { id:id, sid:sid, x:x, y:y, s:1, r:0, flip:false, el:g };
+    S.stamps.push(rec);
+    selectStamp(rec);
+    armed = null;
+    $$('.stampBtn').forEach(x => x.classList.remove('on'));
+    $('#stampNote').textContent = '已放下。可拖动调整位置，或用右下角按钮缩放、旋转。';
+    buzz(12);
+    check();
+  }
+
+  function applyTransform(rec){
+    rec.el.setAttribute('transform', 'translate(' + rec.x + ',' + rec.y + ') rotate(' + rec.r + ') scale(' + (rec.s * (rec.flip ? -1 : 1)) + ',' + rec.s + ')');
+  }
+
+  function selectStamp(rec){
+    S.selStamp = rec;
+    $$('#stampLayer .stamp').forEach(g => g.classList.remove('sel'));
+    if (rec) rec.el.classList.add('sel');
+    $$('.stampTools button').forEach(b => b.disabled = !rec);
+  }
+
+  // 拖动纹样
+  let dragRec = null, dsx = 0, dsy = 0, ox = 0, oy = 0;
+  svg.addEventListener('pointerdown', e => {
+    const g = e.target.closest('.stamp');
+    if (!g) return;
+    const rec = S.stamps.find(s => s.id === g.dataset.id);
+    if (!rec) return;
+    selectStamp(rec);
+    dragRec = rec; dsx = e.clientX; dsy = e.clientY; ox = rec.x; oy = rec.y;
+    svg.setPointerCapture(e.pointerId);
+  });
+  svg.addEventListener('pointermove', e => {
+    if (!dragRec) return;
+    const ctm = svg.getScreenCTM();
+    const k = 1 / ctm.a;
+    dragRec.x = ox + (e.clientX - dsx) * k;
+    dragRec.y = oy + (e.clientY - dsy) * k;
+    applyTransform(dragRec);
+  });
+  const endDrag = () => { dragRec = null; };
+  svg.addEventListener('pointerup', endDrag);
+  svg.addEventListener('pointercancel', endDrag);
+
+  // 工具
+  $('#spBig').onclick = () => { const r = S.selStamp; if (!r) return; r.s = Math.min(2.6, r.s + 0.28); applyTransform(r); };
+  $('#spSmall').onclick = () => { const r = S.selStamp; if (!r) return; r.s = Math.max(0.35, r.s - 0.28); applyTransform(r); };
+  $('#spRot').onclick = () => { const r = S.selStamp; if (!r) return; r.r = (r.r + 30) % 360; applyTransform(r); };
+  $('#spFlip').onclick = () => { const r = S.selStamp; if (!r) return; r.flip = !r.flip; applyTransform(r); };
+  $('#spDel').onclick = () => {
+    const r = S.selStamp; if (!r) return;
+    r.el.remove();
+    S.stamps = S.stamps.filter(x => x.id !== r.id);
+    selectStamp(null); check();
+  };
+  selectStamp(null);
+
+  function check(){
+    const ok = S.painted.size >= 3 && S.stamps.length >= 1;
+    if (ok && $('#n3').disabled){
+      $('#n3').disabled = false;
+      $('#n3').textContent = '画好了，下一步：放';
+      markDone(3);
+    } else if (!ok && !$('#n3').disabled){
+      $('#n3').disabled = true;
+      $('#n3').textContent = '至少涂三块、贴一枚纹样';
+    }
+  }
+  window.updateMarkerColors = function(){
+    ['mkA','mkB','mkC','mkD'].forEach((id, i) => {
+      const el = document.getElementById(id);
+      if (el) el.setAttribute('fill', S.colors[i] || '#F3E9D2');
+    });
+  };
+})();
+
+/* =========================================================
+   四 · 放
+   ========================================================= */
+let flyRaf = null, flyOn = false;
+(function(){
+  const play = $('#playBox'), marker = $('#marker'), band = $('#band'),
+        prog = $('#flyProg'), livesEl = $('#lives'), msg = $('#flyMsg'),
+        windTag = $('#windTag'), n4 = $('#n4'), sky = $('#sky'), tip = $('#flyTip');
+
+  for (let i=0;i<7;i++){
+    const c = document.createElement('div');
+    c.className = 'cloudLine';
+    c.style.top = (10 + i*12) + '%';
+    c.style.width = (50 + Math.random()*120) + 'px';
+    c.style.animationDuration = (7 + Math.random()*8).toFixed(1) + 's';
+    c.style.animationDelay = (-Math.random()*8).toFixed(1) + 's';
+    sky.appendChild(c);
+  }
+
+  /* 三档风力 */
+  const WINDS = [
+    {name:'2 级微风', tag:[2,0.6], amp:20, freq:0.46, bandH:28, miss:0.55},
+    {name:'4 级和风', tag:[4,1.6], amp:26, freq:0.62, bandH:24, miss:1},
+    {name:'6 级强风', tag:[6,0.8], amp:30, freq:0.85, bandH:17, miss:1.35}
+  ];
+  const WDESC = [
+    '2 级微风：风带走得慢，风筝软绵绵的，手别急。',
+    '4 级和风：风筝吃得饱，手要勤着收线、放线。',
+    '6 级强风：风带又窄又快，阵风一来要更快跟上。'
+  ];
+  $$('#windOpts .windOpt').forEach(w => w.addEventListener('click', () => {
+    $$('#windOpts .windOpt').forEach(x => x.classList.remove('on'));
+    w.classList.add('on');
+    S.windIdx = Number(w.dataset.w);
+    S.windLabel = WINDS[S.windIdx].name;
+    $('#windDesc').textContent = WDESC[S.windIdx];
+    if (curCh === 4) startFly();
+    toast('换到 ' + S.windLabel);
+  }));
+
+  let pos = 55, tgt = 55, t = 0, hold = 0, lives = 3, miss = 0, last = 0, gustT = 0, nextGust = 4;
+  const gustWarn = $('#gustWarn'), altTag = $('#altTag');
+
+  function reset(){
+    t = 0; hold = 0; lives = 3; miss = 0; pos = 55; tgt = 55;
+    gustT = 0; nextGust = 4 + Math.random()*3;
+    gustWarn.classList.remove('on');
+    prog.style.width = '0%';
+    msg.classList.remove('show');
+    n4.disabled = !S.flyDone;
+    livesEl.innerHTML = '<i></i><i></i><i></i>';
+    marker.style.top = '55%';
+    altTag.textContent = '高度 0 米';
+    tip.textContent = '拖住风筝';
+    band.style.height = WINDS[S.windIdx].bandH + '%';
+  }
+
+  function loop(ts){
+    if (!flyOn) return;
+    const dt = Math.min(0.05, (ts - last)/1000 || 0.016);
+    last = ts; t += dt;
+
+    pos += (tgt - pos) * Math.min(1, dt * 13);
+    marker.style.top = pos + '%';
+    const sp = document.getElementById('stringPath');
+    if (sp) sp.setAttribute('d', 'M50 100 Q' + (50 + 14*Math.sin(t*2.1)).toFixed(2) + ' ' +
+      ((100+pos)/2).toFixed(2) + ' 50 ' + pos.toFixed(2));
+
+    const cfg = WINDS[S.windIdx] || WINDS[1];
+    const BH = cfg.bandH;
+
+    // 阵风：每隔几秒来一阵，风带摆得更急
+    if (gustT > 0){
+      gustT -= dt;
+      if (gustT <= 0) gustWarn.classList.remove('on');
+    } else {
+      nextGust -= dt;
+      if (nextGust <= 0 && t > 1.2){
+        gustT = 1.8; nextGust = 6 + Math.random()*4;
+        gustWarn.classList.add('on');
+        buzz(15);
+      }
+    }
+    const gustOn = gustT > 0;
+    const bt = 38 + cfg.amp * Math.sin(t * cfg.freq * (gustOn ? 2.3 : 1));
+    band.style.top = bt + '%';
+    band.classList.toggle('gust', gustOn);
+    const inside = pos >= bt && pos <= bt + BH;
+    windTag.textContent = '风 ' + Math.max(1, Math.round(cfg.tag[0] + cfg.tag[1] * Math.sin(t * cfg.freq))) + ' 级';
+    altTag.textContent = '高度 ' + Math.round(Math.max(0, 100 - pos) * 2.2) + ' 米';
+
+    if (inside){
+      hold += dt; miss = Math.max(0, miss - dt*0.7);
+      tip.textContent = gustOn ? '阵风里，稳住线' : '在风带里';
+    } else {
+      miss += dt * cfg.miss * (gustOn ? 0.55 : 1);
+      tip.textContent = pos < bt ? '风大，收线' : '风小，放线';
+      if (miss > 1.2 && lives > 0){
+        lives--; miss = 0; buzz(40);
+        let h = '';
+        for (let i=0;i<3;i++) h += '<i class="' + (i < lives ? '' : 'off') + '"></i>';
+        livesEl.innerHTML = h;
+        if (lives === 0) return lose();
+      }
+    }
+    prog.style.width = Math.min(100, hold/15*100) + '%';
+    if (hold >= 15) return win();
+    flyRaf = requestAnimationFrame(loop);
+  }
+
+  function win(){
+    flyOn = false; cancelAnimationFrame(flyRaf);
+    msg.innerHTML = '起来了。<br><span style="font-size:12px;color:#c8bda3;font-weight:400">风大收线，风小放线</span>';
+    msg.classList.add('show');
+    n4.disabled = false; n4.textContent = '看一看它的第二人生';
+    S.flyDone = true;
+    markDone(4);
+    buzz([20,40,20]);
+  }
+  function lose(){
+    flyOn = false; cancelAnimationFrame(flyRaf);
+    msg.textContent = '线断了，再来一次';
+    msg.classList.add('show');
+    setTimeout(() => { reset(); startFly(); }, 1300);
+  }
+
+  play.addEventListener('pointerdown', e => {
+    play.setPointerCapture(e.pointerId);
+    play._ly = e.clientY; play._dg = true;
+  });
+  play.addEventListener('pointermove', e => {
+    if (!play._dg || !flyOn) return;
+    const d = e.clientY - play._ly; play._ly = e.clientY;
+    const h = play.getBoundingClientRect().height;
+    tgt = Math.max(2, Math.min(98, tgt + d/h*100));
+  });
+  const up = () => { play._dg = false; };
+  play.addEventListener('pointerup', up);
+  play.addEventListener('pointercancel', up);
+
+  window.startFly = function(){
+    reset();
+    if (window.updateMarkerColors) window.updateMarkerColors();
+    flyOn = true; last = performance.now();
+    cancelAnimationFrame(flyRaf);
+    flyRaf = requestAnimationFrame(loop);
+  };
+  window.stopFly = function(){ flyOn = false; cancelAnimationFrame(flyRaf); };
+})();
+
+/* =========================================================
+   拓展 · 匹配 / 问答 / 声音
+   ========================================================= */
+// 标签
+$$('#tabs button').forEach(b => b.addEventListener('click', () => {
+  $$('#tabs button').forEach(x => x.classList.remove('on'));
+  b.classList.add('on');
+  $$('.tabPane').forEach(p => p.classList.remove('on'));
+  $('#pane-' + b.dataset.tab).classList.add('on');
+  const notes = {
+    match:'左边点纹样，右边点寓意，配对了会变绿。',
+    puzzle:'点空格旁边的方块，把画滑回原样。',
+    atlas:'点一张卡片，看六类风筝长什么样、怎么飞。',
+    quiz:'五道题，都是前面四关讲过的常识。',
+    sound:'点一下播放，再点一下停止。'
+  };
+  $('#tabNote').textContent = notes[b.dataset.tab];
+  if (b.dataset.tab === 'puzzle' && window.pzEnsure) window.pzEnsure();
+}));
+
+// 匹配
+(function(){
+  const PAIRS = [
+    {k:'bat', icon:'sp-bat', name:'蝙蝠', mean:'福', why:'蝠与福同音，年画上五只蝙蝠就是"五福临门"，风筝常把它画在翅尖。'},
+    {k:'peony', icon:'sp-peony', name:'牡丹', mean:'富贵', why:'牡丹称花中之王，杨家埠画店最常卖的题材，一般居中、花瓣重笔浓抹。'},
+    {k:'peach', icon:'sp-peach', name:'寿桃', mean:'长寿', why:'桃取西王母蟠桃的典故，祝寿风筝上必配，桃尖常点一点朱红。'},
+    {k:'cloud', icon:'sp-cloud', name:'祥云', mean:'如意升腾', why:'云纹走的是"升"的意思，风筝靠风上天，云纹就贴着骨架画在角上。'},
+    {k:'butterfly', icon:'sp-butterfly', name:'蝴蝶', mean:'耄耋高寿', why:'"蝶"谐音"耋"，八十曰耋；两只蝴蝶同飞叫"双蝶共舞"，祝的是高寿与圆满。'},
+    {k:'fish', icon:'sp-fish', name:'金鱼', mean:'金玉满堂', why:'鱼谐音"余"，金鱼又以"金"字当头，画在风筝上取金玉满堂、连年有余。'}
+  ];
+  const L = $('#leftItems'), R = $('#rightItems');
+  PAIRS.forEach(p => {
+    const d = document.createElement('div');
+    d.className = 'item'; d.dataset.k = p.k;
+    d.innerHTML = '<svg width="22" height="22" viewBox="0 0 100 100"><use href="#' + p.icon + '"/></svg><span>' + p.name + '</span>';
+    L.appendChild(d);
+  });
+  const shuffled = PAIRS.slice().sort(() => Math.random() - 0.5);
+  shuffled.forEach(p => {
+    const d = document.createElement('div');
+    d.className = 'item'; d.dataset.k = p.k;
+    d.innerHTML = '<span>' + p.mean + '</span>';
+    R.appendChild(d);
+  });
+  let selL = null, done = 0;
+  L.addEventListener('click', e => {
+    const it = e.target.closest('.item'); if (!it || it.classList.contains('ok')) return;
+    $$('#leftItems .item').forEach(x => x.classList.remove('sel'));
+    it.classList.add('sel'); selL = it;
+  });
+  R.addEventListener('click', e => {
+    const it = e.target.closest('.item'); if (!it || it.classList.contains('ok')) return;
+    if (!selL){ toast('先在左边选一个纹样'); return; }
+    if (it.dataset.k === selL.dataset.k){
+      it.classList.add('ok'); selL.classList.add('ok'); selL.classList.remove('sel');
+      selL = null; done++;
+      const rec = PAIRS.find(p => p.k === it.dataset.k);
+      const cell = document.createElement('div');
+      cell.className = 'logCell';
+      cell.innerHTML = '<b>' + rec.name + ' → ' + rec.mean + '</b>' + rec.why;
+      $('#matchLog').appendChild(cell);
+      while ($('#matchLog').children.length > 4) $('#matchLog').firstElementChild.remove();
+      requestAnimationFrame(() => cell.classList.add('in'));
+      $('#matchProg').textContent = '已配 ' + done + ' / 6';
+      sfx(660, 0.1);
+      if (done === 6){ toast('六对都配上了：福、富贵、长寿、如意、高寿、金玉满堂'); S.matchDone = true; markDone(5); }
+    } else {
+      it.classList.add('bad');
+      setTimeout(() => it.classList.remove('bad'), 380);
+    }
+  });
+})();
+
+// 拼图 · 九宫格
+(function(){
+  const board = $('#puzzleBoard'), movesEl = $('#pzMoves'), rightEl = $('#pzRight'), msgEl = $('#pzMsg');
+  let order = [0,1,2,3,4,5,6,7,8], moves = 0, built = false, done = false, imgURL = '';
+
+  function makeImage(){
+    const cv = document.createElement('canvas');
+    cv.width = 300; cv.height = 300;
+    const ctx = cv.getContext('2d');
+    const g = ctx.createLinearGradient(0, 0, 300, 300);
+    g.addColorStop(0, '#F7EEDB'); g.addColorStop(1, '#E3D2AA');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, 300, 300);
+    // 一块淡青的天
+    const sky = ctx.createRadialGradient(150, 122, 10, 150, 122, 128);
+    sky.addColorStop(0, 'rgba(96,150,160,.55)'); sky.addColorStop(1, 'rgba(96,150,160,0)');
+    ctx.fillStyle = sky; ctx.beginPath(); ctx.arc(150, 122, 132, 0, Math.PI*2); ctx.fill();
+    ctx.strokeStyle = 'rgba(200,50,43,.16)'; ctx.lineWidth = 2;
+    for (let r=34; r<130; r+=32){ ctx.beginPath(); ctx.arc(150, 122, r, 0, Math.PI*2); ctx.stroke(); }
+    const DEF = {0:'#C8322B', 1:'#E4AF35', 2:'#2C6E7C', 3:'#F3E9D2', 4:'#C8322B'};
+    const cols = ['0','1','2','3','4'].map(k => (S.colors[k] && S.colors[k] !== '#F3E9D2') ? S.colors[k] : DEF[k]);
+    drawKiteOn(ctx, 150, 88, 60, cols);
+    ctx.fillStyle = '#8A7A5C'; ctx.font = '400 14px serif'; ctx.textAlign = 'center';
+    ctx.fillText('一只风筝的四道关', 150, 292);
+    return cv.toDataURL('image/png');
+  }
+  function render(){
+    board.innerHTML = '';
+    for (let i=0;i<9;i++){
+      const d = document.createElement('div');
+      d.className = 'tile' + (order[i] === 8 ? ' blank' : '');
+      if (order[i] !== 8){
+        const id = order[i];
+        d.style.backgroundImage = 'url(' + imgURL + ')';
+        d.style.backgroundPosition = '-' + (id % 3) * 100 + 'px -' + Math.floor(id / 3) * 100 + 'px';
+      }
+      d.addEventListener('click', () => slide(i));
+      board.appendChild(d);
+    }
+    const right = order.reduce((a, p, i) => a + (p === i && p !== 8 ? 1 : 0), 0);
+    movesEl.textContent = moves;
+    rightEl.textContent = right + ' / 8';
+  }
+  function slide(i){
+    if (done) return;
+    const b = order.indexOf(8);
+    if (Math.abs(Math.floor(i/3) - Math.floor(b/3)) + Math.abs(i%3 - b%3) !== 1) return;
+    [order[i], order[b]] = [order[b], order[i]];
+    moves++;
+    render();
+    buzz(5);
+    if (order.every((p, k) => p === k)){
+      done = true;
+      msgEl.textContent = '拼好了！一共走了 ' + moves + ' 步';
+      toast('拼好了——一只完整的风筝');
+      sfx(880, 0.24); sfx(1100, 0.3);
+      S.puzzleDone = true;
+      markDone(5);
+    }
+  }
+  function shuffle(){
+    let tries = 0;
+    do {
+      order = [0,1,2,3,4,5,6,7,8];
+      let b = 8, prev = -1;
+      for (let n=0; n<80; n++){
+        const r = Math.floor(b/3), c = b%3, nb = [];
+        if (r>0) nb.push(b-3);
+        if (r<2) nb.push(b+3);
+        if (c>0) nb.push(b-1);
+        if (c<2) nb.push(b+1);
+        const cand = nb.filter(x => x !== prev);
+        const pick = cand[Math.floor(Math.random()*cand.length)];
+        [order[b], order[pick]] = [order[pick], order[b]];
+        prev = b; b = pick;
+      }
+      tries++;
+    } while (tries < 8 && order.every((p, k) => p === k));
+    moves = 0; done = false;
+    msgEl.textContent = '　';
+    imgURL = makeImage();
+    render();
+  }
+  $('#pzShuffle').addEventListener('click', () => { shuffle(); toast('重新打乱，再来一次'); });
+  window.pzEnsure = function(){
+    if (!built){ built = true; shuffle(); }
+  };
+})();
+
+// 风筝图鉴
+(function(){
+  const DATA = [
+    {k:'hard', name:'硬翅', sub:'沙燕 / 燕子',
+     d:'翅膀上下都有竹条撑成硬边，中间凹、两侧高，像一对硬挺的膀子。吃风大、飞得稳，风大也扛得住，潍坊的"沙燕"就是代表。',
+     svg:'<svg viewBox="0 0 100 100"><path d="M50 8 L8 40 Q30 44 50 36 Q70 44 92 40 Z" fill="#C8322B"/><path d="M50 36 L30 86 L50 74 L70 86 Z" fill="#E4AF35"/><path d="M50 8 L50 78" stroke="#1B1A18" stroke-width="2"/></svg>'},
+    {k:'soft', name:'软翅', sub:'蜻蜓 / 蝴蝶 / 凤凰',
+     d:'翅膀只有上边一根竹条，下边靠面料自己张开的弧度，飞起来翅膀会轻轻抖动，像活的。糊蜻蜓用绢，说的就是这一类。',
+     svg:'<svg viewBox="0 0 100 100"><path d="M50 30 Q20 6 6 30 Q22 44 50 40 Z" fill="#2C6E7C"/><path d="M50 30 Q80 6 94 30 Q78 44 50 40 Z" fill="#2C6E7C"/><path d="M50 24 L50 84" stroke="#1B1A18" stroke-width="4"/></svg>'},
+    {k:'string', name:'串式', sub:'龙头蜈蚣',
+     d:'龙头加一长串圆片腰节，几十上百节串在同一根主线上，长可到上百米。放飞时整条身子一节一节拱起来，像龙在空中游。',
+     svg:'<svg viewBox="0 0 100 100"><circle cx="50" cy="20" r="14" fill="#C8322B"/><circle cx="50" cy="44" r="9" fill="#E4AF35"/><circle cx="50" cy="62" r="9" fill="#E4AF35"/><circle cx="50" cy="80" r="9" fill="#E4AF35"/><path d="M50 34 L50 88" stroke="#1B1A18" stroke-width="2"/></svg>'},
+    {k:'board', name:'板式', sub:'平板风筝',
+     d:'一块平板，四周用竹条撑起边框，画面平平整整，像一块会飞的画板。做法简单，放得又稳又高，年画里的人物、吉语常放这一种。',
+     svg:'<svg viewBox="0 0 100 100"><rect x="18" y="22" width="64" height="56" rx="3" fill="#F3E9D2" stroke="#1B1A18" stroke-width="3"/><path d="M18 22 L82 78 M82 22 L18 78" stroke="#C8322B" stroke-width="3"/></svg>'},
+    {k:'solid', name:'立体', sub:'宫灯 / 瓶 / 龙凤船',
+     d:'用竹条扎出前后有空间的骨架，再糊面彩绘。放到天上像一件小雕塑在飞，最费工，也是最受欢迎的收藏品。',
+     svg:'<svg viewBox="0 0 100 100"><path d="M50 10 L74 46 L50 82 L26 46 Z" fill="#E4AF35" stroke="#1B1A18" stroke-width="2.5"/><path d="M50 10 L50 82 M26 46 L74 46 M38 28 L62 64 M62 28 L38 64" stroke="#1B1A18" stroke-width="1.6"/></svg>'},
+    {k:'mini', name:'微型', sub:'掌心风筝',
+     d:'只有几厘米，百米的大风筝缩到掌心大，骨架细得像针。冰箱贴、风铃、可佩戴饰品都从这里来，拼的全是手上功夫。',
+     svg:'<svg viewBox="0 0 100 100"><path d="M50 26 L70 52 L50 78 L30 52 Z" fill="#2C6E7C" stroke="#1B1A18" stroke-width="2.5"/><circle cx="50" cy="52" r="44" fill="none" stroke="rgba(200,50,43,.4)" stroke-width="2" stroke-dasharray="4 5"/></svg>'}
+  ];
+  const grid = $('#atlasGrid'), detail = $('#atlasDetail');
+  grid.innerHTML = DATA.map((d, i) =>
+    '<div class="atlasCard" data-i="' + i + '">' + d.svg + '<b>' + d.name + '</b><span>' + d.sub + '</span></div>').join('');
+  grid.addEventListener('click', e => {
+    const card = e.target.closest('.atlasCard'); if (!card) return;
+    const d = DATA[Number(card.dataset.i)];
+    $$('#atlasGrid .atlasCard').forEach(c => c.classList.remove('on'));
+    card.classList.add('on');
+    detail.innerHTML = '<b>' + d.name + '</b><p><em>' + d.sub + '</em></p><p>' + d.d + '</p>';
+    S.atlasSeen.add(d.k);
+    if (S.atlasSeen.size === DATA.length){
+      toast('六类风筝都看过了');
+      markDone(5);
+    }
+  });
+})();
+
+// 问答
+(function(){
+  const QS = [
+    {q:'潍坊风筝的"四艺"指的是？', o:['扎、糊、绘、放','编、绣、染、织','捏、烧、雕、磨','剪、贴、印、染'], a:0,
+     why:'一只风筝 36 道工序，核心就是扎骨架、糊面料、绘画样、放飞这四个动作，也就是"四艺"。'},
+    {q:'潍坊风筝列入首批国家级非遗是哪一年？', o:['2001 年','2006 年','2011 年','2018 年'], a:1,
+     why:'2006 年 5 月，潍坊风筝制作技艺与杨家埠木版年画同批进入第一批国家级非遗名录。'},
+    {q:'糊蜻蜓风筝，老做法讲究用哪种面料？', o:['宣纸','绢','麻布','棉纸'], a:1,
+     why:'老口诀"糊蜻蜓用绢，糊龙青鱼尾巴用绸"。绢轻而韧，蜻蜓翅薄，才挂得住风。'},
+    {q:'杨家埠年画与风筝共用的配色脾气是？', o:['淡雅水墨','素色留白','块色艳丽、重笔浓抹','单色线描'], a:2,
+     why:'同村同源，一套版、一盒色。朱红、石青、藤黄、墨黑四色块面平涂，远看要抢眼。'},
+    {q:'风筝"放"这一步的口诀是？', o:['线越紧越稳','越高越好','松手不管','风大收线、风小放线'], a:3,
+     why:'线是手感的延伸：风顶得猛就收，风软了就放，靠这一收一放把风筝稳在气流里。'}
+  ];
+  let idx = 0, score = 0;
+  const wrap = $('#quizWrap');
+
+  function render(){
+    if (idx >= QS.length){ return end(); }
+    const q = QS[idx];
+    wrap.innerHTML =
+      '<p class="qNum">第 ' + (idx+1) + ' / ' + QS.length + ' 题　·　答对 ' + score + ' 题</p>' +
+      '<p class="qText">' + q.q + '</p>' +
+      '<div class="options">' + q.o.map((t, i) =>
+        '<div class="opt" data-i="' + i + '">' + t + '</div>').join('') + '</div>';
+    $$('#quizWrap .opt').forEach(el => el.onclick = () => pick(Number(el.dataset.i)));
+    $('#qProgFill').style.width = (idx / QS.length * 100) + '%';
+    $('#qExplain').textContent = '答完一题，这里给出出处和依据。';
+  }
+  function pick(i){
+    const q = QS[idx];
+    const opts = $$('#quizWrap .opt');
+    opts.forEach(o => o.style.pointerEvents = 'none');
+    opts[q.a].classList.add('right');
+    if (i === q.a) score++;
+    else opts[i].classList.add('wrong');
+    $('#qExplain').innerHTML = '<b>' + (i === q.a ? '答对了 · ' : '正解：' + q.o[q.a] + ' · ') + '</b>' + q.why;
+    $('#qProgFill').style.width = ((idx + 1) / QS.length * 100) + '%';
+    buzz(i === q.a ? 12 : 30);
+    setTimeout(() => { idx++; render(); }, 1100);
+  }
+  function end(){
+    S.quizScore = score; S.quizDone = true;
+    const title = score >= 5 ? '风筝非遗小达人' : score >= 3 ? '风筝学徒' : '初来乍到';
+    wrap.innerHTML =
+      '<div class="quizEnd"><b>' + score + ' / ' + QS.length + '</b>' +
+      '<p class="qText" style="font-size:15px;">称号：' + title + '</p>' +
+      '<p class="matNote" style="text-align:center;">这个称号会印在你的纸鸢卡上。</p>' +
+      '<button class="btn ghost" style="width:auto;margin:14px auto 0;display:inline-block;padding:0 18px;" id="againQ">再答一次</button></div>';
+    $('#againQ').onclick = () => { idx = 0; score = 0; render(); };
+    $('#qProgFill').style.width = '100%';
+    markDone(5);
+  }
+  render();
+})();
+
+// 声音（WebAudio 实时合成）
+(function(){
+  let ctx = null;
+  function ac(){
+    if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
+    if (ctx.state === 'suspended') ctx.resume();
+    return ctx;
+  }
+  let current = null;
+  let waveBars = [], waveRaf = null;
+
+  (function buildWave(){
+    const w = $('#wave'); if (!w) return;
+    for (let i=0;i<26;i++){
+      const b = document.createElement('i');
+      b.style.height = (4 + Math.random()*10) + 'px';
+      w.appendChild(b); waveBars.push(b);
+    }
+  })();
+
+  function waveStart(){
+    waveStop();
+    let t = 0;
+    const step = () => {
+      t += 0.12;
+      waveBars.forEach((b, i) => {
+        const v = 0.5 + 0.5*Math.sin(t*1.7 + i*0.55) * Math.sin(t*0.6 + i*0.21);
+        b.style.height = (4 + v*44).toFixed(1) + 'px';
+      });
+      waveRaf = requestAnimationFrame(step);
+    };
+    step();
+  }
+  function waveStop(){
+    if (waveRaf) cancelAnimationFrame(waveRaf);
+    waveRaf = null;
+    waveBars.forEach(b => { b.style.height = (3 + Math.random()*5).toFixed(1) + 'px'; });
+  }
+
+  function noise(dur){
+    const c = ac();
+    const len = Math.floor(c.sampleRate * dur);
+    const buf = c.createBuffer(1, len, c.sampleRate);
+    const d = buf.getChannelData(0);
+    for (let i=0;i<len;i++) d[i] = (Math.random()*2-1) * (1 - i/len);
+    return buf;
+  }
+
+  function play(snd, card){
+    stop();
+    const c = ac();
+    const t0 = c.currentTime;
+
+    if (snd === 'wind'){
+      const src = c.createBufferSource();
+      src.buffer = noise(5); src.loop = true;
+      const lp = c.createBiquadFilter();
+      lp.type = 'lowpass'; lp.frequency.value = 480;
+      const g = c.createGain();
+      g.gain.setValueAtTime(0, t0);
+      g.gain.linearRampToValueAtTime(0.32, t0 + 0.8);
+      g.gain.linearRampToValueAtTime(0.22, t0 + 3.4);
+      g.gain.linearRampToValueAtTime(0, t0 + 4.6);
+      src.connect(lp).connect(g).connect(c.destination);
+      src.start(t0); src.stop(t0 + 4.8);
+      current = {node:src, card:card, t:4800};
+    } else if (snd === 'whistle'){
+      const osc = c.createOscillator();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(760, t0);
+      osc.frequency.linearRampToValueAtTime(1180, t0 + 1.1);
+      const lfo = c.createOscillator();
+      lfo.frequency.value = 7.5;
+      const lfoG = c.createGain(); lfoG.gain.value = 26;
+      lfo.connect(lfoG).connect(osc.frequency);
+      const g = c.createGain();
+      g.gain.setValueAtTime(0, t0);
+      g.gain.linearRampToValueAtTime(0.13, t0 + 0.3);
+      g.gain.linearRampToValueAtTime(0, t0 + 1.8);
+      osc.connect(g).connect(c.destination);
+      osc.start(t0); lfo.start(t0);
+      osc.stop(t0 + 1.9); lfo.stop(t0 + 1.9);
+      current = {node:osc, card:card, t:1900};
+    } else {
+      const notes = [523.25, 659.25, 783.99, 659.25, 587.33, 523.25];
+      notes.forEach((f, i) => {
+        const o = c.createOscillator();
+        o.type = 'triangle';
+        o.frequency.value = f;
+        const g = c.createGain();
+        const st = t0 + i*0.32;
+        g.gain.setValueAtTime(0, st);
+        g.gain.linearRampToValueAtTime(0.16, st + 0.04);
+        g.gain.exponentialRampToValueAtTime(0.001, st + 0.30);
+        o.connect(g).connect(c.destination);
+        o.start(st); o.stop(st + 0.32);
+      });
+      current = {node:null, card:card, t:notes.length*320 + 120};
+    }
+    card.classList.add('playing');
+    waveStart();
+    if (current.timer) clearTimeout(current.timer);
+    current.timer = setTimeout(() => { card.classList.remove('playing'); current = null; waveStop(); }, current.t);
+  }
+
+  function stop(){
+    if (current && current.node){ try{ current.node.stop(); }catch(e){} }
+    if (current && current.timer) clearTimeout(current.timer);
+    $$('.soundCard').forEach(c => c.classList.remove('playing'));
+    current = null;
+    waveStop();
+  }
+
+  $$('.soundCard').forEach(card => card.addEventListener('click', () => {
+    if (card.classList.contains('playing')){ stop(); return; }
+    play(card.dataset.snd, card);
+  }));
+  window.stopSound = stop;
+})();
+
+/* =========================================================
+   后记 · 纸鸢卡
+   ========================================================= */
+function colorOf(i){ return S.colors[i] || '#F3E9D2'; }
+
+function drawKiteOn(ctx, cx, cy, s, cols){
+  const top = [cx, cy - s], left = [cx - s*0.78, cy], right = [cx + s*0.78, cy], bottom = [cx, cy + s];
+  const c = [cx, cy];
+  [[top,left,c,cols[0]],[top,right,c,cols[1]],[left,bottom,c,cols[2]],[right,bottom,c,cols[3]]].forEach(q => {
+    ctx.beginPath();
+    ctx.moveTo(q[0][0], q[0][1]); ctx.lineTo(q[1][0], q[1][1]); ctx.lineTo(q[2][0], q[2][1]);
+    ctx.closePath();
+    ctx.fillStyle = q[3]; ctx.fill();
+    ctx.strokeStyle = '#1B1A18'; ctx.lineWidth = 6; ctx.lineJoin = 'round'; ctx.stroke();
+  });
+  ctx.strokeStyle = 'rgba(27,26,24,.5)'; ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.moveTo(top[0], top[1]); ctx.lineTo(bottom[0], bottom[1]);
+  ctx.moveTo(left[0], left[1]); ctx.lineTo(right[0], right[1]);
+  ctx.stroke();
+  for (let i=0;i<2;i++){
+    const ty = bottom[1] + 34 + i*44;
+    ctx.beginPath();
+    ctx.moveTo(cx, ty); ctx.lineTo(cx-18, ty+21); ctx.lineTo(cx, ty+42); ctx.lineTo(cx+18, ty+21);
+    ctx.closePath();
+    ctx.fillStyle = cols[4] || '#C8322B'; ctx.fill();
+    ctx.strokeStyle = '#1B1A18'; ctx.lineWidth = 4; ctx.stroke();
+  }
+  ctx.strokeStyle = '#1B1A18'; ctx.lineWidth = 2.4;
+  ctx.beginPath(); ctx.moveTo(bottom[0], bottom[1]); ctx.lineTo(cx, bottom[1] + 122); ctx.stroke();
+}
+
+function drawStampShape(ctx, sid, r){
+  ctx.lineJoin = 'round';
+  if (sid === 'bat'){
+    ctx.fillStyle = '#C8322B';
+    ctx.beginPath(); ctx.ellipse(0, 0, r*.32, r*.48, 0, 0, 7); ctx.fill();
+    [-1,1].forEach(sd => {
+      ctx.beginPath();
+      ctx.moveTo(sd*r*.18, -r*.2); ctx.lineTo(sd*r*.95, -r*.55); ctx.lineTo(sd*r*.72, r*.05);
+      ctx.lineTo(sd*r*.98, r*.5); ctx.lineTo(sd*r*.18, r*.38); ctx.closePath(); ctx.fill();
+    });
+  } else if (sid === 'peony'){
+    ctx.fillStyle = '#C8322B';
+    for (let i=0;i<8;i++){ const a = i*Math.PI/4; ctx.beginPath(); ctx.ellipse(Math.cos(a)*r*.52, Math.sin(a)*r*.52, r*.38, r*.28, a, 0, 7); ctx.fill(); }
+    ctx.fillStyle = '#E4AF35'; ctx.beginPath(); ctx.arc(0, 0, r*.38, 0, 7); ctx.fill();
+  } else if (sid === 'cloud'){
+    ctx.fillStyle = '#2C6E7C';
+    ctx.beginPath(); ctx.arc(-r*.42, r*.16, r*.4, 0, 7); ctx.arc(r*.02, -r*.14, r*.52, 0, 7);
+    ctx.arc(r*.52, r*.18, r*.36, 0, 7); ctx.rect(-r*.42, r*.16, r*.94, r*.4); ctx.fill();
+  } else if (sid === 'peach'){
+    ctx.fillStyle = '#C8322B';
+    ctx.beginPath(); ctx.moveTo(0, -r*.45);
+    ctx.bezierCurveTo(r*.95, -r, r*.95, r*.25, 0, r*.92);
+    ctx.bezierCurveTo(-r*.95, r*.25, -r*.95, -r, 0, -r*.45); ctx.fill();
+    ctx.strokeStyle = '#4E7D4A'; ctx.lineWidth = Math.max(3, r*.09);
+    ctx.beginPath(); ctx.moveTo(0, -r*.45); ctx.lineTo(r*.16, -r*.9); ctx.stroke();
+  } else if (sid === 'butterfly'){
+    ctx.fillStyle = '#C8322B';
+    ctx.beginPath(); ctx.ellipse(-r*.48, -r*.22, r*.46, r*.36, -0.4, 0, 7); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(r*.48, -r*.22, r*.46, r*.36, 0.4, 0, 7); ctx.fill();
+    ctx.fillStyle = '#E4AF35';
+    ctx.beginPath(); ctx.ellipse(-r*.36, r*.38, r*.32, r*.26, 0.35, 0, 7); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(r*.36, r*.38, r*.32, r*.26, -0.35, 0, 7); ctx.fill();
+    ctx.fillStyle = '#1B1A18'; ctx.beginPath(); ctx.ellipse(0, 0, r*.1, r*.5, 0, 0, 7); ctx.fill();
+  } else if (sid === 'fish'){
+    ctx.fillStyle = '#2C6E7C';
+    ctx.beginPath(); ctx.ellipse(-r*.12, 0, r*.58, r*.4, 0, 0, 7); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(r*.4, 0); ctx.lineTo(r, -r*.45); ctx.lineTo(r*.9, 0); ctx.lineTo(r, r*.45); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#F3E9D2'; ctx.beginPath(); ctx.arc(-r*.4, -r*.08, r*.09, 0, 7); ctx.fill();
+  } else if (sid === 'lotus'){
+    ctx.fillStyle = '#E78A8A';
+    [[0,0,1],[-0.46,-0.1,0.82],[0.46,-0.1,0.82],[-0.82,0.26,0.62],[0.82,0.26,0.62]].forEach(q => {
+      ctx.beginPath(); ctx.ellipse(q[0]*r, q[1]*r, r*.2*q[2], r*.55*q[2], q[0]*0.9, 0, 7); ctx.fill();
+    });
+    ctx.fillStyle = '#4E7D4A'; ctx.beginPath(); ctx.ellipse(0, r*.46, r*.55, r*.2, 0, 0, 7); ctx.fill();
+  } else if (sid === 'coin'){
+    ctx.fillStyle = '#E4AF35'; ctx.beginPath(); ctx.arc(0, 0, r*.86, 0, 7); ctx.fill();
+    ctx.strokeStyle = '#B8872A'; ctx.lineWidth = Math.max(3, r*.09);
+    ctx.beginPath(); ctx.arc(0, 0, r*.86, 0, 7); ctx.stroke();
+    ctx.fillStyle = '#F7EEDB'; ctx.fillRect(-r*.3, -r*.3, r*.6, r*.6);
+    ctx.strokeRect(-r*.3, -r*.3, r*.6, r*.6);
+  } else if (sid === 'eyes'){
+    ctx.strokeStyle = '#1B1A18'; ctx.lineWidth = Math.max(3, r*.1);
+    [-1,1].forEach(sd => {
+      ctx.fillStyle = '#F3E9D2';
+      ctx.beginPath(); ctx.ellipse(sd*r*.45, 0, r*.36, r*.24, 0, 0, 7); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#1B1A18'; ctx.beginPath(); ctx.arc(sd*r*.45, 0, r*.13, 0, 7); ctx.fill();
+    });
+  } else {
+    ctx.fillStyle = '#E4AF35'; ctx.beginPath(); ctx.arc(0, 0, r*.5, 0, 7); ctx.fill();
+  }
+}
+
+function drawStampsOn(ctx, cx, cy, k){
+  S.stamps.forEach(rec => {
+    const x = cx + (rec.x - 150) * k, y = cy + (rec.y - 154) * k;
+    const r = 46 * rec.s * k;
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate((rec.r || 0) * Math.PI / 180);
+    ctx.scale(rec.flip ? -1 : 1, 1);
+    ctx.globalAlpha = 0.94;
+    drawStampShape(ctx, rec.sid, r);
+    ctx.restore();
+  });
+}
+
+function drawCard(){
+  const cvs = document.getElementById('cardCanvas');
+  const W = 1500, H = 1000;
+  cvs.width = W; cvs.height = H;
+  const ctx = cvs.getContext('2d');
+
+  const g = ctx.createLinearGradient(0, 0, W, H);
+  g.addColorStop(0, '#F9F2E2'); g.addColorStop(1, '#E7DAB9');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  ctx.strokeStyle = 'rgba(200,50,43,.62)'; ctx.lineWidth = 3;
+  ctx.strokeRect(36, 36, W-72, H-72);
+
+  // 左侧风筝（含用户贴的纹样）
+  drawKiteOn(ctx, 430, 430, 215, [colorOf(0), colorOf(1), colorOf(2), colorOf(3), colorOf(4)]);
+  ctx.save();
+  drawStampsOn(ctx, 430, 430, 215/146);
+  ctx.restore();
+
+  // 右侧文字
+  ctx.textAlign = 'left';
+  ctx.fillStyle = '#8A7A5C';
+  ctx.font = '400 22px sans-serif';
+  ctx.fillText('国家级非物质文化遗产 · 潍坊风筝制作技艺', 800, 180);
+
+  ctx.fillStyle = '#1B1A18';
+  ctx.font = '700 62px serif';
+  ctx.fillText('我的纸鸢', 800, 268);
+
+  ctx.fillStyle = '#C8322B';
+  ctx.font = '700 40px serif';
+  ctx.fillText(S.meaning || '松鹤延年', 800, 336);
+
+  ctx.fillStyle = '#6B5F49';
+  ctx.font = '400 24px sans-serif';
+  const matName = { juan:'绢', zhi:'宣纸', chou:'绸', fang:'防雨绸' }[S.mat] || '未选';
+  const used = ['#C8322B','#2C6E7C','#E4AF35','#1B1A18'].filter(x => Object.values(S.colors).includes(x)).length;
+  const usedTxt = S.painted && S.painted.size ? '涂色 ' + S.painted.size + ' 块 · 用色 ' + used + ' 种' : '素面未上色';
+  ctx.fillText('竹材 ' + (S.bamboo || '未选') + '　·　面料 ' + matName + '　·　' + usedTxt, 800, 396);
+  ctx.fillText('纹样 ' + (S.stamps.length ? S.stamps.length + ' 枚　·　' + stampNames() : '未贴'), 800, 436);
+  ctx.fillText('风级 ' + (S.windLabel || '4 级和风') + '　·　今日测风 ' + (S.windTest || 3) + ' 级' +
+    (S.puzzleDone ? '　·　拼图 ✔' : ''), 800, 472);
+
+  ctx.font = '400 23px sans-serif';
+  ctx.fillStyle = '#8A7A5C';
+  const quizTxt = S.quizDone ? S.quizScore + ' / 5　·　' + (S.quizScore >= 5 ? '风筝非遗小达人' : S.quizScore >= 3 ? '风筝学徒' : '初来乍到') : '未答题';
+  ctx.fillText('非遗问答：' + quizTxt, 800, 520);
+  ctx.fillText('四关：' + (S.frameCount === 3 ? '扎 ✔' : '扎 ✘') + '　' + (S.pasted ? '糊 ✔' : '糊 ✘') + '　' +
+    (S.painted.size >= 3 ? '绘 ✔' : '绘 ✘') + '　' + (S.flyDone ? '放 ✔' : '放 ✘'), 800, 560);
+
+  ctx.fillStyle = '#8A7A5C';
+  ctx.font = '400 21px serif';
+  ctx.fillText('扎要对称 · 糊要平整 · 绘要传神 · 放要高远', 800, 622);
+
+  ctx.strokeStyle = 'rgba(138,122,92,.42)'; ctx.lineWidth = 1.4;
+  ctx.beginPath(); ctx.moveTo(800, 660); ctx.lineTo(W-120, 660); ctx.stroke();
+
+  ctx.fillStyle = '#8A7A5C';
+  ctx.font = '400 21px sans-serif';
+  ctx.fillText('编号 ' + S.code, 800, 712);
+
+  ctx.fillStyle = '#A89676';
+  ctx.font = '400 19px sans-serif';
+  ctx.fillText('2006 年第一批国家级非物质文化遗产名录', 800, 752);
+
+  ctx.textAlign = 'center';
+  ctx.font = '400 18px sans-serif';
+  ctx.fillStyle = 'rgba(138,122,92,.7)';
+  ctx.fillText('鸢续古今 · 创艺新风　|　潍坊风筝非遗交互作品', W/2, H - 74);
+}
+
+function stampNames(){
+  const n = { bat:'蝙蝠', peony:'牡丹', cloud:'祥云', peach:'寿桃', butterfly:'蝴蝶', fish:'金鱼', lotus:'莲花', coin:'铜钱', eyes:'点睛' };
+  const set = Array.from(new Set(S.stamps.map(s => n[s.sid])));
+  return set.join('、');
+}
+
+// 后记 · 文创小卡
+$$('#merchRow .merchChip').forEach(m => m.addEventListener('click', () => {
+  const T = [
+    '透光风筝书签：半透明绢面夹进亚克力，压在书页间，像压着一小片风。',
+    '沙燕金属徽章：硬翅沙燕缩进 3 厘米的锌合金里，别在帆布包上就走。',
+    '竹骨木质香薰：竹条做扩香棒，棉纸扎成风筝灯罩，香一点，像风筝在屋里飞。',
+    'AR 纸鸢明信片：扫一扫，明信片上的风筝在手机里飞起来，还能接着上色。'
+  ];
+  toast(T[Number(m.dataset.m)]);
+  m.classList.add('on');
+}));
+
+$('#dlBtn').addEventListener('click', () => {
+  drawCard();
+  const cvs = document.getElementById('cardCanvas');
+  try{
+    const a = document.createElement('a');
+    a.href = cvs.toDataURL('image/png');
+    a.download = '我的纸鸢-' + S.meaning + '.png';
+    document.body.appendChild(a); a.click(); a.remove();
+    toast('已保存，去相册里看看');
+  }catch(e){
+    toast('长按卡片也可以保存');
+  }
+});
+
+/* =========================================================
+   知识抽屉
+   ========================================================= */
+const KNOW = {
+  1:{t:'扎 · 竹骨里的规矩',
+     h:'<p>一只潍坊风筝要过 <b>36 道工序</b>，核心是"扎、糊、绘、放"四艺。扎是第一步：选竹、破竹、削条、烤骨、扎架。</p>' +
+       '<p>竹材讲究 <b>三年以上的毛竹</b>——太嫩没韧性，一弯就裂；太老纤维糠了，削不动也吃不住力。骨架必须左右对称，硬翅、软翅各有扎法。</p>' +
+       '<p class="q">"扎要对称、糊要平整、绘要传神、放要高远。"</p>' +
+       '<div class="src">资料来源：中国非物质文化遗产网、潍坊国际风筝会综合服务中心</div>'},
+  2:{t:'糊 · 一张纸的脾气',
+     h:'<p>糊，是按风筝的形状挑面料：糊蜻蜓用 <b>绢</b>，因为绢比纸透，翅膀才活得起来；糊龙青鱼时尾部用 <b>绸</b>，放飞时便于迎风抖动。</p>' +
+       '<p>老艺人还有一句印画的口诀：<span class="q">"干巴巴，密乎乎，四外不沾是好的"</span>——纸面要平整、浆糊要匀、边缘不能起翘。</p>' +
+       '<p>今天的风筝，防雨绸、尼龙布已经替掉了大部分纸面，耐候、耐用，但"平"这一条没变。</p>' +
+       '<div class="src">资料来源：中国非物质文化遗产网、潍坊日报</div>'},
+  3:{t:'绘 · 年画与风筝同村',
+     h:'<p>杨家埠有句老话："家家会点染、户户善丹青、个个擅扎鸢。"年画和风筝在同一个村子里长起来，用的是同一套颜色。</p>' +
+       '<p>杨家埠年画的脾气是 <b>构图饱满、造型夸张、线条简练、色彩艳丽</b>，以大红大绿为主调，重笔浓抹，不追求雅致，追求一眼认出。</p>' +
+       '<p>纹样都在说话：蝙蝠是福，牡丹是富贵，桃是寿，莲与鱼是连年有余。</p>' +
+       '<div class="src">资料来源：人民网文化频道、新华网</div>'},
+  4:{t:'放 · 手上的一根线',
+     h:'<p>放风筝不是撒手就跑。<b>风大收线，风小放线</b>：线太松，风筝吃不住风会栽；线太紧，风一顶就翻。</p>' +
+       '<p>线也要挑：小风筝用"缝衣线"，大风筝用"麻线"，绕线工具同样要配。</p>' +
+       '<p>潍坊人把它办成了节日——国际风筝会办了几十届，风筝成了这座城市与世界打交道的名片。</p>' +
+       '<div class="src">资料来源：中国非物质文化遗产网、中国新闻网山东</div>'},
+  5:{t:'拓展 · 纹样与风筝的门类',
+     h:'<p>风筝上的纹样几乎全是谐音：蝠—福，鹿—禄，桃—寿，鱼—余，莲—连，蝶—耋。杨家埠年画和风筝用同一套样子，一句话就能读出一幅画的意思。</p>' +
+       '<p>风筝按结构分六类：<b>硬翅、软翅、串式、板式、立体、微型</b>。硬翅吃风稳，软翅会抖，串式能长到百米，立体有前后空间，微型缩到掌心。</p>' +
+       '<p class="q">"家家会点染，户户善丹青，个个擅扎鸢。"</p>' +
+       '<div class="src">资料来源：中国非物质文化遗产网、潍坊国际风筝会综合服务中心</div>'},
+  6:{t:'后记 · 两创怎么落地',
+     h:'<p>"两创"是创造性转化、创新性发展：把老东西拆开，再装进今天人的生活里。</p>' +
+       '<p>一条路是 <b>IP 联名</b>：纹样印上茶饮杯、炸鸡包装、国潮礼盒；一条路是 <b>缩小</b>：百米蜈蚣缩成掌心的冰箱贴、风铃、徽章；还有一条是 <b>换材料</b>：碳纤维替竹骨、数码印花替手绘。</p>' +
+       '<p>变的是材料和样子，不变的是那四句话：扎要对称、糊要平整、绘要传神、放要高远。</p>' +
+       '<div class="src">资料来源：新华网、潍坊日报等公开报道整理</div>'}
+};
+function openSheet(k){
+  const d = KNOW[k]; if (!d) return;
+  $('#sheetTitle').textContent = d.t;
+  $('#sheetBody').innerHTML = d.h;
+  $('#sheet').classList.add('on');
+  buzz(5);
+}
+function closeSheet(){ $('#sheet').classList.remove('on'); }
+window.openSheet = openSheet; window.closeSheet = closeSheet;
+(function(){
+  const a = document.getElementById('i5'), b = document.getElementById('i6');
+  if (a) a.addEventListener('click', e => { e.stopPropagation(); openSheet(5); });
+  if (b) b.addEventListener('click', e => { e.stopPropagation(); openSheet(6); });
+})();
+</script>
+<div id="rotateHint"><div class="ph"></div><b>把手机横过来</b><p>这是一支横版 H5。横屏观看，手指就是工具：选竹、裱糊、上色、放线。</p></div>
+<div data-html-page-server-download-watermark="true" aria-label="Doubao AI" style="position:fixed!important;right:12px!important;bottom:12px!important;z-index:2147483647!important;pointer-events:none!important;user-select:none!important;display:block!important;margin:0!important;padding:0!important;line-height:0!important;"><svg width="60" height="14" viewBox="0 0 60 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+<mask id="path-1-outside-1_266_2481" maskUnits="userSpaceOnUse" x="-0.700195" y="-0.630371" width="61" height="15" fill="black">
+<rect fill="white" x="-0.700195" y="-0.630371" width="61" height="15"/>
+<path d="M57.0182 0.441895C57.3333 0.659082 57.6573 0.911491 57.9889 1.19971L58.2242 1.40479C58.4455 1.60348 58.6264 1.78543 58.7643 1.95166L58.8297 2.03076L58.2526 2.61084H59.3912V4.12256H56.0709C56.1061 4.7453 56.152 5.35798 56.2115 5.95947L56.2819 6.58057C56.3183 6.88468 56.3573 7.17719 56.3981 7.45752C56.727 6.66033 56.9985 5.79447 57.2076 4.85889L57.233 4.74951L57.3414 4.77393L58.7438 5.09619L58.8541 5.12256L58.8258 5.23389C58.3784 6.98747 57.7658 8.52884 56.985 9.85498L56.984 9.854C56.96 9.89517 56.934 9.93538 56.9098 9.97607C56.9166 10 56.9224 10.0248 56.9293 10.0483C57.0839 10.5586 57.2379 10.9335 57.3903 11.1782C57.5466 11.4291 57.6808 11.5112 57.7838 11.5112C57.7907 11.5074 57.8097 11.4914 57.8365 11.4351C57.8743 11.3554 57.9104 11.2259 57.941 11.0415V11.0396C58.0105 10.6731 58.0598 10.0574 58.0866 9.18994L58.0944 8.94092L58.274 9.11182C58.4278 9.25772 58.6086 9.39638 58.816 9.52686L59.1315 9.70068C59.2328 9.75054 59.3316 9.79235 59.4254 9.82666L59.5055 9.85693L59.4967 9.94287C59.4163 10.7509 59.3092 11.3826 59.1725 11.8315C59.0366 12.2685 58.8492 12.5921 58.6022 12.7827C58.363 12.983 58.0455 13.0776 57.6627 13.0776C56.9083 13.0772 56.3033 12.5293 55.8317 11.5181C55.3409 12.1153 54.8096 12.6423 54.233 13.0942L54.1393 13.1675L54.0729 13.0698C53.9795 12.9333 53.827 12.7491 53.6149 12.5181C53.4122 12.2967 53.2372 12.1261 53.0914 12.0054L52.9781 11.9116L53.0992 11.8267C53.8954 11.267 54.5939 10.5509 55.1998 9.68115C54.9778 8.82956 54.7999 7.85637 54.6686 6.76318C54.568 5.92225 54.4912 5.04131 54.4342 4.12256H51.6852V5.51025H54.3317L54.3297 5.62549L54.3151 6.13525C54.2973 7.68185 54.266 8.77176 54.2213 9.40186C54.1989 9.71777 54.1664 9.98357 54.1227 10.1938C54.0796 10.4009 54.0239 10.5664 53.9498 10.6782L53.9489 10.6792C53.8435 10.8332 53.7204 10.9542 53.5787 11.0356L53.5758 11.0366C53.4472 11.1062 53.2969 11.1547 53.1276 11.1831L53.1237 11.1841C52.7849 11.2301 52.3591 11.2384 51.8483 11.2114L51.7467 11.2065L51.7428 11.105C51.7344 10.9197 51.6965 10.714 51.6276 10.4888L51.6266 10.4839C51.581 10.3139 51.523 10.166 51.4547 10.0396C51.4456 10.1073 51.439 10.1761 51.4293 10.2437C51.2677 11.425 50.9663 12.4236 50.5221 13.2349L50.4479 13.3696L50.3424 13.2573C50.225 13.1309 50.0404 12.9746 49.7848 12.7886L49.7838 12.7876C49.5362 12.6009 49.3405 12.4705 49.1969 12.394L49.1012 12.3423L49.1491 12.2456C49.4985 11.5343 49.7269 10.7089 49.8326 9.771C49.9477 8.81881 50.0055 7.75333 50.0055 6.57568V2.61084H54.36C54.337 1.95497 54.3227 1.2805 54.3199 0.588379V0.476074H55.9996L55.9987 0.589355C55.9952 0.832129 55.9939 1.07405 55.9938 1.31396L56.0504 1.25928L56.8785 0.452637L56.944 0.38916L57.0182 0.441895ZM32.4472 12.6278H30.5004L29.8159 10.2732L29.5274 9.26838H26.4192L26.1216 10.2732L25.4517 12.6278H23.5058L27.1701 1.39372H28.7665L32.4472 12.6278ZM35.3897 12.6278H33.5348V1.39372H35.3897V12.6278ZM54.1647 13.0054C54.1157 12.9338 54.052 12.8512 53.9742 12.7573C54.0521 12.8515 54.1157 12.9357 54.1647 13.0073C54.2879 12.9108 54.4079 12.8091 54.527 12.7056C54.408 12.8087 54.2876 12.909 54.1647 13.0054ZM57.526 12.9595C57.571 12.9639 57.6167 12.9663 57.6627 12.9663C57.571 12.9663 57.4809 12.9567 57.3932 12.939C57.4369 12.9478 57.4813 12.955 57.526 12.9595ZM13.6611 0.397949L15.0898 0.80127L15.2051 0.834473L15.1641 0.947754C15.0032 1.38945 14.8229 1.82213 14.626 2.24658H20.252L20.2461 2.36475L20.2197 2.92334L20.2207 2.92432C20.1851 5.14363 20.1311 6.71829 20.0596 7.64404C20.0283 8.10199 19.9861 8.47969 19.9316 8.77393C19.8778 9.0645 19.8091 9.28746 19.7217 9.42725C19.6092 9.60614 19.4827 9.74555 19.3408 9.8374C19.2007 9.92788 19.0336 9.98543 18.8438 10.0142L18.8447 10.0151C18.5653 10.0619 18.1451 10.0694 17.5918 10.0425L17.4951 10.0386L17.4863 9.94092C17.4693 9.75349 17.4268 9.54543 17.3574 9.31885L17.3564 9.31494C17.3315 9.21808 17.3027 9.12955 17.2725 9.04932H14.0625V10.6421C14.0625 10.904 14.094 11.0795 14.1436 11.1812L14.1836 11.2378C14.2327 11.2924 14.3086 11.337 14.4209 11.3667H14.4189C14.583 11.4079 14.8523 11.4302 15.2334 11.4302H18.4922C18.7895 11.4302 18.9895 11.3908 19.1064 11.3247L19.1084 11.3228C19.2257 11.2603 19.3175 11.1423 19.374 10.9478L19.375 10.9429C19.4419 10.7409 19.4986 10.4067 19.543 9.93408L19.5605 9.75049L19.7148 9.8501C19.8554 9.94152 20.0503 10.033 20.3027 10.1206C20.566 10.2088 20.7975 10.2706 20.9951 10.3052L21.1006 10.3228L21.0869 10.4282C21.0065 11.0663 20.8831 11.5624 20.7158 11.9097L20.7168 11.9106C20.5551 12.2644 20.3046 12.5174 19.9668 12.6636C19.6342 12.8163 19.1757 12.8901 18.5996 12.8901H15.2061C14.5 12.8901 13.9483 12.8263 13.5576 12.6958C13.168 12.5716 12.8825 12.3433 12.7158 12.0083C12.5535 11.6897 12.4785 11.2343 12.4785 10.6567V5.68018C12.3344 5.85152 12.188 6.01505 12.041 6.16943L11.9629 6.25146L11.8828 6.17041C11.7426 6.0295 11.5575 5.85574 11.3271 5.65088C11.0974 5.44663 10.9091 5.29955 10.7646 5.20557L10.6465 5.12842L10.75 5.02979C11.3202 4.49181 11.8533 3.81879 12.3477 3.01123C12.8415 2.20435 13.2334 1.35747 13.5244 0.471191L13.5586 0.369629L13.6611 0.397949ZM19.0029 12.7642L19.2734 12.7368C19.2929 12.7341 19.3121 12.729 19.3311 12.7261C19.2285 12.7419 19.1192 12.7559 19.0029 12.7642ZM44.528 2.98682H48.0944V4.48584H44.528V6.93311H47.6803V8.41943H44.528V11.2563H48.6559V12.7554H38.7623V11.2563H42.8629V8.41943H40.0045V6.93311H42.8629V4.48584H40.9742C40.6504 5.28189 40.3084 5.96448 39.942 6.52881L39.8746 6.63232L39.7789 6.55518C39.6505 6.45195 39.4584 6.32075 39.2018 6.16064L39.1998 6.15869C38.9437 5.98999 38.7289 5.86267 38.5563 5.77588L38.4401 5.71729L38.5162 5.61084C38.9186 5.04809 39.284 4.3365 39.611 3.4751C39.9379 2.61342 40.1947 1.70583 40.3805 0.754395L40.402 0.643066L40.5123 0.665527L41.9547 0.960449L42.0651 0.983887L42.0416 1.09521C41.8976 1.74127 41.7221 2.37157 41.5231 2.98682H42.8629V0.462402H44.528V2.98682ZM9.01758 8.29834H7.07715L8.38086 8.5874L8.50879 8.61572L8.46191 8.73779C8.06679 9.75741 7.7148 10.6018 7.41211 11.271H10.2051V12.7163H0.299805V11.271H2.72363C2.68642 10.9554 2.61443 10.5615 2.50586 10.0913C2.39088 9.59348 2.26219 9.13114 2.12109 8.70557L2.08398 8.59131L2.2002 8.56201L3.21387 8.29834H1.43457V3.5376H9.01758V8.29834ZM49.2487 12.2944L49.3776 12.0171C49.3925 11.9826 49.4052 11.9466 49.4196 11.9116C49.3659 12.0421 49.3095 12.1705 49.2487 12.2944ZM14.3926 11.4761C14.4367 11.4871 14.4873 11.4961 14.5439 11.5044L14.3926 11.4761ZM5.86133 11.3823C5.90497 11.2719 5.94952 11.1563 5.99316 11.0356L6.00098 11.0132C5.95431 11.1416 5.90761 11.2652 5.86133 11.3823ZM3.62793 8.29834C3.78892 8.73034 3.93254 9.18956 4.05762 9.67432L4.22949 10.3462C4.27666 10.5517 4.3127 10.7395 4.33984 10.9077L4.35645 11.0063L4.26074 11.0337L3.41406 11.271H5.78613C5.91707 10.9332 6.05 10.5477 6.18164 10.1147C6.38567 9.46378 6.54997 8.86517 6.67383 8.32275L6.67871 8.29834H3.62793ZM59.3864 9.93115C59.3493 10.3035 59.3059 10.6372 59.2574 10.9312C59.2797 10.7962 59.3021 10.6529 59.3219 10.5015L59.3873 9.93213L59.3864 9.93115ZM19.6543 9.9458C19.692 9.97031 19.7339 9.99315 19.7783 10.0171C19.7337 9.99279 19.6922 9.96849 19.6543 9.94385V9.9458ZM51.6783 6.94189C51.666 7.89739 51.6026 8.83469 51.4899 9.75342L51.4957 9.75439C51.8026 9.79844 52.0911 9.81982 52.361 9.81982C52.429 9.81982 52.4731 9.81136 52.4996 9.80225C52.5288 9.7869 52.5584 9.76031 52.5846 9.71436C52.6045 9.67474 52.6291 9.58033 52.651 9.41357C52.6727 9.24802 52.6914 9.02478 52.7047 8.74463C52.7234 8.3434 52.7348 7.74242 52.7448 6.94189H51.6783ZM13.7793 3.83936C13.6048 4.12788 13.4272 4.40308 13.248 4.66357H17.2813V8.58936C17.622 8.62948 17.8792 8.64161 18.0557 8.62549L18.0674 8.62451L18.0791 8.62549C18.1348 8.63245 18.1653 8.62359 18.1816 8.61377L18.1885 8.60889L18.2402 8.56982C18.2592 8.55076 18.2796 8.52419 18.3027 8.48975C18.3358 8.42166 18.3727 8.27122 18.4053 8.02002C18.4381 7.76687 18.4661 7.42653 18.4883 6.99854C18.5316 6.29521 18.568 5.19728 18.5996 3.70654H13.8574C13.8313 3.75066 13.8058 3.79544 13.7793 3.83936ZM26.8889 7.66196H29.055L27.9601 3.97674L26.8889 7.66196ZM14.0625 7.65772H15.71V6.05518H14.0625V7.65772ZM3.09961 6.85303H7.27148V4.99561H3.09961V6.85303ZM55.899 2.66553L55.901 2.72217C55.892 2.38829 55.8861 2.0511 55.8834 1.71143C55.8856 2.03193 55.8909 2.35016 55.899 2.66553ZM57.6315 2.72217L57.484 2.55029C57.4603 2.5243 57.434 2.49974 57.4088 2.47314C57.4909 2.55966 57.5659 2.64213 57.6315 2.72217ZM56.0084 2.61084H57.3864C57.2723 2.48672 57.1389 2.35438 56.9869 2.21436C56.6686 1.92106 56.3598 1.65858 56.0602 1.42822L55.9938 1.37549C55.994 1.79126 55.9984 2.20368 56.0084 2.61084ZM9.89844 2.53857H0.552734V1.10693H9.89844V2.53857Z"/>
+</mask>
+<path d="M57.0182 0.441895C57.3333 0.659082 57.6573 0.911491 57.9889 1.19971L58.2242 1.40479C58.4455 1.60348 58.6264 1.78543 58.7643 1.95166L58.8297 2.03076L58.2526 2.61084H59.3912V4.12256H56.0709C56.1061 4.7453 56.152 5.35798 56.2115 5.95947L56.2819 6.58057C56.3183 6.88468 56.3573 7.17719 56.3981 7.45752C56.727 6.66033 56.9985 5.79447 57.2076 4.85889L57.233 4.74951L57.3414 4.77393L58.7438 5.09619L58.8541 5.12256L58.8258 5.23389C58.3784 6.98747 57.7658 8.52884 56.985 9.85498L56.984 9.854C56.96 9.89517 56.934 9.93538 56.9098 9.97607C56.9166 10 56.9224 10.0248 56.9293 10.0483C57.0839 10.5586 57.2379 10.9335 57.3903 11.1782C57.5466 11.4291 57.6808 11.5112 57.7838 11.5112C57.7907 11.5074 57.8097 11.4914 57.8365 11.4351C57.8743 11.3554 57.9104 11.2259 57.941 11.0415V11.0396C58.0105 10.6731 58.0598 10.0574 58.0866 9.18994L58.0944 8.94092L58.274 9.11182C58.4278 9.25772 58.6086 9.39638 58.816 9.52686L59.1315 9.70068C59.2328 9.75054 59.3316 9.79235 59.4254 9.82666L59.5055 9.85693L59.4967 9.94287C59.4163 10.7509 59.3092 11.3826 59.1725 11.8315C59.0366 12.2685 58.8492 12.5921 58.6022 12.7827C58.363 12.983 58.0455 13.0776 57.6627 13.0776C56.9083 13.0772 56.3033 12.5293 55.8317 11.5181C55.3409 12.1153 54.8096 12.6423 54.233 13.0942L54.1393 13.1675L54.0729 13.0698C53.9795 12.9333 53.827 12.7491 53.6149 12.5181C53.4122 12.2967 53.2372 12.1261 53.0914 12.0054L52.9781 11.9116L53.0992 11.8267C53.8954 11.267 54.5939 10.5509 55.1998 9.68115C54.9778 8.82956 54.7999 7.85637 54.6686 6.76318C54.568 5.92225 54.4912 5.04131 54.4342 4.12256H51.6852V5.51025H54.3317L54.3297 5.62549L54.3151 6.13525C54.2973 7.68185 54.266 8.77176 54.2213 9.40186C54.1989 9.71777 54.1664 9.98357 54.1227 10.1938C54.0796 10.4009 54.0239 10.5664 53.9498 10.6782L53.9489 10.6792C53.8435 10.8332 53.7204 10.9542 53.5787 11.0356L53.5758 11.0366C53.4472 11.1062 53.2969 11.1547 53.1276 11.1831L53.1237 11.1841C52.7849 11.2301 52.3591 11.2384 51.8483 11.2114L51.7467 11.2065L51.7428 11.105C51.7344 10.9197 51.6965 10.714 51.6276 10.4888L51.6266 10.4839C51.581 10.3139 51.523 10.166 51.4547 10.0396C51.4456 10.1073 51.439 10.1761 51.4293 10.2437C51.2677 11.425 50.9663 12.4236 50.5221 13.2349L50.4479 13.3696L50.3424 13.2573C50.225 13.1309 50.0404 12.9746 49.7848 12.7886L49.7838 12.7876C49.5362 12.6009 49.3405 12.4705 49.1969 12.394L49.1012 12.3423L49.1491 12.2456C49.4985 11.5343 49.7269 10.7089 49.8326 9.771C49.9477 8.81881 50.0055 7.75333 50.0055 6.57568V2.61084H54.36C54.337 1.95497 54.3227 1.2805 54.3199 0.588379V0.476074H55.9996L55.9987 0.589355C55.9952 0.832129 55.9939 1.07405 55.9938 1.31396L56.0504 1.25928L56.8785 0.452637L56.944 0.38916L57.0182 0.441895ZM32.4472 12.6278H30.5004L29.8159 10.2732L29.5274 9.26838H26.4192L26.1216 10.2732L25.4517 12.6278H23.5058L27.1701 1.39372H28.7665L32.4472 12.6278ZM35.3897 12.6278H33.5348V1.39372H35.3897V12.6278ZM54.1647 13.0054C54.1157 12.9338 54.052 12.8512 53.9742 12.7573C54.0521 12.8515 54.1157 12.9357 54.1647 13.0073C54.2879 12.9108 54.4079 12.8091 54.527 12.7056C54.408 12.8087 54.2876 12.909 54.1647 13.0054ZM57.526 12.9595C57.571 12.9639 57.6167 12.9663 57.6627 12.9663C57.571 12.9663 57.4809 12.9567 57.3932 12.939C57.4369 12.9478 57.4813 12.955 57.526 12.9595ZM13.6611 0.397949L15.0898 0.80127L15.2051 0.834473L15.1641 0.947754C15.0032 1.38945 14.8229 1.82213 14.626 2.24658H20.252L20.2461 2.36475L20.2197 2.92334L20.2207 2.92432C20.1851 5.14363 20.1311 6.71829 20.0596 7.64404C20.0283 8.10199 19.9861 8.47969 19.9316 8.77393C19.8778 9.0645 19.8091 9.28746 19.7217 9.42725C19.6092 9.60614 19.4827 9.74555 19.3408 9.8374C19.2007 9.92788 19.0336 9.98543 18.8438 10.0142L18.8447 10.0151C18.5653 10.0619 18.1451 10.0694 17.5918 10.0425L17.4951 10.0386L17.4863 9.94092C17.4693 9.75349 17.4268 9.54543 17.3574 9.31885L17.3564 9.31494C17.3315 9.21808 17.3027 9.12955 17.2725 9.04932H14.0625V10.6421C14.0625 10.904 14.094 11.0795 14.1436 11.1812L14.1836 11.2378C14.2327 11.2924 14.3086 11.337 14.4209 11.3667H14.4189C14.583 11.4079 14.8523 11.4302 15.2334 11.4302H18.4922C18.7895 11.4302 18.9895 11.3908 19.1064 11.3247L19.1084 11.3228C19.2257 11.2603 19.3175 11.1423 19.374 10.9478L19.375 10.9429C19.4419 10.7409 19.4986 10.4067 19.543 9.93408L19.5605 9.75049L19.7148 9.8501C19.8554 9.94152 20.0503 10.033 20.3027 10.1206C20.566 10.2088 20.7975 10.2706 20.9951 10.3052L21.1006 10.3228L21.0869 10.4282C21.0065 11.0663 20.8831 11.5624 20.7158 11.9097L20.7168 11.9106C20.5551 12.2644 20.3046 12.5174 19.9668 12.6636C19.6342 12.8163 19.1757 12.8901 18.5996 12.8901H15.2061C14.5 12.8901 13.9483 12.8263 13.5576 12.6958C13.168 12.5716 12.8825 12.3433 12.7158 12.0083C12.5535 11.6897 12.4785 11.2343 12.4785 10.6567V5.68018C12.3344 5.85152 12.188 6.01505 12.041 6.16943L11.9629 6.25146L11.8828 6.17041C11.7426 6.0295 11.5575 5.85574 11.3271 5.65088C11.0974 5.44663 10.9091 5.29955 10.7646 5.20557L10.6465 5.12842L10.75 5.02979C11.3202 4.49181 11.8533 3.81879 12.3477 3.01123C12.8415 2.20435 13.2334 1.35747 13.5244 0.471191L13.5586 0.369629L13.6611 0.397949ZM19.0029 12.7642L19.2734 12.7368C19.2929 12.7341 19.3121 12.729 19.3311 12.7261C19.2285 12.7419 19.1192 12.7559 19.0029 12.7642ZM44.528 2.98682H48.0944V4.48584H44.528V6.93311H47.6803V8.41943H44.528V11.2563H48.6559V12.7554H38.7623V11.2563H42.8629V8.41943H40.0045V6.93311H42.8629V4.48584H40.9742C40.6504 5.28189 40.3084 5.96448 39.942 6.52881L39.8746 6.63232L39.7789 6.55518C39.6505 6.45195 39.4584 6.32075 39.2018 6.16064L39.1998 6.15869C38.9437 5.98999 38.7289 5.86267 38.5563 5.77588L38.4401 5.71729L38.5162 5.61084C38.9186 5.04809 39.284 4.3365 39.611 3.4751C39.9379 2.61342 40.1947 1.70583 40.3805 0.754395L40.402 0.643066L40.5123 0.665527L41.9547 0.960449L42.0651 0.983887L42.0416 1.09521C41.8976 1.74127 41.7221 2.37157 41.5231 2.98682H42.8629V0.462402H44.528V2.98682ZM9.01758 8.29834H7.07715L8.38086 8.5874L8.50879 8.61572L8.46191 8.73779C8.06679 9.75741 7.7148 10.6018 7.41211 11.271H10.2051V12.7163H0.299805V11.271H2.72363C2.68642 10.9554 2.61443 10.5615 2.50586 10.0913C2.39088 9.59348 2.26219 9.13114 2.12109 8.70557L2.08398 8.59131L2.2002 8.56201L3.21387 8.29834H1.43457V3.5376H9.01758V8.29834ZM49.2487 12.2944L49.3776 12.0171C49.3925 11.9826 49.4052 11.9466 49.4196 11.9116C49.3659 12.0421 49.3095 12.1705 49.2487 12.2944ZM14.3926 11.4761C14.4367 11.4871 14.4873 11.4961 14.5439 11.5044L14.3926 11.4761ZM5.86133 11.3823C5.90497 11.2719 5.94952 11.1563 5.99316 11.0356L6.00098 11.0132C5.95431 11.1416 5.90761 11.2652 5.86133 11.3823ZM3.62793 8.29834C3.78892 8.73034 3.93254 9.18956 4.05762 9.67432L4.22949 10.3462C4.27666 10.5517 4.3127 10.7395 4.33984 10.9077L4.35645 11.0063L4.26074 11.0337L3.41406 11.271H5.78613C5.91707 10.9332 6.05 10.5477 6.18164 10.1147C6.38567 9.46378 6.54997 8.86517 6.67383 8.32275L6.67871 8.29834H3.62793ZM59.3864 9.93115C59.3493 10.3035 59.3059 10.6372 59.2574 10.9312C59.2797 10.7962 59.3021 10.6529 59.3219 10.5015L59.3873 9.93213L59.3864 9.93115ZM19.6543 9.9458C19.692 9.97031 19.7339 9.99315 19.7783 10.0171C19.7337 9.99279 19.6922 9.96849 19.6543 9.94385V9.9458ZM51.6783 6.94189C51.666 7.89739 51.6026 8.83469 51.4899 9.75342L51.4957 9.75439C51.8026 9.79844 52.0911 9.81982 52.361 9.81982C52.429 9.81982 52.4731 9.81136 52.4996 9.80225C52.5288 9.7869 52.5584 9.76031 52.5846 9.71436C52.6045 9.67474 52.6291 9.58033 52.651 9.41357C52.6727 9.24802 52.6914 9.02478 52.7047 8.74463C52.7234 8.3434 52.7348 7.74242 52.7448 6.94189H51.6783ZM13.7793 3.83936C13.6048 4.12788 13.4272 4.40308 13.248 4.66357H17.2813V8.58936C17.622 8.62948 17.8792 8.64161 18.0557 8.62549L18.0674 8.62451L18.0791 8.62549C18.1348 8.63245 18.1653 8.62359 18.1816 8.61377L18.1885 8.60889L18.2402 8.56982C18.2592 8.55076 18.2796 8.52419 18.3027 8.48975C18.3358 8.42166 18.3727 8.27122 18.4053 8.02002C18.4381 7.76687 18.4661 7.42653 18.4883 6.99854C18.5316 6.29521 18.568 5.19728 18.5996 3.70654H13.8574C13.8313 3.75066 13.8058 3.79544 13.7793 3.83936ZM26.8889 7.66196H29.055L27.9601 3.97674L26.8889 7.66196ZM14.0625 7.65772H15.71V6.05518H14.0625V7.65772ZM3.09961 6.85303H7.27148V4.99561H3.09961V6.85303ZM55.899 2.66553L55.901 2.72217C55.892 2.38829 55.8861 2.0511 55.8834 1.71143C55.8856 2.03193 55.8909 2.35016 55.899 2.66553ZM57.6315 2.72217L57.484 2.55029C57.4603 2.5243 57.434 2.49974 57.4088 2.47314C57.4909 2.55966 57.5659 2.64213 57.6315 2.72217ZM56.0084 2.61084H57.3864C57.2723 2.48672 57.1389 2.35438 56.9869 2.21436C56.6686 1.92106 56.3598 1.65858 56.0602 1.42822L55.9938 1.37549C55.994 1.79126 55.9984 2.20368 56.0084 2.61084ZM9.89844 2.53857H0.552734V1.10693H9.89844V2.53857Z" fill="white" fill-opacity="0.8"/>
+<path d="M14.3926 11.4761L14.4309 11.3311C14.3957 11.3218 14.3632 11.3102 14.3348 11.2977L14.2744 11.4351L14.214 11.5724C14.2572 11.5913 14.3045 11.6079 14.3542 11.6211L14.3926 11.4761ZM2.98926 4.88428V5.03428H7.38281V4.88428V4.73428H2.98926V4.88428ZM51.5729 4.01123V4.16123H54.5367V4.01123V3.86123H51.5729V4.01123ZM57.0182 0.441895L56.8444 0.686472L56.8479 0.688894L57.0182 0.441895ZM57.9889 1.19971L58.186 0.973527L58.1857 0.97328L57.9889 1.19971ZM58.2242 1.40479L58.4247 1.18154L58.4213 1.17861L58.2242 1.40479ZM58.7643 1.95166L58.9954 1.76045L58.9952 1.76017L58.7643 1.95166ZM58.8297 2.03076L59.0424 2.24236L59.2344 2.04935L59.0609 1.83955L58.8297 2.03076ZM58.2526 2.61084L58.0399 2.39925L57.5309 2.91084H58.2526V2.61084ZM59.3912 2.61084H59.6912V2.31084H59.3912V2.61084ZM59.3912 4.12256V4.42256H59.6912V4.12256H59.3912ZM56.0709 4.12256V3.82256H55.7535L55.7714 4.13949L56.0709 4.12256ZM56.2115 5.95947L55.913 5.98902L55.9135 5.99322L56.2115 5.95947ZM56.2819 6.58057L55.9838 6.61431L55.984 6.61623L56.2819 6.58057ZM56.3981 7.45752L56.1012 7.50071L56.2585 8.58225L56.6754 7.57194L56.3981 7.45752ZM57.2076 4.85889L56.9154 4.79105L56.9149 4.79343L57.2076 4.85889ZM57.233 4.74951L57.299 4.45684L57.0082 4.39136L56.9408 4.68167L57.233 4.74951ZM57.3414 4.77393L57.4086 4.48154L57.4073 4.48126L57.3414 4.77393ZM58.7438 5.09619L58.8135 4.80439L58.811 4.80381L58.7438 5.09619ZM58.8541 5.12256L59.1449 5.19652L59.2199 4.90151L58.9238 4.83077L58.8541 5.12256ZM58.8258 5.23389L59.1165 5.30805L59.1165 5.30785L58.8258 5.23389ZM56.985 9.85498L56.773 10.0672L57.047 10.341L57.2435 10.0072L56.985 9.85498ZM56.984 9.854L57.196 9.64177L56.9207 9.36665L56.7248 9.70303L56.984 9.854ZM56.9098 9.97608L56.6521 9.82254L56.5859 9.93366L56.6212 10.0581L56.9098 9.97608ZM56.9293 10.0483L56.6413 10.1323L56.6422 10.1353L56.9293 10.0483ZM57.3903 11.1782L57.1356 11.3368L57.1357 11.3369L57.3903 11.1782ZM57.7838 11.5112L57.7838 11.8112L57.862 11.8112L57.9304 11.773L57.7838 11.5112ZM57.8365 11.4351L58.1074 11.564L58.1077 11.5635L57.8365 11.4351ZM57.941 11.0415L58.237 11.0906L58.241 11.0662V11.0415H57.941ZM57.941 11.0396L57.6463 10.9837L57.641 11.0114V11.0396H57.941ZM58.0866 9.18994L57.7867 9.18054L57.7867 9.18071L58.0866 9.18994ZM58.0944 8.94092L58.3011 8.72354L57.8155 8.2617L57.7945 8.93151L58.0944 8.94092ZM58.274 9.11182L58.0673 9.3292L58.0675 9.32941L58.274 9.11182ZM58.816 9.52686L58.6563 9.7808L58.6637 9.78542L58.6712 9.7896L58.816 9.52686ZM59.1315 9.70068L58.9865 9.96371L58.9991 9.96988L59.1315 9.70068ZM59.4254 9.82666L59.5315 9.54603L59.5284 9.5449L59.4254 9.82666ZM59.5055 9.85693L59.8039 9.88745L59.8274 9.65791L59.6116 9.57632L59.5055 9.85693ZM59.4967 9.94287L59.1983 9.91236L59.1982 9.91317L59.4967 9.94287ZM59.1725 11.8315L59.459 11.9207L59.4595 11.9189L59.1725 11.8315ZM58.6022 12.7827L58.4188 12.545L58.4096 12.5527L58.6022 12.7827ZM57.6627 13.0776L57.6626 13.3776H57.6627V13.0776ZM55.8317 11.5181L56.1035 11.3913L55.9022 10.9597L55.5999 11.3276L55.8317 11.5181ZM54.233 13.0942L54.4177 13.3306L54.4181 13.3304L54.233 13.0942ZM54.1393 13.1675L53.8912 13.3362L54.0714 13.6012L54.324 13.4039L54.1393 13.1675ZM54.0729 13.0698L54.321 12.9011L54.3205 12.9004L54.0729 13.0698ZM53.6149 12.5181L53.3936 12.7206L53.3939 12.721L53.6149 12.5181ZM53.0914 12.0054L53.2828 11.7743L53.2827 11.7743L53.0914 12.0054ZM52.9781 11.9116L52.8058 11.666L52.4838 11.892L52.7869 12.1427L52.9781 11.9116ZM53.0992 11.8267L53.2715 12.0722L53.2718 12.0721L53.0992 11.8267ZM55.1998 9.68115L55.446 9.85264L55.525 9.73923L55.4901 9.60547L55.1998 9.68115ZM54.6686 6.76318L54.3707 6.7988L54.3707 6.79898L54.6686 6.76318ZM54.4342 4.12256L54.7336 4.10397L54.7162 3.82256H54.4342V4.12256ZM51.6852 4.12256V3.82256H51.3852V4.12256H51.6852ZM51.6852 5.51025H51.3852V5.81025H51.6852V5.51025ZM54.3317 5.51025L54.6316 5.51534L54.6368 5.21025H54.3317V5.51025ZM54.3297 5.62549L54.6296 5.6341L54.6297 5.63058L54.3297 5.62549ZM54.3151 6.13525L54.0151 6.12664L54.0151 6.1318L54.3151 6.13525ZM54.2213 9.40186L54.5206 9.42313L54.5206 9.4231L54.2213 9.40186ZM54.1227 10.1938L54.4164 10.255L54.4164 10.2549L54.1227 10.1938ZM53.9498 10.6782L54.162 10.8904L54.1833 10.869L54.2 10.8438L53.9498 10.6782ZM53.9489 10.6792L53.7367 10.4671L53.717 10.4868L53.7013 10.5098L53.9489 10.6792ZM53.5787 11.0356L53.6735 11.3203L53.7022 11.3107L53.7283 11.2957L53.5787 11.0356ZM53.5758 11.0366L53.481 10.752L53.4561 10.7603L53.4331 10.7728L53.5758 11.0366ZM53.1276 11.1831L53.0779 10.8872L53.0663 10.8892L53.0548 10.8921L53.1276 11.1831ZM53.1237 11.1841L53.164 11.4814L53.1804 11.4791L53.1964 11.4751L53.1237 11.1841ZM51.8483 11.2114L51.8641 10.9118L51.8627 10.9118L51.8483 11.2114ZM51.7467 11.2065L51.4469 11.2181L51.4575 11.493L51.7323 11.5062L51.7467 11.2065ZM51.7428 11.105L52.0426 11.0935L52.0425 11.0914L51.7428 11.105ZM51.6276 10.4888L51.3334 10.5476L51.3363 10.5623L51.3407 10.5765L51.6276 10.4888ZM51.6266 10.4839L51.9208 10.425L51.9189 10.4156L51.9164 10.4062L51.6266 10.4839ZM51.4547 10.0396L51.7187 9.89708L51.2804 9.08475L51.1574 9.99959L51.4547 10.0396ZM51.4293 10.2437L51.1323 10.2011L51.1321 10.203L51.4293 10.2437ZM50.5221 13.2349L50.7849 13.3796L50.7852 13.379L50.5221 13.2349ZM50.4479 13.3696L50.2292 13.575L50.5116 13.8757L50.7107 13.5143L50.4479 13.3696ZM50.3424 13.2573L50.1226 13.4615L50.1237 13.4627L50.3424 13.2573ZM49.7848 12.7886L49.5723 13.0003L49.589 13.0171L49.6082 13.0311L49.7848 12.7886ZM49.7838 12.7876L49.9963 12.5759L49.9814 12.5608L49.9644 12.548L49.7838 12.7876ZM49.1969 12.394L49.0542 12.6579L49.0559 12.6589L49.1969 12.394ZM49.1012 12.3423L48.8323 12.2092L48.704 12.4685L48.9585 12.6062L49.1012 12.3423ZM49.1491 12.2456L49.4179 12.3787L49.4183 12.3779L49.1491 12.2456ZM49.8326 9.771L49.5348 9.735L49.5345 9.7374L49.8326 9.771ZM50.0055 6.57568L50.3055 6.57569V6.57568H50.0055ZM50.0055 2.61084V2.31084H49.7055V2.61084H50.0055ZM54.36 2.61084V2.91084H54.6707L54.6598 2.60032L54.36 2.61084ZM54.3199 0.588379H54.0199L54.02 0.589572L54.3199 0.588379ZM54.3199 0.476074V0.176074H54.0199V0.476074H54.3199ZM55.9996 0.476074L56.2996 0.478652L56.3022 0.176074H55.9996V0.476074ZM55.9987 0.589355L56.2986 0.593614L56.2986 0.591933L55.9987 0.589355ZM55.9938 1.31396L55.6938 1.31375L55.6933 2.02112L56.2022 1.52978L55.9938 1.31396ZM56.0504 1.25928L56.2588 1.4751L56.2597 1.47418L56.0504 1.25928ZM56.8785 0.452637L56.6696 0.237313L56.6692 0.237735L56.8785 0.452637ZM56.944 0.38916L57.1177 0.144607L56.9142 2.0951e-05L56.7351 0.173837L56.944 0.38916ZM32.4472 12.6278V12.9278H32.8612L32.7323 12.5344L32.4472 12.6278ZM30.5004 12.6278L30.2123 12.7115L30.2751 12.9278H30.5004V12.6278ZM29.8159 10.2732L29.5276 10.356L29.5278 10.3569L29.8159 10.2732ZM29.5274 9.26838L29.8157 9.18559L29.7534 8.96838H29.5274V9.26838ZM26.4192 9.26838V8.96838H26.1952L26.1316 9.18318L26.4192 9.26838ZM26.1216 10.2732L25.8339 10.188L25.833 10.1911L26.1216 10.2732ZM25.4517 12.6278V12.9278H25.6783L25.7403 12.7099L25.4517 12.6278ZM23.5058 12.6278L23.2206 12.5347L23.0924 12.9278H23.5058V12.6278ZM27.1701 1.39372V1.09372H26.9524L26.8849 1.30069L27.1701 1.39372ZM28.7665 1.39372L29.0516 1.30031L28.9839 1.09372H28.7665V1.39372ZM35.3897 12.6278V12.9278H35.6897V12.6278H35.3897ZM33.5348 12.6278H33.2348V12.9278H33.5348V12.6278ZM33.5348 1.39372V1.09372H33.2348V1.39372H33.5348ZM35.3897 1.39372H35.6897V1.09372H35.3897V1.39372ZM54.1647 13.0054L53.9171 13.1748L54.0978 13.439L54.3498 13.2415L54.1647 13.0054ZM53.9742 12.7573L54.2052 12.5659L53.743 12.9485L53.9742 12.7573ZM54.1647 13.0073L53.917 13.1767L54.0978 13.4409L54.3497 13.2434L54.1647 13.0073ZM54.527 12.7056L54.7238 12.932L54.3306 12.4788L54.527 12.7056ZM57.526 12.9595L57.4963 13.258L57.4964 13.258L57.526 12.9595ZM57.6627 12.9663L57.6625 13.2663L57.6629 12.6663L57.6627 12.9663ZM57.3932 12.939L57.4525 12.6449L57.3338 13.233L57.3932 12.939ZM13.6611 0.397949L13.7426 0.109228L13.741 0.108776L13.6611 0.397949ZM15.0898 0.80127L15.1729 0.512993L15.1713 0.512553L15.0898 0.80127ZM15.2051 0.834473L15.4872 0.936605L15.5964 0.635008L15.2881 0.5462L15.2051 0.834473ZM15.1641 0.947754L15.446 1.05042L15.4461 1.04989L15.1641 0.947754ZM14.626 2.24658L14.3538 2.12032L14.1561 2.54658H14.626V2.24658ZM20.252 2.24658L20.5516 2.26144L20.5672 1.94658H20.252V2.24658ZM20.2461 2.36475L19.9465 2.34989L19.9464 2.3506L20.2461 2.36475ZM20.2197 2.92334L19.9201 2.90919L19.9138 3.04173L20.0076 3.13552L20.2197 2.92334ZM20.2207 2.92432L20.5207 2.92913L20.5227 2.80201L20.4328 2.71213L20.2207 2.92432ZM20.0596 7.64404L19.7605 7.62094L19.7603 7.62359L20.0596 7.64404ZM19.9316 8.77393L20.2266 8.82854L20.2266 8.8285L19.9316 8.77393ZM19.7217 9.42725L19.9757 9.5869L19.976 9.58632L19.7217 9.42725ZM19.3408 9.8374L19.5036 10.0894L19.5038 10.0893L19.3408 9.8374ZM18.8438 10.0142L18.7989 9.71754L18.2114 9.80646L18.6317 10.2264L18.8438 10.0142ZM18.8447 10.0151L18.8942 10.311L19.4691 10.2148L19.0568 9.80291L18.8447 10.0151ZM17.5918 10.0425L17.6064 9.74283L17.6039 9.74273L17.5918 10.0425ZM17.4951 10.0386L17.1963 10.0655L17.2199 10.3277L17.483 10.3383L17.4951 10.0386ZM17.4863 9.94092L17.7851 9.91403L17.7851 9.91378L17.4863 9.94092ZM17.3574 9.31885L17.0664 9.39164L17.0683 9.3992L17.0706 9.40666L17.3574 9.31885ZM17.3564 9.31494L17.6475 9.24215L17.6469 9.23999L17.3564 9.31494ZM17.2725 9.04932L17.5532 8.94353L17.48 8.74932H17.2725V9.04932ZM14.0625 9.04932V8.74932H13.7625V9.04932H14.0625ZM14.1436 11.1812L13.8739 11.3127L13.8846 11.3345L13.8986 11.3543L14.1436 11.1812ZM14.1836 11.2378L13.9386 11.411L13.9487 11.4253L13.9604 11.4383L14.1836 11.2378ZM14.4209 11.3667V11.6667L14.4977 11.0767L14.4209 11.3667ZM14.4189 11.3667V11.0667L14.3459 11.6577L14.4189 11.3667ZM15.2334 11.4302L15.2334 11.7302H15.2334V11.4302ZM19.1064 11.3247L19.254 11.5859L19.2897 11.5658L19.3186 11.5368L19.1064 11.3247ZM19.1084 11.3228L18.9673 11.058L18.9278 11.079L18.8962 11.1107L19.1084 11.3228ZM19.374 10.9478L19.6621 11.0315L19.6657 11.0192L19.6682 11.0066L19.374 10.9478ZM19.375 10.9429L19.0902 10.8485L19.0844 10.866L19.0808 10.884L19.375 10.9429ZM19.543 9.93408L19.2443 9.90549L19.2443 9.90605L19.543 9.93408ZM19.5605 9.75049L19.7233 9.49845L19.3089 9.23096L19.2619 9.72189L19.5605 9.75049ZM19.7148 9.8501L19.8784 9.59861L19.8776 9.59806L19.7148 9.8501ZM20.3027 10.1206L20.2043 10.404L20.2074 10.4051L20.3027 10.1206ZM20.9951 10.3052L20.9434 10.6007L20.9458 10.6011L20.9951 10.3052ZM21.1006 10.3228L21.3981 10.3613L21.4353 10.0744L21.1499 10.0268L21.1006 10.3228ZM21.0869 10.4282L20.7894 10.3897L20.7893 10.3907L21.0869 10.4282ZM20.7158 11.9097L20.4456 11.7794L20.3532 11.9711L20.5035 12.1216L20.7158 11.9097ZM20.7168 11.9106L20.9896 12.0354L21.0762 11.846L20.9291 11.6987L20.7168 11.9106ZM19.9668 12.6636L19.8476 12.3882L19.8416 12.3909L19.9668 12.6636ZM18.5996 12.8901V13.1901H18.5996L18.5996 12.8901ZM15.2061 12.8901L15.206 13.1901H15.2061V12.8901ZM13.5576 12.6958L13.6527 12.4112L13.6487 12.41L13.5576 12.6958ZM12.7158 12.0083L12.9844 11.8747L12.9831 11.8721L12.7158 12.0083ZM12.4785 10.6567H12.1785V10.6568L12.4785 10.6567ZM12.4785 5.68018H12.7785V4.85747L12.2489 5.48706L12.4785 5.68018ZM12.041 6.16943L12.2583 6.37633L12.2583 6.3763L12.041 6.16943ZM11.9629 6.25146L11.7495 6.46231L11.9668 6.68232L12.1801 6.45836L11.9629 6.25146ZM11.8828 6.17041L12.0962 5.95957L12.0955 5.95882L11.8828 6.17041ZM11.3271 5.65088L11.5265 5.4267L11.5265 5.42669L11.3271 5.65088ZM10.7646 5.20557L10.6006 5.45677L10.6011 5.45705L10.7646 5.20557ZM10.6465 5.12842L10.4395 4.91123L10.1653 5.17253L10.4825 5.37962L10.6465 5.12842ZM10.75 5.02979L10.5441 4.81157L10.5431 4.81259L10.75 5.02979ZM12.3477 3.01123L12.6035 3.16787L12.6035 3.16785L12.3477 3.01123ZM13.5244 0.471191L13.2401 0.375502L13.2394 0.377612L13.5244 0.471191ZM13.5586 0.369629L13.6385 0.0804554L13.3648 0.00487688L13.2743 0.273942L13.5586 0.369629ZM19.0029 12.7642L18.9728 12.4657L19.0242 13.0634L19.0029 12.7642ZM19.2734 12.7368L19.3036 13.0355L19.3142 13.034L19.2734 12.7368ZM19.3311 12.7261L19.3771 13.0225L19.2853 12.4296L19.3311 12.7261ZM44.528 2.98682H44.228V3.28682H44.528V2.98682ZM48.0944 2.98682H48.3944V2.68682H48.0944V2.98682ZM48.0944 4.48584V4.78584H48.3944V4.48584H48.0944ZM44.528 4.48584V4.18584H44.228V4.48584H44.528ZM44.528 6.93311H44.228V7.23311H44.528V6.93311ZM47.6803 6.93311H47.9803V6.63311H47.6803V6.93311ZM47.6803 8.41943V8.71943H47.9803V8.41943H47.6803ZM44.528 8.41943V8.11943H44.228V8.41943H44.528ZM44.528 11.2563H44.228V11.5563H44.528V11.2563ZM48.6559 11.2563H48.9559V10.9563H48.6559V11.2563ZM48.6559 12.7554V13.0554H48.9559V12.7554H48.6559ZM38.7623 12.7554H38.4623V13.0554H38.7623V12.7554ZM38.7623 11.2563V10.9563H38.4623V11.2563H38.7623ZM42.8629 11.2563V11.5563H43.1629V11.2563H42.8629ZM42.8629 8.41943H43.1629V8.11943H42.8629V8.41943ZM40.0045 8.41943H39.7045V8.71943H40.0045V8.41943ZM40.0045 6.93311V6.63311H39.7045V6.93311H40.0045ZM42.8629 6.93311V7.23311H43.1629V6.93311H42.8629ZM42.8629 4.48584H43.1629V4.18584H42.8629V4.48584ZM40.9742 4.48584V4.18584H40.7724L40.6964 4.37281L40.9742 4.48584ZM39.942 6.52881L40.1934 6.69247L40.1936 6.69218L39.942 6.52881ZM39.8746 6.63232L39.6864 6.86589L39.9449 7.0743L40.1261 6.79599L39.8746 6.63232ZM39.7789 6.55518L39.9672 6.32161L39.9669 6.32136L39.7789 6.55518ZM39.2018 6.16065L38.9897 6.37283L39.0139 6.39704L39.043 6.41516L39.2018 6.16065ZM39.1998 6.15869L39.4119 5.94651L39.3903 5.92493L39.3648 5.90814L39.1998 6.15869ZM38.5563 5.77588L38.4212 6.04375L38.4215 6.04392L38.5563 5.77588ZM38.4401 5.71729L38.1961 5.5427L37.9923 5.82749L38.305 5.98516L38.4401 5.71729ZM38.5162 5.61084L38.7602 5.78542L38.7603 5.78533L38.5162 5.61084ZM39.611 3.4751L39.8914 3.58155L39.8914 3.58153L39.611 3.4751ZM40.3805 0.754395L40.6749 0.811899L40.6751 0.811244L40.3805 0.754395ZM40.402 0.643066L40.4618 0.349094L40.1648 0.288647L40.1074 0.586217L40.402 0.643066ZM40.5123 0.665527L40.5724 0.371608L40.5722 0.371555L40.5123 0.665527ZM41.9547 0.960449L42.017 0.666986L42.0148 0.66653L41.9547 0.960449ZM42.0651 0.983887L42.3586 1.0457L42.4203 0.752649L42.1274 0.690432L42.0651 0.983887ZM42.0416 1.09521L42.3345 1.16052L42.3352 1.15702L42.0416 1.09521ZM41.5231 2.98682L41.2376 2.89449L41.1107 3.28682H41.5231V2.98682ZM42.8629 2.98682V3.28682H43.1629V2.98682H42.8629ZM42.8629 0.462402V0.162402H42.5629V0.462402H42.8629ZM44.528 0.462402H44.828V0.162402H44.528V0.462402ZM9.01758 8.29834V8.59834H9.31758V8.29834H9.01758ZM7.07715 8.29834V7.99834L7.01221 8.59123L7.07715 8.29834ZM8.38086 8.5874L8.31592 8.88029L8.31602 8.88031L8.38086 8.5874ZM8.50879 8.61572L8.78885 8.72327L8.91371 8.3981L8.57363 8.32281L8.50879 8.61572ZM8.46192 8.73779L8.74165 8.8462L8.74198 8.84534L8.46192 8.73779ZM7.41211 11.271L7.13877 11.1474L6.94715 11.571H7.41211V11.271ZM10.2051 11.271H10.5051V10.971H10.2051V11.271ZM10.2051 12.7163V13.0163H10.5051V12.7163H10.2051ZM0.299805 12.7163H-0.000195324V13.0163H0.299805V12.7163ZM0.299805 11.271V10.971H-0.000195324V11.271H0.299805ZM2.72363 11.271V11.571H3.06108L3.02157 11.2359L2.72363 11.271ZM2.50586 10.0913L2.79817 10.0238L2.79816 10.0238L2.50586 10.0913ZM2.12109 8.70557L1.83576 8.79824L1.83634 8.79998L2.12109 8.70557ZM2.08398 8.59131L2.01065 8.30041L1.69955 8.37884L1.79866 8.68398L2.08398 8.59131ZM2.2002 8.56201L2.27353 8.85292L2.27572 8.85235L2.2002 8.56201ZM3.21387 8.29834L3.28939 8.58868L3.21387 7.99834V8.29834ZM1.43457 8.29834H1.13457V8.59834H1.43457V8.29834ZM1.43457 3.5376V3.2376H1.13457V3.5376H1.43457ZM9.01758 3.5376H9.31758V3.2376H9.01758V3.5376ZM49.2487 12.2944L48.9766 12.168L49.5179 12.4267L49.2487 12.2944ZM49.3776 12.0171L49.6497 12.1436L49.653 12.1359L49.3776 12.0171ZM49.4196 11.9116L49.6971 12.0256L49.1421 11.7976L49.4196 11.9116ZM14.3926 11.4761L14.4478 11.1812L14.3196 11.7671L14.3926 11.4761ZM14.5439 11.5044L14.5004 11.8012L14.5991 11.2095L14.5439 11.5044ZM5.86133 11.3823L5.58232 11.2721L6.14033 11.4926L5.86133 11.3823ZM5.99316 11.0356L6.27529 11.1377L6.27651 11.1342L5.99316 11.0356ZM6.00098 11.0132L6.28433 11.1117L5.71901 10.9107L6.00098 11.0132ZM3.62793 8.29834V7.99834H3.19598L3.34681 8.4031L3.62793 8.29834ZM4.05762 9.67432L4.34826 9.59997L4.3481 9.59937L4.05762 9.67432ZM4.22949 10.3462L4.52198 10.2791L4.52013 10.2718L4.22949 10.3462ZM4.33984 10.9077L4.04367 10.9555L4.04401 10.9575L4.33984 10.9077ZM4.35645 11.0063L4.43886 11.2948L4.69681 11.2211L4.65228 10.9566L4.35645 11.0063ZM4.26074 11.0337L4.34171 11.3226L4.34316 11.3221L4.26074 11.0337ZM3.41406 11.271L3.3331 10.9821L3.41406 11.571V11.271ZM5.78613 11.271V11.571H5.9916L6.06586 11.3794L5.78613 11.271ZM6.18164 10.1147L5.89536 10.025L5.89461 10.0275L6.18164 10.1147ZM6.67383 8.32275L6.96641 8.38957L6.968 8.38159L6.67383 8.32275ZM6.67871 8.29834L6.97289 8.35718L7.04465 7.99834H6.67871V8.29834ZM59.3864 9.93115L59.5984 9.71892L59.1505 9.27146L59.0878 9.90145L59.3864 9.93115ZM59.2574 10.9312L58.9614 10.8824L59.5535 10.9799L59.2574 10.9312ZM59.3219 10.5015L59.6194 10.5404L59.6199 10.5357L59.3219 10.5015ZM59.3873 9.93213L59.6854 9.96638L59.7019 9.82236L59.5994 9.7199L59.3873 9.93213ZM19.6543 9.9458H19.3543V10.1086L19.4908 10.1973L19.6543 9.9458ZM19.7783 10.0171L19.636 10.2812L19.9218 9.75362L19.7783 10.0171ZM19.6543 9.94385L19.8179 9.69236L19.3543 9.39084V9.94385H19.6543ZM51.6783 6.94189V6.64189H51.3822L51.3784 6.93802L51.6783 6.94189ZM51.4899 9.75342L51.1921 9.71689L51.1571 10.0021L51.4406 10.0493L51.4899 9.75342ZM51.4957 9.75439L51.4464 10.0504L51.4531 10.0514L51.4957 9.75439ZM52.361 9.81982L52.361 10.1198H52.361L52.361 9.81982ZM52.4996 9.80225L52.5972 10.0859L52.6189 10.0785L52.6392 10.0678L52.4996 9.80225ZM52.5846 9.71436L52.8453 9.8628L52.8491 9.85609L52.8526 9.8492L52.5846 9.71436ZM52.651 9.41357L52.9485 9.45256L52.9485 9.45248L52.651 9.41357ZM52.7047 8.74463L53.0044 8.75883L53.0044 8.7586L52.7047 8.74463ZM52.7448 6.94189L53.0447 6.94563L53.0485 6.64189H52.7448V6.94189ZM13.7793 3.83936L14.036 3.99459L14.0361 3.99452L13.7793 3.83936ZM13.248 4.66357L13.0009 4.49357L12.6776 4.96357H13.248V4.66357ZM17.2813 4.66357H17.5813V4.36357H17.2813V4.66357ZM17.2813 8.58936H16.9813V8.8561L17.2462 8.8873L17.2813 8.58936ZM18.0557 8.62549L18.0307 8.32652L18.0284 8.32673L18.0557 8.62549ZM18.0674 8.62451L18.0923 8.32555L18.0674 8.32347L18.0425 8.32555L18.0674 8.62451ZM18.0791 8.62549L18.1164 8.32755L18.104 8.32653L18.0791 8.62549ZM18.1816 8.61377L18.3364 8.87079L18.3464 8.86473L18.356 8.85789L18.1816 8.61377ZM18.1885 8.60889L18.3629 8.85309L18.3692 8.84835L18.1885 8.60889ZM18.2402 8.56983L18.421 8.80928L18.4381 8.79636L18.4532 8.78113L18.2402 8.56983ZM18.3027 8.48975L18.5518 8.65704L18.5634 8.63966L18.5726 8.62082L18.3027 8.48975ZM18.4053 8.02002L18.7028 8.05862L18.7028 8.05859L18.4053 8.02002ZM18.4883 6.99854L18.1888 6.98011L18.1887 6.98301L18.4883 6.99854ZM18.5996 3.70654L18.8995 3.71291L18.906 3.40654H18.5996V3.70654ZM13.8574 3.70654V3.40654H13.6864L13.5993 3.55371L13.8574 3.70654ZM26.8889 7.66196L26.6008 7.57822L26.4892 7.96196H26.8889V7.66196ZM29.055 7.66196V7.96196H29.4571L29.3426 7.57652L29.055 7.66196ZM27.9601 3.97674L28.2477 3.8913L27.957 2.91281L27.672 3.893L27.9601 3.97674ZM14.0625 7.65772H13.7625V7.95772H14.0625V7.65772ZM15.71 7.65772V7.95772H16.01V7.65772H15.71ZM15.71 6.05518H16.01V5.75518H15.71V6.05518ZM14.0625 6.05518V5.75518H13.7625V6.05518H14.0625ZM3.09961 6.85303H2.79961V7.15303H3.09961V6.85303ZM7.27148 6.85303V7.15303H7.57148V6.85303H7.27148ZM7.27148 4.99561H7.57148V4.69561H7.27148V4.99561ZM3.09961 4.99561V4.69561H2.79961V4.99561H3.09961ZM55.899 2.66553L55.5991 2.67325L55.5992 2.67587L55.899 2.66553ZM55.901 2.72217L55.6012 2.73251L56.2009 2.71411L55.901 2.72217ZM55.8834 1.71143L56.1834 1.70907L55.5834 1.71349L55.8834 1.71143ZM57.6315 2.72217L57.4038 2.91751L57.8636 2.5321L57.6315 2.72217ZM57.484 2.55029L57.7118 2.35487L57.7058 2.34833L57.484 2.55029ZM57.4088 2.47314L57.6265 2.26668L57.1911 2.67959L57.4088 2.47314ZM56.0084 2.61084L55.7085 2.61824L55.7157 2.91084H56.0084V2.61084ZM57.3864 2.61084V2.91084H58.0693L57.6073 2.40789L57.3864 2.61084ZM56.9869 2.21436L57.1902 1.99374L57.1902 1.99373L56.9869 2.21436ZM56.0602 1.42822L55.8736 1.66319L55.8773 1.66606L56.0602 1.42822ZM55.9938 1.37549L56.1803 1.14055L55.6935 0.753942L55.6938 1.37563L55.9938 1.37549ZM9.89844 2.53857V2.83857H10.1984V2.53857H9.89844ZM0.552734 2.53857H0.252734V2.83857H0.552734V2.53857ZM0.552734 1.10693V0.806934H0.252734V1.10693H0.552734ZM9.89844 1.10693H10.1984V0.806934H9.89844V1.10693ZM57.0182 0.441895L56.8479 0.688894C57.1528 0.899049 57.468 1.14444 57.7921 1.42613L57.9889 1.19971L58.1857 0.97328C57.8466 0.678541 57.5137 0.419116 57.1885 0.194895L57.0182 0.441895ZM57.9889 1.19971L57.7918 1.42589L58.0272 1.63096L58.2242 1.40479L58.4213 1.17861L58.186 0.973527L57.9889 1.19971ZM58.2242 1.40479L58.0238 1.62801C58.2388 1.82107 58.4082 1.9922 58.5333 2.14315L58.7643 1.95166L58.9952 1.76017C58.8447 1.57866 58.6522 1.38589 58.4247 1.18156L58.2242 1.40479ZM58.7643 1.95166L58.5331 2.14287L58.5985 2.22198L58.8297 2.03076L59.0609 1.83955L58.9954 1.76045L58.7643 1.95166ZM58.8297 2.03076L58.617 1.81917L58.0399 2.39925L58.2526 2.61084L58.4652 2.82243L59.0424 2.24236L58.8297 2.03076ZM58.2526 2.61084V2.91084H59.3912V2.61084V2.31084H58.2526V2.61084ZM59.3912 2.61084H59.0912V4.12256H59.3912H59.6912V2.61084H59.3912ZM59.3912 4.12256V3.82256H56.0709V4.12256V4.42256H59.3912V4.12256ZM56.0709 4.12256L55.7714 4.13949C55.8068 4.7658 55.853 5.38273 55.913 5.98901L56.2115 5.95947L56.5101 5.92993C56.451 5.33323 56.4055 4.7248 56.3704 4.10562L56.0709 4.12256ZM56.2115 5.95947L55.9135 5.99322L55.9838 6.61431L56.2819 6.58057L56.58 6.54682L56.5096 5.92573L56.2115 5.95947ZM56.2819 6.58057L55.984 6.61623C56.0207 6.92292 56.0601 7.21793 56.1012 7.50071L56.3981 7.45752L56.695 7.41433C56.6545 7.13644 56.6158 6.84645 56.5797 6.5449L56.2819 6.58057ZM56.3981 7.45752L56.6754 7.57194C57.0113 6.75775 57.2878 5.87539 57.5004 4.92434L57.2076 4.85889L56.9149 4.79343C56.7092 5.71354 56.4426 6.56292 56.1208 7.3431L56.3981 7.45752ZM57.2076 4.85889L57.4999 4.92673L57.5253 4.81735L57.233 4.74951L56.9408 4.68167L56.9154 4.79105L57.2076 4.85889ZM57.233 4.74951L57.1671 5.04218L57.2755 5.06659L57.3414 4.77393L57.4073 4.48126L57.299 4.45684L57.233 4.74951ZM57.3414 4.77393L57.2742 5.0663L58.6766 5.38857L58.7438 5.09619L58.811 4.80381L57.4086 4.48155L57.3414 4.77393ZM58.7438 5.09619L58.6741 5.38798L58.7844 5.41435L58.8541 5.12256L58.9238 4.83077L58.8135 4.8044L58.7438 5.09619ZM58.8541 5.12256L58.5634 5.04859L58.5351 5.15992L58.8258 5.23389L59.1165 5.30785L59.1449 5.19652L58.8541 5.12256ZM58.8258 5.23389L58.5351 5.15973C58.0935 6.89083 57.4905 8.40502 56.7265 9.70277L56.985 9.85498L57.2435 10.0072C58.041 8.65265 58.6634 7.08411 59.1165 5.30805L58.8258 5.23389ZM56.985 9.85498L57.197 9.64275L57.196 9.64177L56.984 9.854L56.772 10.0662L56.773 10.0672L56.985 9.85498ZM56.984 9.854L56.7248 9.70303C56.6966 9.75139 56.6891 9.7603 56.6521 9.82254L56.9098 9.97608L57.1675 10.1296C57.1789 10.1105 57.2235 10.0389 57.2433 10.005L56.984 9.854ZM56.9098 9.97608L56.6212 10.0581C56.6236 10.0664 56.6259 10.0751 56.6293 10.0883C56.6324 10.1001 56.6366 10.116 56.6413 10.1323L56.9293 10.0483L57.2173 9.96436C57.2152 9.9571 57.213 9.94879 57.2098 9.9364C57.2068 9.92528 57.2028 9.90971 57.1984 9.89407L56.9098 9.97608ZM56.9293 10.0483L56.6422 10.1353C56.7994 10.6542 56.9625 11.0587 57.1356 11.3368L57.3903 11.1782L57.6449 11.0197C57.5134 10.8083 57.3684 10.463 57.2164 9.96137L56.9293 10.0483ZM57.3903 11.1782L57.1357 11.3369C57.3028 11.605 57.5149 11.8112 57.7838 11.8112L57.7838 11.5112L57.7839 11.2112C57.8162 11.2112 57.8203 11.2249 57.7925 11.203C57.7629 11.1797 57.7119 11.1272 57.6449 11.0195L57.3903 11.1782ZM57.7838 11.5112L57.9304 11.773C58.0198 11.7229 58.0725 11.6374 58.1074 11.564L57.8365 11.4351L57.5657 11.3061C57.5589 11.3202 57.5583 11.3184 57.566 11.3084C57.5701 11.3033 57.5772 11.2948 57.588 11.2849C57.5982 11.2755 57.6145 11.2622 57.6373 11.2495L57.7838 11.5112ZM57.8365 11.4351L58.1077 11.5635C58.1634 11.4459 58.2049 11.2839 58.237 11.0906L57.941 11.0415L57.6451 10.9924C57.616 11.1679 57.5853 11.2648 57.5654 11.3066L57.8365 11.4351ZM57.941 11.0415H58.241V11.0396H57.941H57.641V11.0415H57.941ZM57.941 11.0396L58.2358 11.0954C58.31 10.704 58.3597 10.0679 58.3864 9.19917L58.0866 9.18994L57.7867 9.18071C57.76 10.0469 57.711 10.6422 57.6463 10.9837L57.941 11.0396ZM58.0866 9.18994L58.3864 9.19935L58.3942 8.95032L58.0944 8.94092L57.7945 8.93151L57.7867 9.18054L58.0866 9.18994ZM58.0944 8.94092L57.8876 9.1583L58.0673 9.3292L58.274 9.11182L58.4808 8.89443L58.3011 8.72354L58.0944 8.94092ZM58.274 9.11182L58.0675 9.32941C58.2375 9.49074 58.4345 9.64126 58.6563 9.7808L58.816 9.52686L58.9758 9.27291C58.7827 9.15149 58.618 9.0247 58.4806 8.89422L58.274 9.11182ZM58.816 9.52686L58.6712 9.7896L58.9867 9.96343L59.1315 9.70068L59.2763 9.43794L58.9608 9.26411L58.816 9.52686ZM59.1315 9.70068L58.9991 9.96988C59.11 10.0244 59.2185 10.0704 59.3224 10.1084L59.4254 9.82666L59.5284 9.5449C59.4446 9.51425 59.3557 9.47664 59.2639 9.43148L59.1315 9.70068ZM59.4254 9.82666L59.3193 10.1073L59.3994 10.1376L59.5055 9.85693L59.6116 9.57632L59.5315 9.54605L59.4254 9.82666ZM59.5055 9.85693L59.2071 9.82642L59.1983 9.91236L59.4967 9.94287L59.7952 9.97339L59.8039 9.88745L59.5055 9.85693ZM59.4967 9.94287L59.1982 9.91317C59.1185 10.7143 59.0137 11.3232 58.8855 11.7441L59.1725 11.8315L59.4595 11.9189C59.6047 11.442 59.7142 10.7874 59.7952 9.97258L59.4967 9.94287ZM59.1725 11.8315L58.886 11.7424C58.7585 12.1523 58.5961 12.4085 58.4189 12.5452L58.6022 12.7827L58.7854 13.0202C59.1023 12.7757 59.3146 12.3847 59.459 11.9207L59.1725 11.8315ZM58.6022 12.7827L58.4096 12.5527C58.239 12.6955 57.9968 12.7776 57.6627 12.7776V13.0776V13.3776C58.0941 13.3776 58.4869 13.2704 58.7947 13.0128L58.6022 12.7827ZM57.6627 13.0776L57.6629 12.7776C57.086 12.7773 56.5584 12.3665 56.1035 11.3913L55.8317 11.5181L55.5598 11.6449C56.0482 12.6921 56.7307 13.3771 57.6626 13.3776L57.6627 13.0776ZM55.8317 11.5181L55.5999 11.3276C55.1216 11.9096 54.6058 12.4209 54.048 12.8581L54.233 13.0942L54.4181 13.3304C55.0135 12.8637 55.5602 12.321 56.0634 11.7085L55.8317 11.5181ZM54.233 13.0942L54.0483 12.8578L53.9546 12.9311L54.1393 13.1675L54.324 13.4039L54.4177 13.3306L54.233 13.0942ZM54.1393 13.1675L54.3874 12.9988L54.321 12.9011L54.0729 13.0698L53.8248 13.2385L53.8912 13.3362L54.1393 13.1675ZM54.0729 13.0698L54.3205 12.9004C54.2149 12.7462 54.0511 12.5496 53.8358 12.3152L53.6149 12.5181L53.3939 12.721C53.603 12.9487 53.744 13.1204 53.8253 13.2392L54.0729 13.0698ZM53.6149 12.5181L53.8362 12.3155C53.6283 12.0884 53.443 11.907 53.2828 11.7743L53.0914 12.0054L52.9001 12.2364C53.0314 12.3451 53.1962 12.5049 53.3936 12.7206L53.6149 12.5181ZM53.0914 12.0054L53.2827 11.7743L53.1694 11.6805L52.9781 11.9116L52.7869 12.1427L52.9002 12.2365L53.0914 12.0054ZM52.9781 11.9116L53.1505 12.1572L53.2715 12.0722L53.0992 11.8267L52.9269 11.5811L52.8058 11.666L52.9781 11.9116ZM53.0992 11.8267L53.2718 12.0721C54.0995 11.4902 54.8222 10.748 55.446 9.85264L55.1998 9.68115L54.9537 9.50967C54.3657 10.3537 53.6913 11.0438 52.9267 11.5812L53.0992 11.8267ZM55.1998 9.68115L55.4901 9.60547C55.2722 8.76958 55.0965 7.81008 54.9664 6.72739L54.6686 6.76318L54.3707 6.79898C54.5034 7.90266 54.6834 8.88954 54.9095 9.75683L55.1998 9.68115ZM54.6686 6.76318L54.9665 6.72757C54.8667 5.8932 54.7904 5.01801 54.7336 4.10397L54.4342 4.12256L54.1348 4.14114C54.1921 5.0646 54.2694 5.95131 54.3707 6.7988L54.6686 6.76318ZM54.4342 4.12256V3.82256H51.6852V4.12256V4.42256H54.4342V4.12256ZM51.6852 4.12256H51.3852V5.51025H51.6852H51.9852V4.12256H51.6852ZM51.6852 5.51025V5.81025H54.3317V5.51025V5.21025H51.6852V5.51025ZM54.3317 5.51025L54.0317 5.50517L54.0298 5.6204L54.3297 5.62549L54.6297 5.63058L54.6316 5.51534L54.3317 5.51025ZM54.3297 5.62549L54.0298 5.61687L54.0152 6.12664L54.3151 6.13525L54.6149 6.14387L54.6296 5.6341L54.3297 5.62549ZM54.3151 6.13525L54.0151 6.1318C53.9973 7.67852 53.9661 8.76038 53.9221 9.38061L54.2213 9.40186L54.5206 9.4231C54.566 8.78314 54.5972 7.68517 54.615 6.13871L54.3151 6.13525ZM54.2213 9.40186L53.9221 9.38058C53.9001 9.68959 53.8689 9.94075 53.829 10.1328L54.1227 10.1938L54.4164 10.2549C54.4639 10.0264 54.4976 9.74595 54.5206 9.42313L54.2213 9.40186ZM54.1227 10.1938L53.829 10.1327C53.7882 10.3285 53.7418 10.4489 53.6997 10.5126L53.9498 10.6782L54.2 10.8438C54.3059 10.6838 54.3709 10.4734 54.4164 10.255L54.1227 10.1938ZM53.9498 10.6782L53.7377 10.4661L53.7367 10.4671L53.9489 10.6792L54.161 10.8913L54.162 10.8904L53.9498 10.6782ZM53.9489 10.6792L53.7013 10.5098C53.6158 10.6347 53.524 10.721 53.4292 10.7756L53.5787 11.0356L53.7283 11.2957C53.9167 11.1874 54.0711 11.0318 54.1965 10.8486L53.9489 10.6792ZM53.5787 11.0356L53.4839 10.751L53.481 10.752L53.5758 11.0366L53.6706 11.3213L53.6735 11.3203L53.5787 11.0356ZM53.5758 11.0366L53.4331 10.7728C53.339 10.8236 53.2214 10.8632 53.0779 10.8872L53.1276 11.1831L53.1772 11.479C53.3724 11.4462 53.5555 11.3887 53.7185 11.3005L53.5758 11.0366ZM53.1276 11.1831L53.0548 10.8921L53.0509 10.893L53.1237 11.1841L53.1964 11.4751L53.2003 11.4741L53.1276 11.1831ZM53.1237 11.1841L53.0833 10.8868C52.7703 10.9293 52.3651 10.9383 51.8641 10.9118L51.8483 11.2114L51.8324 11.511C52.3531 11.5385 52.7995 11.5308 53.164 11.4814L53.1237 11.1841ZM51.8483 11.2114L51.8627 10.9118L51.7611 10.9069L51.7467 11.2065L51.7323 11.5062L51.8339 11.5111L51.8483 11.2114ZM51.7467 11.2065L52.0465 11.195L52.0426 11.0935L51.7428 11.105L51.443 11.1165L51.4469 11.2181L51.7467 11.2065ZM51.7428 11.105L52.0425 11.0914C52.0327 10.8759 51.9891 10.645 51.9144 10.401L51.6276 10.4888L51.3407 10.5765C51.4038 10.783 51.4361 10.9635 51.4431 11.1186L51.7428 11.105ZM51.6276 10.4888L51.9217 10.4299L51.9208 10.425L51.6266 10.4839L51.3324 10.5428L51.3334 10.5476L51.6276 10.4888ZM51.6266 10.4839L51.9164 10.4062C51.8656 10.2169 51.7995 10.0468 51.7187 9.89708L51.4547 10.0396L51.1907 10.182C51.2464 10.2852 51.2964 10.4108 51.3368 10.5615L51.6266 10.4839ZM51.4547 10.0396L51.1574 9.99959C51.1445 10.0956 51.1437 10.1222 51.1324 10.2011L51.4293 10.2437L51.7263 10.2862C51.7343 10.2301 51.7467 10.119 51.752 10.0795L51.4547 10.0396ZM51.4293 10.2437L51.1321 10.203C50.974 11.3586 50.6812 12.3198 50.259 13.0908L50.5221 13.2349L50.7852 13.379C51.2515 12.5275 51.5614 11.4915 51.7266 10.2843L51.4293 10.2437ZM50.5221 13.2349L50.2593 13.0901L50.1851 13.2249L50.4479 13.3696L50.7107 13.5143L50.7849 13.3796L50.5221 13.2349ZM50.4479 13.3696L50.6666 13.1643L50.5611 13.052L50.3424 13.2573L50.1237 13.4627L50.2292 13.575L50.4479 13.3696ZM50.3424 13.2573L50.5622 13.0531C50.4255 12.906 50.2231 12.7366 49.9614 12.546L49.7848 12.7886L49.6082 13.0311C49.8577 13.2127 50.0245 13.3559 50.1226 13.4615L50.3424 13.2573ZM49.7848 12.7886L49.9973 12.5768L49.9963 12.5759L49.7838 12.7876L49.5713 12.9993L49.5723 13.0003L49.7848 12.7886ZM49.7838 12.7876L49.9644 12.548C49.7124 12.3581 49.5022 12.2167 49.3379 12.1292L49.1969 12.394L49.0559 12.6589C49.1789 12.7243 49.3599 12.8437 49.6032 13.0271L49.7838 12.7876ZM49.1969 12.394L49.3396 12.1302L49.2439 12.0784L49.1012 12.3423L48.9585 12.6062L49.0542 12.6579L49.1969 12.394ZM49.1012 12.3423L49.3701 12.4754L49.4179 12.3787L49.1491 12.2456L48.8802 12.1125L48.8323 12.2092L49.1012 12.3423ZM49.1491 12.2456L49.4183 12.3779C49.7855 11.6304 50.0219 10.7706 50.1308 9.80459L49.8326 9.771L49.5345 9.7374C49.432 10.6472 49.2115 11.4381 48.8798 12.1133L49.1491 12.2456ZM49.8326 9.771L50.1305 9.80699C50.2473 8.84057 50.3055 7.76281 50.3055 6.57569L50.0055 6.57568L49.7055 6.57568C49.7055 7.74386 49.6482 8.79705 49.5348 9.735L49.8326 9.771ZM50.0055 6.57568H50.3055V2.61084H50.0055H49.7055V6.57568H50.0055ZM50.0055 2.61084V2.91084H54.36V2.61084V2.31084H50.0055V2.61084ZM54.36 2.61084L54.6598 2.60032C54.6369 1.94731 54.6227 1.27596 54.6199 0.587185L54.3199 0.588379L54.02 0.589572C54.0227 1.28504 54.0371 1.96264 54.0602 2.62136L54.36 2.61084ZM54.3199 0.588379H54.6199V0.476074H54.3199H54.0199V0.588379H54.3199ZM54.3199 0.476074V0.776074H55.9996V0.476074V0.176074H54.3199V0.476074ZM55.9996 0.476074L55.6996 0.473496L55.6987 0.586778L55.9987 0.589355L56.2986 0.591933L56.2996 0.478652L55.9996 0.476074ZM55.9987 0.589355L55.6987 0.585097C55.6952 0.829619 55.6939 1.07296 55.6938 1.31375L55.9938 1.31396L56.2938 1.31418C56.2939 1.07514 56.2952 0.834639 56.2986 0.593614L55.9987 0.589355ZM55.9938 1.31396L56.2022 1.52978L56.2588 1.4751L56.0504 1.25928L55.842 1.04346L55.7854 1.09814L55.9938 1.31396ZM56.0504 1.25928L56.2597 1.47418L57.0879 0.667538L56.8785 0.452637L56.6692 0.237735L55.8411 1.04438L56.0504 1.25928ZM56.8785 0.452637L57.0874 0.66796L57.1529 0.604483L56.944 0.38916L56.7351 0.173837L56.6697 0.237313L56.8785 0.452637ZM56.944 0.38916L56.7702 0.633713L56.8444 0.686447L57.0182 0.441895L57.192 0.197342L57.1177 0.144607L56.944 0.38916ZM32.4472 12.6278V12.3278H30.5004V12.6278V12.9278H32.4472V12.6278ZM30.5004 12.6278L30.7884 12.544L30.104 10.1895L29.8159 10.2732L29.5278 10.3569L30.2123 12.7115L30.5004 12.6278ZM29.8159 10.2732L30.1043 10.1904L29.8157 9.18559L29.5274 9.26838L29.239 9.35118L29.5276 10.356L29.8159 10.2732ZM29.5274 9.26838V8.96838H26.4192V9.26838V9.56838H29.5274V9.26838ZM26.4192 9.26838L26.1316 9.18318L25.8339 10.188L26.1216 10.2732L26.4092 10.3584L26.7069 9.35358L26.4192 9.26838ZM26.1216 10.2732L25.833 10.1911L25.1632 12.5457L25.4517 12.6278L25.7403 12.7099L26.4101 10.3553L26.1216 10.2732ZM25.4517 12.6278V12.3278H23.5058V12.6278V12.9278H25.4517V12.6278ZM23.5058 12.6278L23.791 12.7208L27.4553 1.48675L27.1701 1.39372L26.8849 1.30069L23.2206 12.5347L23.5058 12.6278ZM27.1701 1.39372V1.69372H28.7665V1.39372V1.09372H27.1701V1.39372ZM28.7665 1.39372L28.4814 1.48712L32.1621 12.7212L32.4472 12.6278L32.7323 12.5344L29.0516 1.30031L28.7665 1.39372ZM35.3897 12.6278V12.3278H33.5348V12.6278V12.9278H35.3897V12.6278ZM33.5348 12.6278H33.8348V1.39372H33.5348H33.2348V12.6278H33.5348ZM33.5348 1.39372V1.69372H35.3897V1.39372V1.09372H33.5348V1.39372ZM35.3897 1.39372H35.0897V12.6278H35.3897H35.6897V1.39372H35.3897ZM54.1647 13.0054L54.4123 12.836C54.3563 12.7541 54.2863 12.6637 54.2052 12.5659L53.9742 12.7573L53.7433 12.9488C53.8177 13.0386 53.8752 13.1136 53.9171 13.1748L54.1647 13.0054ZM53.9742 12.7573L53.743 12.9485C53.8163 13.0372 53.8742 13.114 53.917 13.1767L54.1647 13.0073L54.4123 12.838C54.3572 12.7574 54.2879 12.6659 54.2055 12.5662L53.9742 12.7573ZM54.1647 13.0073L54.3497 13.2434C54.4787 13.1424 54.6031 13.0369 54.7238 12.932L54.527 12.7056L54.3302 12.4791C54.2127 12.5812 54.097 12.6792 53.9796 12.7712L54.1647 13.0073ZM54.527 12.7056L54.3306 12.4788C54.2143 12.5795 54.0978 12.6766 53.9796 12.7693L54.1647 13.0054L54.3498 13.2415C54.4774 13.1414 54.6016 13.0378 54.7234 12.9323L54.527 12.7056ZM57.526 12.9595L57.4964 13.258C57.551 13.2634 57.6065 13.2663 57.6625 13.2663L57.6627 12.9663L57.6629 12.6663C57.6269 12.6663 57.591 12.6645 57.5556 12.6609L57.526 12.9595ZM57.6627 12.9663L57.6629 12.6663C57.592 12.6663 57.5218 12.6589 57.4525 12.6449L57.3932 12.939L57.3338 13.233C57.4401 13.2545 57.55 13.2662 57.6625 13.2663L57.6627 12.9663ZM57.3932 12.939L57.3338 13.233C57.3848 13.2433 57.4394 13.2523 57.4963 13.258L57.526 12.9595L57.5557 12.6609C57.5233 12.6577 57.489 12.6523 57.4526 12.6449L57.3932 12.939ZM13.6611 0.397949L13.5796 0.686666L15.0083 1.08999L15.0898 0.80127L15.1713 0.512553L13.7426 0.109233L13.6611 0.397949ZM15.0898 0.80127L15.0068 1.08954L15.122 1.12274L15.2051 0.834473L15.2881 0.5462L15.1729 0.512997L15.0898 0.80127ZM15.2051 0.834473L14.923 0.732341L14.882 0.845622L15.1641 0.947754L15.4461 1.04989L15.4872 0.936605L15.2051 0.834473ZM15.1641 0.947754L14.8822 0.84509C14.7244 1.27826 14.5474 1.70307 14.3538 2.12032L14.626 2.24658L14.8981 2.37284C15.0984 1.9412 15.282 1.50065 15.446 1.05042L15.1641 0.947754ZM14.626 2.24658V2.54658H20.252V2.24658V1.94658H14.626V2.24658ZM20.252 2.24658L19.9523 2.23172L19.9465 2.34989L20.2461 2.36475L20.5457 2.3796L20.5516 2.26144L20.252 2.24658ZM20.2461 2.36475L19.9464 2.3506L19.9201 2.90919L20.2197 2.92334L20.5194 2.93749L20.5458 2.37889L20.2461 2.36475ZM20.2197 2.92334L20.0076 3.13552L20.0086 3.1365L20.2207 2.92432L20.4328 2.71213L20.4318 2.71116L20.2197 2.92334ZM20.2207 2.92432L19.9207 2.9195C19.8851 5.13868 19.8312 6.70521 19.7605 7.62094L20.0596 7.64404L20.3587 7.66715C20.431 6.73136 20.4851 5.14858 20.5207 2.92913L20.2207 2.92432ZM20.0596 7.64404L19.7603 7.62359C19.7294 8.07597 19.6881 8.441 19.6366 8.71936L19.9316 8.77393L20.2266 8.8285C20.284 8.51838 20.3272 8.12801 20.3589 7.6645L20.0596 7.64404ZM19.9316 8.77393L19.6367 8.71931C19.5843 9.00223 19.5234 9.17849 19.4673 9.26818L19.7217 9.42725L19.976 9.58632C20.0948 9.39643 20.1714 9.12678 20.2266 8.82854L19.9316 8.77393ZM19.7217 9.42725L19.4677 9.26759C19.3707 9.42192 19.2725 9.52429 19.1778 9.58554L19.3408 9.8374L19.5038 10.0893C19.693 9.96681 19.8478 9.79037 19.9757 9.5869L19.7217 9.42725ZM19.3408 9.8374L19.1781 9.58537C19.081 9.64806 18.9563 9.6937 18.7989 9.71754L18.8438 10.0142L18.8886 10.3108C19.1108 10.2772 19.3204 10.2077 19.5036 10.0894L19.3408 9.8374ZM18.8438 10.0142L18.6317 10.2264L18.6327 10.2274L18.8447 10.0151L19.0568 9.80291L19.0558 9.80193L18.8438 10.0142ZM18.8447 10.0151L18.7952 9.71925C18.5493 9.76039 18.1561 9.76957 17.6064 9.74284L17.5918 10.0425L17.5772 10.3421C18.1341 10.3692 18.5813 10.3634 18.8942 10.311L18.8447 10.0151ZM17.5918 10.0425L17.6039 9.74273L17.5072 9.73882L17.4951 10.0386L17.483 10.3383L17.5797 10.3422L17.5918 10.0425ZM17.4951 10.0386L17.7939 10.0117L17.7851 9.91403L17.4863 9.94092L17.1875 9.96781L17.1963 10.0655L17.4951 10.0386ZM17.4863 9.94092L17.7851 9.91378C17.7659 9.70202 17.7185 9.47342 17.6443 9.23104L17.3574 9.31885L17.0706 9.40666C17.1351 9.61744 17.1727 9.80496 17.1876 9.96806L17.4863 9.94092ZM17.3574 9.31885L17.6485 9.24606L17.6475 9.24215L17.3564 9.31494L17.0654 9.38773L17.0664 9.39164L17.3574 9.31885ZM17.3564 9.31494L17.6469 9.23999C17.6191 9.13201 17.587 9.03319 17.5532 8.94353L17.2725 9.04932L16.9917 9.1551C17.0184 9.22591 17.0438 9.30414 17.066 9.3899L17.3564 9.31494ZM17.2725 9.04932V8.74932H14.0625V9.04932V9.34932H17.2725V9.04932ZM14.0625 9.04932H13.7625V10.6421H14.0625H14.3625V9.04932H14.0625ZM14.0625 10.6421H13.7625C13.7625 10.9162 13.7936 11.148 13.8739 11.3127L14.1436 11.1812L14.4132 11.0496C14.3944 11.011 14.3625 10.8919 14.3625 10.6421H14.0625ZM14.1436 11.1812L13.8986 11.3543L13.9386 11.411L14.1836 11.2378L14.4286 11.0646L14.3885 11.008L14.1436 11.1812ZM14.1836 11.2378L13.9604 11.4383C14.0597 11.5488 14.194 11.617 14.3441 11.6567L14.4209 11.3667L14.4977 11.0767C14.4608 11.0669 14.4376 11.0567 14.4239 11.0491C14.4171 11.0454 14.4128 11.0424 14.4103 11.0404C14.4078 11.0385 14.4068 11.0374 14.4068 11.0373L14.1836 11.2378ZM14.4209 11.3667V11.0667H14.4189V11.3667V11.6667H14.4209V11.3667ZM14.4189 11.3667L14.3459 11.6577C14.548 11.7084 14.8486 11.7302 15.2334 11.7302L15.2334 11.4302L15.2334 11.1302C14.856 11.1302 14.6181 11.1074 14.492 11.0757L14.4189 11.3667ZM15.2334 11.4302V11.7302H18.4922V11.4302V11.1302H15.2334V11.4302ZM18.4922 11.4302V11.7302C18.8025 11.7302 19.0674 11.6914 19.254 11.5859L19.1064 11.3247L18.9589 11.0635C18.9116 11.0902 18.7764 11.1302 18.4922 11.1302V11.4302ZM19.1064 11.3247L19.3186 11.5368L19.3206 11.5348L19.1084 11.3228L18.8962 11.1107L18.8943 11.1126L19.1064 11.3247ZM19.1084 11.3228L19.2495 11.5875C19.4577 11.4765 19.59 11.2794 19.6621 11.0315L19.374 10.9478L19.0859 10.864C19.0449 11.0051 18.9936 11.044 18.9673 11.058L19.1084 11.3228ZM19.374 10.9478L19.6682 11.0066L19.6692 11.0017L19.375 10.9429L19.0808 10.884L19.0799 10.8889L19.374 10.9478ZM19.375 10.9429L19.6598 11.0372C19.7381 10.8009 19.797 10.4379 19.8417 9.96212L19.543 9.93408L19.2443 9.90605C19.2002 10.3755 19.1458 10.6809 19.0902 10.8485L19.375 10.9429ZM19.543 9.93408L19.8416 9.96268L19.8592 9.77908L19.5605 9.75049L19.2619 9.72189L19.2443 9.90549L19.543 9.93408ZM19.5605 9.75049L19.3978 10.0025L19.5521 10.1021L19.7148 9.8501L19.8776 9.59806L19.7233 9.49845L19.5605 9.75049ZM19.7148 9.8501L19.5513 10.1016C19.719 10.2107 19.9383 10.3116 20.2043 10.404L20.3027 10.1206L20.4011 9.8372C20.1624 9.7543 19.9918 9.67235 19.8784 9.59861L19.7148 9.8501ZM20.3027 10.1206L20.2074 10.4051C20.4799 10.4964 20.7265 10.5627 20.9434 10.6007L20.9951 10.3052L21.0469 10.0097C20.8684 9.97843 20.6521 9.92128 20.398 9.83615L20.3027 10.1206ZM20.9951 10.3052L20.9458 10.6011L21.0513 10.6187L21.1006 10.3228L21.1499 10.0268L21.0444 10.0093L20.9951 10.3052ZM21.1006 10.3228L20.8031 10.2842L20.7894 10.3897L21.0869 10.4282L21.3844 10.4668L21.3981 10.3613L21.1006 10.3228ZM21.0869 10.4282L20.7893 10.3907C20.7105 11.0158 20.5923 11.4748 20.4456 11.7794L20.7158 11.9097L20.9861 12.0399C21.1739 11.65 21.3025 11.1168 21.3846 10.4658L21.0869 10.4282ZM20.7158 11.9097L20.5035 12.1216L20.5045 12.1226L20.7168 11.9106L20.9291 11.6987L20.9282 11.6977L20.7158 11.9097ZM20.7168 11.9106L20.4439 11.7859C20.3108 12.0773 20.1123 12.2737 19.8477 12.3882L19.9668 12.6636L20.0859 12.9389C20.4968 12.7611 20.7995 12.4514 20.9896 12.0354L20.7168 11.9106ZM19.9668 12.6636L19.8416 12.3909C19.5654 12.5178 19.1564 12.5901 18.5996 12.5901L18.5996 12.8901L18.5996 13.1901C19.195 13.1901 19.703 13.1148 20.092 12.9362L19.9668 12.6636ZM18.5996 12.8901V12.5901H15.2061V12.8901V13.1901H18.5996V12.8901ZM15.2061 12.8901L15.2061 12.5901C14.5118 12.5901 13.998 12.5266 13.6527 12.4113L13.5576 12.6958L13.4626 12.9803C13.8986 13.126 14.4881 13.1901 15.206 13.1901L15.2061 12.8901ZM13.5576 12.6958L13.6487 12.41C13.3251 12.3068 13.1099 12.127 12.9844 11.8747L12.7158 12.0083L12.4472 12.1419C12.655 12.5596 13.011 12.8364 13.4665 12.9816L13.5576 12.6958ZM12.7158 12.0083L12.9831 11.8721C12.8527 11.6161 12.7785 11.2171 12.7785 10.6567L12.4785 10.6567L12.1785 10.6568C12.1786 11.2516 12.2542 11.7632 12.4485 12.1445L12.7158 12.0083ZM12.4785 10.6567H12.7785V5.68018H12.4785H12.1785V10.6567H12.4785ZM12.4785 5.68018L12.2489 5.48706C12.1087 5.65381 11.9664 5.81275 11.8237 5.96256L12.041 6.16943L12.2583 6.3763C12.4096 6.21735 12.5601 6.04923 12.7081 5.87329L12.4785 5.68018ZM12.041 6.16943L11.8238 5.96254L11.7457 6.04457L11.9629 6.25146L12.1801 6.45836L12.2583 6.37633L12.041 6.16943ZM11.9629 6.25146L12.1763 6.04062L12.0962 5.95957L11.8828 6.17041L11.6694 6.38125L11.7495 6.46231L11.9629 6.25146ZM11.8828 6.17041L12.0955 5.95882C11.9497 5.81226 11.7598 5.63416 11.5265 5.4267L11.3271 5.65088L11.1278 5.87506C11.3553 6.07733 11.5356 6.24675 11.6701 6.382L11.8828 6.17041ZM11.3271 5.65088L11.5265 5.42669C11.291 5.21726 11.0902 5.05943 10.9282 4.95408L10.7646 5.20557L10.6011 5.45705C10.7281 5.53967 10.9039 5.67599 11.1278 5.87507L11.3271 5.65088ZM10.7646 5.20557L10.9287 4.95437L10.8105 4.87722L10.6465 5.12842L10.4825 5.37962L10.6006 5.45677L10.7646 5.20557ZM10.6465 5.12842L10.8534 5.34561L10.9569 5.24698L10.75 5.02979L10.5431 4.81259L10.4395 4.91123L10.6465 5.12842ZM10.75 5.02979L10.9559 5.248C11.5489 4.68855 12.098 3.99364 12.6035 3.16787L12.3477 3.01123L12.0918 2.85459C11.6086 3.64393 11.0916 4.29507 10.5441 4.81157L10.75 5.02979ZM12.3477 3.01123L12.6035 3.16785C13.1094 2.34133 13.5112 1.47331 13.8094 0.564771L13.5244 0.471191L13.2394 0.377612C12.9557 1.24163 12.5736 2.06738 12.0918 2.85462L12.3477 3.01123ZM13.5244 0.471191L13.8087 0.566878L13.8429 0.465316L13.5586 0.369629L13.2743 0.273942L13.2401 0.375504L13.5244 0.471191ZM13.5586 0.369629L13.4787 0.658802L13.5813 0.687123L13.6611 0.397949L13.741 0.108776L13.6385 0.0804554L13.5586 0.369629ZM19.0029 12.7642L19.0331 13.0626L19.3036 13.0353L19.2734 12.7368L19.2433 12.4383L18.9728 12.4657L19.0029 12.7642ZM19.2734 12.7368L19.3142 13.034C19.3351 13.0312 19.3539 13.0273 19.3631 13.0253C19.3689 13.0241 19.3717 13.0236 19.3746 13.023C19.3771 13.0225 19.3776 13.0224 19.3771 13.0225L19.3311 12.7261L19.285 12.4296C19.2665 12.4325 19.2485 12.4363 19.2417 12.4378C19.2318 12.4398 19.2312 12.4398 19.2327 12.4396L19.2734 12.7368ZM19.3311 12.7261L19.2853 12.4296C19.188 12.4446 19.0874 12.4574 18.9817 12.4649L19.0029 12.7642L19.0242 13.0634C19.1511 13.0544 19.2689 13.0392 19.3768 13.0226L19.3311 12.7261ZM44.528 2.98682V3.28682H48.0944V2.98682V2.68682H44.528V2.98682ZM48.0944 2.98682H47.7944V4.48584H48.0944H48.3944V2.98682H48.0944ZM48.0944 4.48584V4.18584H44.528V4.48584V4.78584H48.0944V4.48584ZM44.528 4.48584H44.228V6.93311H44.528H44.828V4.48584H44.528ZM44.528 6.93311V7.23311H47.6803V6.93311V6.63311H44.528V6.93311ZM47.6803 6.93311H47.3803V8.41943H47.6803H47.9803V6.93311H47.6803ZM47.6803 8.41943V8.11943H44.528V8.41943V8.71943H47.6803V8.41943ZM44.528 8.41943H44.228V11.2563H44.528H44.828V8.41943H44.528ZM44.528 11.2563V11.5563H48.6559V11.2563V10.9563H44.528V11.2563ZM48.6559 11.2563H48.3559V12.7554H48.6559H48.9559V11.2563H48.6559ZM48.6559 12.7554V12.4554H38.7623V12.7554V13.0554H48.6559V12.7554ZM38.7623 12.7554H39.0623V11.2563H38.7623H38.4623V12.7554H38.7623ZM38.7623 11.2563V11.5563H42.8629V11.2563V10.9563H38.7623V11.2563ZM42.8629 11.2563H43.1629V8.41943H42.8629H42.5629V11.2563H42.8629ZM42.8629 8.41943V8.11943H40.0045V8.41943V8.71943H42.8629V8.41943ZM40.0045 8.41943H40.3045V6.93311H40.0045H39.7045V8.41943H40.0045ZM40.0045 6.93311V7.23311H42.8629V6.93311V6.63311H40.0045V6.93311ZM42.8629 6.93311H43.1629V4.48584H42.8629H42.5629V6.93311H42.8629ZM42.8629 4.48584V4.18584H40.9742V4.48584V4.78584H42.8629V4.48584ZM40.9742 4.48584L40.6964 4.37281C40.3774 5.15692 40.0436 5.82141 39.6904 6.36544L39.942 6.52881L40.1936 6.69218C40.5732 6.10754 40.9235 5.40686 41.2521 4.59887L40.9742 4.48584ZM39.942 6.52881L39.6906 6.36515L39.6232 6.46866L39.8746 6.63232L40.1261 6.79599L40.1934 6.69247L39.942 6.52881ZM39.8746 6.63232L40.0629 6.39876L39.9672 6.32161L39.7789 6.55518L39.5907 6.78874L39.6864 6.86589L39.8746 6.63232ZM39.7789 6.55518L39.9669 6.32136C39.8244 6.20682 39.6203 6.06815 39.3606 5.90613L39.2018 6.16065L39.043 6.41516C39.2965 6.57334 39.4766 6.69707 39.591 6.78899L39.7789 6.55518ZM39.2018 6.16065L39.4139 5.94846L39.4119 5.94651L39.1998 6.15869L38.9877 6.37087L38.9897 6.37283L39.2018 6.16065ZM39.1998 6.15869L39.3648 5.90814C39.1034 5.73599 38.878 5.60183 38.691 5.50784L38.5563 5.77588L38.4215 6.04392C38.5799 6.12351 38.7839 6.24399 39.0348 6.40924L39.1998 6.15869ZM38.5563 5.77588L38.6913 5.508L38.5751 5.44941L38.4401 5.71729L38.305 5.98516L38.4212 6.04375L38.5563 5.77588ZM38.4401 5.71729L38.684 5.89187L38.7602 5.78542L38.5162 5.61084L38.2723 5.43626L38.1961 5.5427L38.4401 5.71729ZM38.5162 5.61084L38.7603 5.78533C39.1816 5.1961 39.5581 4.45988 39.8914 3.58155L39.611 3.4751L39.3305 3.36864C39.01 4.21311 38.6556 4.90009 38.2722 5.43635L38.5162 5.61084ZM39.611 3.4751L39.8914 3.58153C40.2248 2.70318 40.486 1.77916 40.6749 0.811899L40.3805 0.754395L40.0861 0.69689C39.9033 1.63249 39.6511 2.52365 39.3305 3.36866L39.611 3.4751ZM40.3805 0.754395L40.6751 0.811244L40.6965 0.699916L40.402 0.643066L40.1074 0.586217L40.0859 0.697545L40.3805 0.754395ZM40.402 0.643066L40.3421 0.937039L40.4525 0.9595L40.5123 0.665527L40.5722 0.371555L40.4618 0.349094L40.402 0.643066ZM40.5123 0.665527L40.4522 0.959446L41.8946 1.25437L41.9547 0.960449L42.0148 0.66653L40.5724 0.371608L40.5123 0.665527ZM41.9547 0.960449L41.8924 1.2539L42.0027 1.27734L42.0651 0.983887L42.1274 0.690432L42.017 0.666995L41.9547 0.960449ZM42.0651 0.983887L41.7715 0.922077L41.7481 1.03341L42.0416 1.09521L42.3352 1.15702L42.3586 1.0457L42.0651 0.983887ZM42.0416 1.09521L41.7488 1.02992C41.607 1.66593 41.4341 2.28719 41.2376 2.89449L41.5231 2.98682L41.8085 3.07915C42.0101 2.45596 42.1881 1.81661 42.3344 1.16051L42.0416 1.09521ZM41.5231 2.98682V3.28682H42.8629V2.98682V2.68682H41.5231V2.98682ZM42.8629 2.98682H43.1629V0.462402H42.8629H42.5629V2.98682H42.8629ZM42.8629 0.462402V0.762402H44.528V0.462402V0.162402H42.8629V0.462402ZM44.528 0.462402H44.228V2.98682H44.528H44.828V0.462402H44.528ZM9.01758 8.29834V7.99834H7.07715V8.29834V8.59834H9.01758V8.29834ZM7.07715 8.29834L7.01221 8.59123L8.31592 8.88029L8.38086 8.5874L8.4458 8.29452L7.14209 8.00545L7.07715 8.29834ZM8.38086 8.5874L8.31602 8.88031L8.44395 8.90863L8.50879 8.61572L8.57363 8.32281L8.4457 8.29449L8.38086 8.5874ZM8.50879 8.61572L8.22873 8.50818L8.18185 8.63025L8.46192 8.73779L8.74198 8.84534L8.78885 8.72327L8.50879 8.61572ZM8.46192 8.73779L8.18218 8.62939C7.78845 9.64541 7.4386 10.4845 7.13877 11.1474L7.41211 11.271L7.68545 11.3946C7.991 10.7191 8.34512 9.8694 8.74164 8.8462L8.46192 8.73779ZM7.41211 11.271V11.571H10.2051V11.271V10.971H7.41211V11.271ZM10.2051 11.271H9.90508V12.7163H10.2051H10.5051V11.271H10.2051ZM10.2051 12.7163V12.4163H0.299805V12.7163V13.0163H10.2051V12.7163ZM0.299805 12.7163H0.599805V11.271H0.299805H-0.000195324V12.7163H0.299805ZM0.299805 11.271V11.571H2.72363V11.271V10.971H0.299805V11.271ZM2.72363 11.271L3.02157 11.2359C2.98265 10.9058 2.90823 10.5005 2.79817 10.0238L2.50586 10.0913L2.21355 10.1588C2.32064 10.6226 2.39019 11.005 2.4257 11.3061L2.72363 11.271ZM2.50586 10.0913L2.79816 10.0238C2.68132 9.51792 2.5502 9.04653 2.40585 8.61116L2.12109 8.70557L1.83634 8.79998C1.97419 9.21576 2.10043 9.66904 2.21356 10.1588L2.50586 10.0913ZM2.12109 8.70557L2.40642 8.6129L2.36931 8.49864L2.08398 8.59131L1.79866 8.68398L1.83577 8.79824L2.12109 8.70557ZM2.08398 8.59131L2.15732 8.88221L2.27353 8.85291L2.2002 8.56201L2.12686 8.27111L2.01065 8.30041L2.08398 8.59131ZM2.2002 8.56201L2.27572 8.85235L3.28939 8.58868L3.21387 8.29834L3.13835 8.008L2.12467 8.27167L2.2002 8.56201ZM3.21387 8.29834V7.99834H1.43457V8.29834V8.59834H3.21387V8.29834ZM1.43457 8.29834H1.73457V3.5376H1.43457H1.13457V8.29834H1.43457ZM1.43457 3.5376V3.8376H9.01758V3.5376V3.2376H1.43457V3.5376ZM9.01758 3.5376H8.71758V8.29834H9.01758H9.31758V3.5376H9.01758ZM49.2487 12.2944L49.5207 12.4209L49.6496 12.1435L49.3776 12.0171L49.1055 11.8906L48.9766 12.168L49.2487 12.2944ZM49.3776 12.0171L49.653 12.1359C49.6655 12.107 49.6939 12.0332 49.6971 12.0256L49.4196 11.9116L49.1421 11.7976C49.1164 11.86 49.1194 11.8581 49.1021 11.8982L49.3776 12.0171ZM49.4196 11.9116L49.1421 11.7976C49.0902 11.9239 49.0365 12.0458 48.9794 12.1622L49.2487 12.2944L49.5179 12.4267C49.5826 12.2951 49.6417 12.1604 49.697 12.0256L49.4196 11.9116ZM14.3926 11.4761L14.3196 11.7671C14.3779 11.7817 14.4397 11.7923 14.5004 11.8012L14.5439 11.5044L14.5875 11.2076C14.5348 11.1998 14.4955 11.1926 14.4655 11.1851L14.3926 11.4761ZM14.5439 11.5044L14.5991 11.2095L14.4478 11.1812L14.3926 11.4761L14.3374 11.771L14.4888 11.7993L14.5439 11.5044ZM5.86133 11.3823L6.14033 11.4926C6.18461 11.3806 6.23029 11.262 6.27527 11.1377L5.99316 11.0356L5.71106 10.9336C5.66875 11.0505 5.62534 11.1632 5.58233 11.2721L5.86133 11.3823ZM5.99316 11.0356L6.27651 11.1342L6.28433 11.1117L6.00098 11.0132L5.71763 10.9146L5.70982 10.9371L5.99316 11.0356ZM6.00098 11.0132L5.71901 10.9107C5.67318 11.0369 5.62746 11.1578 5.58232 11.2721L5.86133 11.3823L6.14033 11.4926C6.18775 11.3726 6.23544 11.2464 6.28295 11.1156L6.00098 11.0132ZM3.62793 8.29834L3.34681 8.4031C3.50391 8.82466 3.64447 9.27389 3.76713 9.74927L4.05762 9.67432L4.3481 9.59937C4.22061 9.10524 4.07392 8.63601 3.90904 8.19358L3.62793 8.29834ZM4.05762 9.67432L3.76698 9.74867L3.93885 10.4205L4.22949 10.3462L4.52013 10.2718L4.34826 9.59997L4.05762 9.67432ZM4.22949 10.3462L3.9371 10.4133C3.9828 10.6124 4.01759 10.7938 4.04368 10.9555L4.33984 10.9077L4.63601 10.8599C4.60782 10.6852 4.57051 10.4909 4.52189 10.2791L4.22949 10.3462ZM4.33984 10.9077L4.04401 10.9575L4.06061 11.0561L4.35645 11.0063L4.65228 10.9566L4.63568 10.8579L4.33984 10.9077ZM4.35645 11.0063L4.27403 10.7179L4.17833 10.7452L4.26074 11.0337L4.34316 11.3221L4.43886 11.2948L4.35645 11.0063ZM4.26074 11.0337L4.17978 10.7448L3.3331 10.9821L3.41406 11.271L3.49503 11.5599L4.34171 11.3226L4.26074 11.0337ZM3.41406 11.271V11.571H5.78613V11.271V10.971H3.41406V11.271ZM5.78613 11.271L6.06586 11.3794C6.1998 11.0338 6.33513 10.6413 6.46867 10.202L6.18164 10.1147L5.89461 10.0275C5.76487 10.4542 5.63434 10.8325 5.50641 11.1626L5.78613 11.271ZM6.18164 10.1147L6.46791 10.2045C6.67382 9.54751 6.84035 8.94112 6.9663 8.38954L6.67383 8.32275L6.38136 8.25597C6.25959 8.78921 6.09752 9.38006 5.89537 10.025L6.18164 10.1147ZM6.67383 8.32275L6.968 8.38159L6.97289 8.35718L6.67871 8.29834L6.38454 8.23951L6.37965 8.26392L6.67383 8.32275ZM6.67871 8.29834V7.99834H3.62793V8.29834V8.59834H6.67871V8.29834ZM59.3864 9.93115L59.0878 9.90145C59.0513 10.2686 59.0087 10.5958 58.9614 10.8824L59.2574 10.9312L59.5535 10.9799C59.6031 10.6786 59.6473 10.3385 59.6849 9.96085L59.3864 9.93115ZM59.2574 10.9312L59.5535 10.9799C59.576 10.8433 59.5989 10.6964 59.6194 10.5404L59.3219 10.5015L59.0244 10.4625C59.0052 10.6094 58.9834 10.7491 58.9614 10.8824L59.2574 10.9312ZM59.3219 10.5015L59.6199 10.5357L59.6854 9.96638L59.3873 9.93213L59.0893 9.89788L59.0239 10.4672L59.3219 10.5015ZM59.3873 9.93213L59.5994 9.7199L59.5984 9.71892L59.3864 9.93115L59.1743 10.1434L59.1753 10.1444L59.3873 9.93213ZM19.6543 9.9458L19.4908 10.1973C19.5404 10.2295 19.5928 10.2579 19.636 10.2812L19.7783 10.0171L19.9207 9.75301C19.8751 9.72843 19.8437 9.71108 19.8178 9.69426L19.6543 9.9458ZM19.7783 10.0171L19.9218 9.75362C19.8821 9.732 19.8476 9.71169 19.8179 9.69236L19.6543 9.94385L19.4907 10.1953C19.5368 10.2253 19.5853 10.2536 19.6349 10.2806L19.7783 10.0171ZM19.6543 9.94385H19.3543V9.9458H19.6543H19.9543V9.94385H19.6543ZM51.6783 6.94189L51.3784 6.93802C51.3662 7.88277 51.3035 8.80916 51.1921 9.71689L51.4899 9.75342L51.7876 9.78995C51.9017 8.86022 51.9658 7.91202 51.9783 6.94577L51.6783 6.94189ZM51.4899 9.75342L51.4406 10.0493L51.4464 10.0503L51.4957 9.75439L51.545 9.45847L51.5392 9.4575L51.4899 9.75342ZM51.4957 9.75439L51.4531 10.0514C51.7726 10.0972 52.0753 10.1198 52.361 10.1198L52.361 9.81982L52.361 9.51982C52.1068 9.51982 51.8327 9.49968 51.5383 9.45744L51.4957 9.75439ZM52.361 9.81982L52.361 10.1198C52.4518 10.1198 52.5307 10.1088 52.5972 10.0859L52.4996 9.80225L52.4021 9.51855C52.4097 9.51594 52.4109 9.51641 52.4036 9.51745C52.3965 9.51846 52.3827 9.51982 52.361 9.51982L52.361 9.81982ZM52.4996 9.80225L52.6392 10.0678C52.7251 10.0227 52.7943 9.95241 52.8453 9.8628L52.5846 9.71436L52.3239 9.56591C52.3226 9.56814 52.3245 9.56424 52.3312 9.55758C52.3381 9.55066 52.3478 9.54312 52.3601 9.53669L52.4996 9.80225ZM52.5846 9.71436L52.8526 9.8492C52.898 9.75901 52.9268 9.61768 52.9485 9.45256L52.651 9.41357L52.3535 9.37459C52.3435 9.45147 52.3334 9.50684 52.3247 9.54431C52.315 9.58675 52.3102 9.59226 52.3166 9.57951L52.5846 9.71436ZM52.651 9.41357L52.9485 9.45248C52.9715 9.27597 52.9909 9.04391 53.0044 8.75883L52.7047 8.74463L52.405 8.73043C52.392 9.00564 52.3738 9.22007 52.3535 9.37467L52.651 9.41357ZM52.7047 8.74463L53.0044 8.7586C53.0234 8.35149 53.0348 7.74554 53.0447 6.94563L52.7448 6.94189L52.4448 6.93816C52.4348 7.73929 52.4235 8.33532 52.405 8.73066L52.7047 8.74463ZM52.7448 6.94189V6.64189H51.6783V6.94189V7.24189H52.7448V6.94189ZM13.7793 3.83936L13.5226 3.68412C13.351 3.9678 13.1766 4.23806 13.0009 4.49357L13.248 4.66357L13.4952 4.83358C13.6778 4.56809 13.8586 4.28796 14.036 3.99459L13.7793 3.83936ZM13.248 4.66357V4.96357H17.2813V4.66357V4.36357H13.248V4.66357ZM17.2813 4.66357H16.9813V8.58936H17.2813H17.5813V4.66357H17.2813ZM17.2813 8.58936L17.2462 8.8873C17.592 8.92802 17.8744 8.9433 18.083 8.92424L18.0557 8.62549L18.0284 8.32673C17.884 8.33993 17.652 8.33094 17.3163 8.29142L17.2813 8.58936ZM18.0557 8.62549L18.0806 8.92445L18.0923 8.92347L18.0674 8.62451L18.0425 8.32555L18.0307 8.32653L18.0557 8.62549ZM18.0674 8.62451L18.0425 8.92347L18.0542 8.92445L18.0791 8.62549L18.104 8.32653L18.0923 8.32555L18.0674 8.62451ZM18.0791 8.62549L18.0419 8.92317C18.1392 8.93533 18.244 8.92641 18.3364 8.87079L18.1816 8.61377L18.0269 8.35675C18.0867 8.32077 18.1304 8.32956 18.1163 8.32781L18.0791 8.62549ZM18.1816 8.61377L18.356 8.85789L18.3628 8.85301L18.1885 8.60889L18.0141 8.36476L18.0073 8.36965L18.1816 8.61377ZM18.1885 8.60889L18.3692 8.84835L18.421 8.80928L18.2402 8.56983L18.0595 8.33037L18.0078 8.36943L18.1885 8.60889ZM18.2402 8.56983L18.4532 8.78113C18.4918 8.74227 18.5245 8.69761 18.5518 8.65704L18.3027 8.48975L18.0537 8.32245C18.0449 8.33561 18.0381 8.34494 18.0331 8.35138C18.028 8.35797 18.0261 8.35972 18.0273 8.35852L18.2402 8.56983ZM18.3027 8.48975L18.5726 8.62082C18.6295 8.5037 18.6704 8.30808 18.7028 8.05862L18.4053 8.02002L18.1078 7.98142C18.0923 8.10096 18.0763 8.19181 18.0615 8.25775C18.0541 8.29064 18.0474 8.31552 18.0418 8.33356C18.0359 8.35244 18.0325 8.3595 18.0329 8.35867L18.3027 8.48975ZM18.4053 8.02002L18.7028 8.05859C18.737 7.79463 18.7655 7.44574 18.7879 7.01406L18.4883 6.99854L18.1887 6.98301C18.1667 7.40732 18.1392 7.73911 18.1078 7.98145L18.4053 8.02002ZM18.4883 6.99854L18.7877 7.01696C18.8314 6.30714 18.8679 5.20401 18.8995 3.71291L18.5996 3.70654L18.2997 3.70018C18.268 5.19056 18.2317 6.28329 18.1888 6.98011L18.4883 6.99854ZM18.5996 3.70654V3.40654H13.8574V3.70654V4.00654H18.5996V3.70654ZM13.8574 3.70654L13.5993 3.55371C13.5686 3.60544 13.5491 3.64024 13.5225 3.68419L13.7793 3.83936L14.0361 3.99452C14.0626 3.95065 14.094 3.89588 14.1156 3.85938L13.8574 3.70654ZM26.8889 7.66196V7.96196H29.055V7.66196V7.36196H26.8889V7.66196ZM29.055 7.66196L29.3426 7.57652L28.2477 3.8913L27.9601 3.97674L27.6725 4.06218L28.7674 7.7474L29.055 7.66196ZM27.9601 3.97674L27.672 3.893L26.6008 7.57822L26.8889 7.66196L27.1769 7.7457L28.2482 4.06048L27.9601 3.97674ZM14.0625 7.65772V7.95772H15.71V7.65772V7.35772H14.0625V7.65772ZM15.71 7.65772H16.01V6.05518H15.71H15.41V7.65772H15.71ZM15.71 6.05518V5.75518H14.0625V6.05518V6.35518H15.71V6.05518ZM14.0625 6.05518H13.7625V7.65772H14.0625H14.3625V6.05518H14.0625ZM3.09961 6.85303V7.15303H7.27148V6.85303V6.55303H3.09961V6.85303ZM7.27148 6.85303H7.57148V4.99561H7.27148H6.97148V6.85303H7.27148ZM7.27148 4.99561V4.69561H3.09961V4.99561V5.29561H7.27148V4.99561ZM3.09961 4.99561H2.79961V6.85303H3.09961H3.39961V4.99561H3.09961ZM55.899 2.66553L55.5992 2.67587L55.6012 2.73251L55.901 2.72217L56.2008 2.71182L56.1989 2.65518L55.899 2.66553ZM55.901 2.72217L56.2009 2.71411C56.192 2.3821 56.1861 2.04681 56.1834 1.70907L55.8834 1.71143L55.5834 1.71378C55.5861 2.05539 55.5921 2.39448 55.6011 2.73023L55.901 2.72217ZM55.8834 1.71143L55.5834 1.71349C55.5857 2.03593 55.591 2.35604 55.5991 2.67325L55.899 2.66553L56.1989 2.65781C56.1909 2.34427 56.1856 2.02792 56.1834 1.70936L55.8834 1.71143ZM57.6315 2.72217L57.8592 2.52683L57.7117 2.35495L57.484 2.55029L57.2563 2.74564L57.4038 2.91751L57.6315 2.72217ZM57.484 2.55029L57.7058 2.34833C57.6889 2.32976 57.6721 2.31285 57.6593 2.30002C57.6452 2.28583 57.6358 2.27649 57.6265 2.2667L57.4088 2.47314L57.1911 2.67959C57.2071 2.69639 57.2234 2.71263 57.2347 2.72387C57.2472 2.73647 57.2554 2.74483 57.2622 2.75225L57.484 2.55029ZM57.4088 2.47314L57.1912 2.67961C57.2711 2.76383 57.3405 2.84031 57.3994 2.91224L57.6315 2.72217L57.8636 2.5321C57.7914 2.44394 57.7107 2.35549 57.6265 2.26668L57.4088 2.47314ZM56.0084 2.61084V2.91084H57.3864V2.61084V2.31084H56.0084V2.61084ZM57.3864 2.61084L57.6073 2.40789C57.4865 2.27636 57.3469 2.1381 57.1902 1.99374L56.9869 2.21436L56.7836 2.43497C56.9309 2.57067 57.0582 2.69708 57.1654 2.81379L57.3864 2.61084ZM56.9869 2.21436L57.1902 1.99373C56.8665 1.69546 56.5509 1.42706 56.243 1.19038L56.0602 1.42822L55.8773 1.66606C56.1688 1.89011 56.4708 2.14666 56.7837 2.43498L56.9869 2.21436ZM56.0602 1.42822L56.2467 1.19329L56.1803 1.14055L55.9938 1.37549L55.8072 1.61042L55.8736 1.66316L56.0602 1.42822ZM55.9938 1.37549L55.6938 1.37563C55.694 1.7934 55.6984 2.20828 55.7085 2.61824L56.0084 2.61084L56.3083 2.60344C56.2984 2.19909 56.294 1.78912 56.2938 1.37535L55.9938 1.37549ZM9.89844 2.53857V2.23857H0.552734V2.53857V2.83857H9.89844V2.53857ZM0.552734 2.53857H0.852734V1.10693H0.552734H0.252734V2.53857H0.552734ZM0.552734 1.10693V1.40693H9.89844V1.10693V0.806934H0.552734V1.10693ZM9.89844 1.10693H9.59844V2.53857H9.89844H10.1984V1.10693H9.89844Z" fill="black" fill-opacity="0.2" mask="url(#path-1-outside-1_266_2481)"/>
+</svg></div>
+</body>
+</html>
